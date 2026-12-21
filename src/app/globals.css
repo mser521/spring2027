@@ -1,0 +1,1743 @@
+/* stylelint-disable at-rule-no-unknown */
+@import "tailwindcss";
+
+/* Tailwind v4: Define custom dark mode variant for class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #3b82f6;
+  --link: #0081B8;
+  --secondary: #22c55e;
+  --accent: transparent;
+  --border: #e5e7eb;
+  /* --border: #F00; */
+  --muted: #6b7280;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --table-header: #F4F4F4;
+}
+
+/* Dark mode variables */
+.dark {
+  --primary: #b8e6fe;
+  --link: #0081B8;
+  --accent: #b8e6fe;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --border: #1f2937;
+  --muted: #9ca3af;
+  --card: #1f2937;
+  --card-foreground: #f9fafb;
+  --table-header: #222;
+}
+
+h1 {
+  @apply text-4xl md:text-5xl font-light mb-8 mt-12;
+  font-family: var(--font-outfit), serif;
+  color: var(--foreground);
+}
+
+/* Page title banner: full width of main column (incl. TOC), scrolls with page */
+.page-header-banner {
+  @apply w-full border-b border-sky-100 bg-[#D6F3FF66] px-4 py-10 dark:border-sky-900 dark:bg-sky-950 lg:px-8 lg:py-18;
+}
+
+.page-header-banner h1 {
+  @apply !m-0;
+}
+
+.page-header-banner p {
+  @apply mb-0;
+}
+
+h2 {
+  @apply text-2xl md:text-3xl mb-4 mt-8 font-bold;
+  font-family: var(--font-outfit), serif;
+  color: var(--foreground);
+  /* scroll-margin-top should match SCROLL_OFFSET_PX in src/lib/utils.ts */
+  /* This ensures browser's native anchor scrolling aligns with our custom scrollToAnchor function */
+  scroll-margin-top: 20px;
+}
+
+.prose h2 {
+  @apply text-2xl md:text-3xl;
+}
+
+h3,
+.logo {
+  @apply text-lg md:text-xl mb-2 mt-6;
+  font-family: var(--font-outfit), serif;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+h4 {
+  @apply md:text-lg font-bold mb-4 mt-4;
+  font-family: var(--font-outfit), serif;
+  color: var(--foreground);
+}
+
+h5 {
+    @apply mb-4 mt-4 italic font-medium;
+    font-family: var(--font-outfit), serif;
+    color: var(--foreground);
+}
+
+/* Side margins must be subtracted from width. A 100%-wide table plus
+   left/right margin overflows; overflow-x: hidden then clips the right side. */
+table,
+.prose table {
+  @apply border-collapse mt-12 mb-6;
+  display: table;
+  box-sizing: border-box;
+  margin-left: 0.75rem;
+  margin-right: 0.75rem;
+  width: calc(100% - 1.5rem);
+  max-width: calc(100% - 1.5rem);
+  table-layout: auto;
+  border: none;
+}
+
+table.indented,
+.prose table.indented {
+    margin-left: 6rem;
+    margin-right: 6rem;
+    width: calc(100% - 12rem);
+    max-width: calc(100% - 12rem);
+}
+
+table.width-auto {
+    width: auto !important;
+}
+
+th,
+td {
+  @apply py-2 px-3 text-left bg-transparent;
+  border: none;
+  color: var(--foreground);
+  word-wrap: break-word;
+  vertical-align: top;
+}
+
+th {
+  @apply font-semibold;
+  border-top: 2px solid #111827;
+  border-bottom: 2px solid #111827;
+}
+
+td {
+  border-bottom: 1px solid #d1d5db;
+}
+
+.dark th {
+  border-top-color: #e5e7eb;
+  border-bottom-color: #e5e7eb;
+}
+
+.dark td {
+  border-bottom-color: #4b5563;
+}
+
+.wireframe-rules-table td,
+.wireframe-rules-table th {
+  vertical-align: top;
+  width: 50%;
+}
+
+/* a {
+  @apply border-b-2 hover:border-b-2;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+a:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+} */
+
+ol {
+  @apply list-decimal pl-12 mb-4;
+  color: var(--foreground);
+}
+
+ul {
+  @apply list-disc pl-6 mb-4;
+  color: var(--foreground);
+}
+
+/* Top-level lists (not nested in li) get more bottom margin */
+ul:not(li ul),
+ol:not(li ol) {
+  @apply mb-6;
+}
+
+/* Nested lists keep smaller margin */
+li ul,
+li ol {
+  @apply mb-2;
+}
+
+p {
+  @apply mb-4;
+  color: var(--foreground);
+}
+
+li {
+  color: var(--foreground);
+}
+
+blockquote {
+  @apply mt-8 bg-[#a3e6ff44] dark:bg-sky-950 p-4 !mb-10 !border-l-12 !border-[#8eddff];
+  border: none;
+
+  details, .prose details.mb-4 {
+    margin-top: 0 !important;
+    .hljs, code {
+      @apply bg-transparent dark:bg-transparent;
+    }
+  }
+}
+
+blockquote h2, blockquote h3, blockquote h4, blockquote h5 {
+  @apply !mt-0;
+}
+
+blockquote > *:last-child {
+  @apply !mb-0;
+}
+
+blockquote .hljs, blockquote code {
+    @apply bg-white dark:bg-black;
+}
+
+.dark blockquote {
+  color: #e5e7eb;
+}
+
+  
+.info:not(.badge),
+div.info,
+blockquote.info {
+  @apply bg-[#a3e6ff44] p-4 dark:!bg-sky-950 !border-l-12 !border-[#8eddff];
+  border: none;
+}
+
+.blockquote-no-margin {
+  margin-top: 0;
+}
+
+blockquote.info.new {
+  @apply bg-[#a3e6ff44] dark:!bg-sky-950 !border-l-12 !border-[#8eddff];
+  border: none;
+}
+
+table.small {
+  max-width: 400px;
+}
+
+table.medium {
+  max-width: 600px;
+}
+
+img.medium {
+  max-width: 70%;
+  @apply mb-4;
+}
+
+ul.checkbox-list,
+ol.checkbox-list {
+  @apply list-none pl-0;
+}
+
+ul.compact,
+ol.compact {
+  @apply my-2;
+}
+
+blockquote.reference {
+    @apply bg-[#a3e6ff44] p-4 dark:!bg-sky-950 !border-l-12 !border-[#8eddff];
+    border: none;
+  }
+  
+ul + blockquote.info,
+ol + blockquote.info,
+li + blockquote.info {
+  @apply !mt-8;
+}
+  
+blockquote.info > h1:first-child,
+blockquote.info > h2:first-child,
+blockquote.info > h3:first-child,
+blockquote.info > h4:first-child {
+  @apply !mt-0;
+}
+  
+blockquote.info h2 {
+  @apply !mt-0;
+}
+
+blockquote.info > *:last-child {
+  @apply !mb-0;
+}
+  
+/* Remove bottom margin from nested list items */
+ul ul li,
+ol ol li,
+ul ol li,
+ol ul li {
+  @apply !mb-0;
+}
+
+.list-tight li, .compact li {
+    @apply !mb-0;
+}
+  
+.extra-list-spacing > li {
+    @apply !mb-12;
+}
+  
+.list-spaced li {
+    @apply !mb-4;
+}
+
+.alpha-list {
+    list-style: lower-alpha;
+    padding-left: 1rem;
+}
+
+/* Hide bullets for list items with checkboxes and use flexbox layout */
+li:has(input[type="checkbox"]) {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.0rem; /* Add spacing between checkbox items */
+  }
+  
+  /* Checkbox column - narrow, fixed width */
+  li:has(input[type="checkbox"]) input[type="checkbox"] {
+    flex-shrink: 0;
+    margin-right: 0;
+    margin-top: 0.4rem;
+  }
+  
+  /* Text content column - takes remaining space */
+  li:has(input[type="checkbox"]) .checkbox-content-wrapper {
+    flex: 1;
+    min-width: 0; /* Allows text to wrap properly */
+  }
+  
+  /* Strikethrough for checked items - target the content wrapper */
+  li:has(input[type="checkbox"]:checked) .checkbox-content-wrapper,
+  li.checkbox-checked .checkbox-content-wrapper {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+  
+  /* But don't strikethrough the checkbox itself */
+  li:has(input[type="checkbox"]:checked) input[type="checkbox"],
+  li.checkbox-checked input[type="checkbox"] {
+    text-decoration: none;
+    opacity: 1;
+  }
+
+.syllabus-page,
+.assignment-page {
+  li {
+    @apply mb-1;
+  }
+  ul li {
+    @apply mb-2;
+  }
+  .prose ul li {
+    @apply mb-2;
+  }
+  table li {
+    @apply mb-0;
+  }
+  ul,
+  ol {
+    @apply mb-2;
+  }
+  table {
+    @apply !mb-6;
+  }
+}
+
+
+
+/* Tutorial02 specific styles - remove margin from li in blockquotes */
+.assignment-page-tutorial02 blockquote li {
+  @apply !mb-0;
+}
+
+.syllabus-page {
+  h2:not(blockquote h2) {
+    @apply text-gray-900 dark:text-gray-300 border-gray-900 dark:border-gray-300 border-b-4 pb-2 mb-4;
+  }
+  h3:not(blockquote h3) {
+    @apply text-xl md:text-2xl text-gray-800 dark:text-gray-300 pb-0 mb-2;
+  }
+  h4:not(blockquote h4) {
+    @apply border-b-1 border-gray-400 dark:border-gray-600 pb-0 mb-1;
+  }
+  ul li::marker,
+  ol li::marker {
+    color: var(--primary);
+  }
+  ol > li > p:has(+ ol),
+  ol > li > p:has(+ ul),
+  ol > li > p:has(+ p) {
+    @apply mb-1;
+  }
+  ol ul {
+    @apply mt-0;
+  }
+  ol ul li {
+    @apply !my-0;
+  }
+  blockquote {
+    @apply !bg-[#a3e6ff44] dark:bg-blue-950 px-4 py-8 !mb-10 !border-l-12 !border-[#8eddff];
+    /* border: none;
+    border-left: 4px solid #60a5fa; */
+  }
+}
+
+/* Match syllabus section headings on activities and labs */
+.activity-content h2:not(blockquote h2),
+.lab-page h2:not(blockquote h2) {
+  @apply text-gray-900 dark:text-gray-300 border-gray-900 dark:border-gray-300 border-b-4 pb-2 mb-4;
+}
+
+/* Activity page specific styles */
+.assignment-page.activity-content,
+.activity-content {
+  /* Enhanced blockquotes for callouts */
+  blockquote {
+    @apply p-4 my-6 bg-[#a3e6ff44] dark:bg-sky-950 !border-l-12 !border-[#8eddff];
+    border: none;
+  }
+
+  /* Enhanced checklists */
+  input[type="checkbox"] {
+    @apply w-5 h-5 rounded border-2 border-gray-300 dark:border-gray-800;
+    accent-color: var(--primary);
+    margin-right: 0.75rem;
+    cursor: pointer;
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  /* Horizontal rules with gradient */
+  hr {
+    @apply my-8 border-0;
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--border) 20%,
+      var(--border) 100%,
+      transparent
+    );
+  }
+
+  /* Code blocks: no overrides here, so they use the same .hljs styling
+     as resource pages (see "Syntax highlighting styles" below). */
+
+  /* Better list spacing and styling - more compact */
+  ul,
+  ol {
+    @apply space-y-1;
+  }
+
+  li {
+    @apply mb-1;
+    line-height: 1.5;
+  }
+
+  ul li::marker {
+    color: var(--primary);
+  }
+
+  /* Enhanced headings */
+  h2 {
+    @apply mt-0 pt-0 text-2xl md:text-3xl;
+    /* color: var(--primary); */
+    position: relative;
+  }
+
+  h2:not(:first-child) {
+    @apply mt-6 pt-6 mb-3;
+  }
+
+  /* Horizontal rule - 2px line, 100% width, centered */
+  /* h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0.4rem;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+  } */
+
+  /* Better spacing for sections */
+  h2 + p,
+  h3 + p {
+    @apply mt-2;
+  }
+
+  /* Enhanced links */
+  a {
+    @apply transition-colors duration-200;
+    color: var(--link);
+  }
+
+  a:hover {
+    @apply opacity-80;
+  }
+}
+
+/* Markdown checkbox styles - scoped to avoid interfering with other checkboxes */
+.markdown-checkbox {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  flex-shrink: 0;
+  margin-top: 0.4rem;
+}
+
+.markdown-checkbox-line {
+  @apply !ml-6;
+  pointer-events: auto !important;
+}
+
+.markdown-checkbox-content {
+  flex: 1;
+  min-width: 0;
+  transition: text-decoration 0.2s ease, opacity 0.2s ease;
+}
+
+/* Strikethrough and opacity for checked checkboxes */
+.markdown-checkbox:checked + .markdown-checkbox-content {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Prose links styling for all pages (syllabus, assignments, etc.) */
+.prose a,
+.schedule-content a,
+a.text-blue-600,
+a.text-blue-400,
+a.text-blue-200,
+.schedule-content button.text-blue-600,
+.schedule-content button.text-blue-400,
+.dark .prose a,
+.dark .schedule-content a,
+.dark a.text-blue-600,
+.dark a.text-blue-400,
+.dark a.text-blue-200,
+.dark .schedule-content button.text-blue-600,
+.dark .schedule-content button.text-blue-400 {
+  color: var(--link);
+}
+
+.prose a:hover,
+.schedule-content a:hover,
+.schedule-content button.text-blue-600:hover,
+.schedule-content button.text-blue-400:hover,
+a.hover\:text-blue-600:hover,
+a.hover\:text-blue-400:hover,
+a.dark\:hover\:text-blue-400:hover,
+a.dark\:hover\:text-blue-300:hover,
+a.dark\:hover\:text-blue-200:hover,
+a.dark\:hover\:text-blue-100:hover {
+  color: var(--link);
+}
+
+.schedule-content a {
+  text-decoration: none;
+  transition: text-decoration 0.2s ease;
+}
+
+.schedule-content a:hover {
+  text-decoration: underline;
+}
+
+.toc-link,
+.toc-link:hover,
+.dark .toc-link,
+.dark .toc-link:hover {
+  color: var(--link) !important;
+}
+
+.toc-link:not(.toc-active) {
+  color: #6b7280 !important;
+}
+
+.dark .toc-link:not(.toc-active) {
+  color: #f3f4f6 !important;
+}
+
+.toc-link:not(.toc-active):hover,
+.dark .toc-link:not(.toc-active):hover {
+  color: var(--link) !important;
+}
+
+
+/* Numbered steps styling */
+.prose ol li {
+  @apply pl-2;
+  counter-increment: list-counter;
+}
+
+/* Better spacing for nested lists */
+.prose ul ul,
+.prose ol ol,
+.prose ul ol,
+.prose ol ul {
+  @apply mt-2 mb-2;
+}
+
+/* stylelint-disable-next-line */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Global base styles */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+/* Custom global styles */
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Disable html overflow on desktop pages using ContentLayout (mobile uses body scroll) */
+@media (min-width: 1024px) {
+  html.content-layout-page {
+    overflow-y: hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Custom utility classes that can't be done with Tailwind */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* .hover-lift {
+  transition: transform 0.2s ease-in-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+} */
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+}
+
+/* Layout overrides - ensure consistent positioning across all pages */
+main[data-layout] {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Prevent layout shift - apply immediately for all ContentLayout variants */
+main > div.relative {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+img.frame {
+    border: none;
+    border-left: 4px solid #ccc;
+    padding: 10px;
+    @apply mb-4;
+}
+img.xsmall {
+    max-width: 250px;
+    width: 60%;
+    @apply mb-4;
+}
+img.small {
+    max-width: 450px;
+    width: 60%;
+    @apply mb-4;
+}
+img.large {
+    max-width: 100%;
+    width: 100%;
+    @apply mb-4;
+}
+
+
+
+
+code {
+  @apply bg-gray-100 dark:bg-gray-800 p-1 text-sm;
+  color: inherit;
+  font-size: 0.875em;
+}
+
+.dark code {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+/* Inline code (single backticks): bold text, no background or border.
+   Applies everywhere (resources, activities, labs, callouts, dark mode).
+   Code blocks (pre > code) are styled by .hljs instead. */
+:not(pre) > code,
+.dark :not(pre) > code {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  font-weight: 700;
+}
+
+/* Ensure code tags in prose content are dark-friendly */
+.dark .prose code {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  padding: 0.125rem 0.375rem;
+}
+
+/* Ensure code tags in prose/markdown content are dark-friendly */
+.dark .prose code,
+.dark p code,
+.dark li code,
+.dark span code,
+.dark div code {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0;
+}
+
+/* Syntax highlighting styles */
+.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0.5em;
+  background: #f6f8fa;
+  border-radius: 0;
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 1em 0;
+  white-space: pre;
+}
+
+/* Ensure pre and code elements preserve whitespace */
+pre,
+pre code {
+  white-space: pre !important;
+}
+
+/* Subtle scrollbar for code blocks */
+.hljs::-webkit-scrollbar {
+  height: 10px;
+}
+
+.hljs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hljs::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.hljs::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.dark .hljs::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dark .hljs::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.dark .hljs {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+/* Copy code button styles */
+.copy-code-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.copy-code-button:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: #9ca3af;
+  color: #111827;
+}
+
+.copy-code-button:active {
+  transform: scale(0.95);
+}
+
+.copy-code-button.copied {
+  background: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.copy-code-button.copied:hover {
+  background: #059669;
+  border-color: #059669;
+}
+
+.copy-code-button svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.copy-code-text {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Dark mode copy button */
+.dark .copy-code-button {
+  background: rgba(31, 41, 55, 0.95);
+  border-color: #4b5563;
+  color: #e5e7eb;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dark .copy-code-button:hover {
+  background: rgba(31, 41, 55, 1);
+  border-color: #6b7280;
+  color: #f9fafb;
+}
+
+.dark .copy-code-button.copied {
+  background: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.dark .copy-code-button.copied:hover {
+  background: #059669;
+  border-color: #059669;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #6a737d;
+  font-style: italic;
+}
+
+.dark .hljs-comment,
+.dark .hljs-quote {
+  color: #94a3b8;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #d73a49;
+}
+
+.dark .hljs-keyword,
+.dark .hljs-selector-tag,
+.dark .hljs-subst {
+  color: #f87171;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #005cc5;
+}
+
+.dark .hljs-number,
+.dark .hljs-literal,
+.dark .hljs-variable,
+.dark .hljs-template-variable,
+.dark .hljs-tag .hljs-attr {
+  color: #60a5fa;
+}
+
+.hljs-string,
+.hljs-doctag {
+  color: #032f62;
+}
+
+.dark .hljs-string,
+.dark .hljs-doctag {
+  color: #93c5fd;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id {
+  color: #6f42c1;
+  font-weight: bold;
+}
+
+.dark .hljs-title,
+.dark .hljs-section,
+.dark .hljs-selector-id {
+  color: #a78bfa;
+}
+
+.hljs-subst {
+  font-weight: normal;
+}
+
+.hljs-type,
+.hljs-class .hljs-title {
+  color: #6f42c1;
+  font-weight: bold;
+}
+
+.dark .hljs-type,
+.dark .hljs-class .hljs-title {
+  color: #a78bfa;
+}
+
+.hljs-tag,
+.hljs-name,
+.hljs-attribute {
+  color: #22863a;
+  font-weight: normal;
+}
+
+.dark .hljs-tag,
+.dark .hljs-name,
+.dark .hljs-attribute {
+  color: #4ade80;
+}
+
+.hljs-regexp,
+.hljs-link {
+  color: #032f62;
+}
+
+.dark .hljs-regexp,
+.dark .hljs-link {
+  color: #93c5fd;
+}
+
+.hljs-symbol,
+.hljs-bullet {
+  color: #e36209;
+}
+
+.dark .hljs-symbol,
+.dark .hljs-bullet {
+  color: #fb923c;
+}
+
+.hljs-built_in,
+.hljs-builtin-name {
+  color: #e36209;
+}
+
+.dark .hljs-built_in,
+.dark .hljs-builtin-name {
+  color: #fb923c;
+}
+
+.hljs-meta {
+  color: #6a737d;
+  font-weight: bold;
+}
+
+.dark .hljs-meta {
+  color: #94a3b8;
+}
+
+.hljs-deletion {
+  background: #ffeef0;
+}
+
+.dark .hljs-deletion {
+  background: #7f1d1d;
+}
+
+.hljs-addition {
+  background: #f0fff4;
+}
+
+.dark .hljs-addition {
+  background: #14532d;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+.codepen-frame {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+
+/* Custom spacing for societal-implications activity */
+.societal-implications-content.prose ol li {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Badge style for optional items */
+.badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem; /* text-xs */
+  line-height: 1.25;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background-color: #fffbeb; /* amber-50 */
+  color: #374151; /* gray-700 */
+  vertical-align: text-top;
+}
+
+/* In h3: mid size to match heading */
+h3 .badge, h4 .badge  {
+  padding: 0.2rem 0.65rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  /* margin-right: 0.35rem; */
+}
+
+/* In h2: larger to match heading */
+h2 .badge {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  /* margin-right: 0.4rem; */
+}
+
+.badge.success {
+  background-color: #f0fdf4; /* green-50 */
+  color: #374151;
+}
+
+.badge.info {
+  background-color: #e0f2fe;
+  color: #0c4a6e;
+  border-radius: 0.375rem;
+  padding: 0.15rem 0.65rem;
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+
+.badge.person-a {
+  background-color: #e0f2fe;
+  color: #0c4a6e;
+  /* margin-right: 0.35rem; */
+}
+
+.badge.person-b {
+  background-color: #ffedd5;
+  color: #9a3412;
+  /* margin-right: 0.35rem; */
+}
+
+.dark .badge.info,
+.dark .badge.person-a {
+  background-color: #0c4a6e;
+  color: #e0f2fe;
+}
+
+.dark .badge.person-b {
+  background-color: #9a3412;
+  color: #ffedd5;
+}
+
+.os-icon {
+  @apply inline-flex items-center align-middle mr-1.5;
+}
+
+.os-icon i {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.os-icon.mac {
+  color: #334155; /* slate-700 */
+}
+
+.os-icon.windows {
+  color: #0284c7; /* sky-600 */
+}
+
+.os-icon.linux {
+  color: #ca8a04; /* yellow-600 */
+}
+
+.dark .os-icon.mac {
+  color: #e2e8f0;
+}
+
+.dark .os-icon.windows {
+  color: #7dd3fc;
+}
+
+.dark .os-icon.linux {
+  color: #facc15;
+}
+
+.dark .badge {
+  background-color: #374151; /* gray-700 */
+  color: #9ca3af; /* gray-400 */
+  border-color: #4b5563; /* gray-600 */
+}
+
+a.badge:any-link {
+  background-color: var(--link);
+  color: #fff;
+}
+
+/* Download button styling */
+.button, .nu-button {
+  @apply inline-flex items-center gap-2 px-4 py-2 font-medium !text-black dark:!text-white bg-gray-200 dark:bg-gray-800;
+}
+
+.button:hover,.nu-button:hover {
+    @apply bg-gray-300 dark:bg-gray-600;
+}
+
+.button i, .nu-button i {
+  font-size: 0.875rem;
+}
+
+.dark .button, .dark .nu-button {
+  @apply bg-blue-500 text-white
+}
+
+.dark .button:hover, .dark .nu-button:hover {
+    @apply bg-blue-400 text-white
+}
+
+/* Cheatsheet styles */
+.cheatsheet-content h2 {
+  @apply text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4;
+}
+
+.cheatsheet-content table.cheatsheet-table {
+  @apply w-full border-collapse mt-4;
+}
+
+.cheatsheet-content table.cheatsheet-table thead {
+  @apply bg-transparent;
+}
+
+.cheatsheet-content table.cheatsheet-table th {
+  @apply px-4 py-3 text-left font-semibold text-gray-900 dark:text-gray-100 bg-transparent;
+}
+
+.cheatsheet-content table.cheatsheet-table td {
+  @apply px-4 py-3 text-gray-700 dark:text-gray-300 bg-transparent;
+}
+
+.cheatsheet-content table.cheatsheet-table td:first-child {
+  @apply font-mono text-sm;
+  color: var(--foreground);
+}
+
+.cheatsheet-content table.cheatsheet-table code {
+  @apply font-mono text-sm;
+  color: var(--foreground);
+}
+
+.answer-sm {
+    @apply mb-4 p-4;
+    border: none;
+    border-bottom: 2px solid currentColor;
+    height: 50px;
+}
+
+.answer-md {
+    @apply mb-4 p-4;
+    border: none;
+    border-bottom: 2px solid currentColor;
+    height: 150px;
+}
+
+.answer-lg {
+    @apply mb-4 p-4;
+    border: none;
+    border-bottom: 2px solid currentColor;
+    height: 300px;
+}
+
+.answer-xl {
+    @apply mb-4 p-4;
+    border: none;
+    border-bottom: 2px solid currentColor;
+    height: 450px;
+}
+
+
+/* Fade in/out animation for reset message */
+@keyframes fade-in-out {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
+
+.animate-fade-in-out {
+  animation: fade-in-out 3s ease-in-out;
+}
+
+/* Auto-caret styling for markdown <details><summary>...</summary></details> blocks */
+/* mb-4 is applied when closed, removed when open */
+.prose details.mb-4 {
+    @apply mt-8;
+    transition: margin-bottom 0.3s ease-out;
+}
+
+.prose details.mb-4:not([open]) {
+    @apply mb-4;
+}
+
+.prose details.mb-4[open] {
+    @apply mb-0;
+}
+
+.prose details > summary {
+    @apply cursor-pointer font-semibold select-none leading-snug;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expected-output toggle in labs: tighter above, roomier below */
+.prose details.expected-output {
+    margin-top: 0.25rem !important;
+    margin-bottom: 2.5rem !important;
+}
+
+/* Expected-output toggle in labs: blue text */
+.prose details.expected-output > summary {
+    color: #1d4ed8;
+}
+
+.prose details.expected-output > summary:hover {
+    color: #1e40af;
+    text-decoration: underline;
+}
+
+.dark .prose details.expected-output > summary {
+    color: #93c5fd;
+}
+
+.dark .prose details.expected-output > summary:hover {
+    color: #bfdbfe;
+}
+
+/* Level-specific sizes matching prose headings */
+.prose details.collapsible-h1 > summary {
+    @apply text-4xl md:text-5xl;
+}
+
+.prose details.collapsible-h2 > summary {
+    @apply text-2xl md:text-3xl font-bold;
+}
+
+.prose.final-study-guide details.collapsible-h2 > summary {
+    @apply text-xl md:text-2xl;
+}
+
+.prose details.collapsible-h3 > summary {
+    @apply text-lg md:text-xl font-bold;
+}
+
+.prose details.collapsible-h4 > summary {
+    @apply md:text-lg font-bold;
+}
+
+.prose details.collapsible-h5 > summary {
+    /* Base size, no explicit text size needed */
+}
+  
+.prose details > summary::-webkit-details-marker {
+    display: none;
+}
+  
+.prose details > summary::before {
+    content: "\f105"; /* fa-angle-right */
+    font-family: "Font Awesome 6 Free", sans-serif;
+    font-weight: 900;
+    display: inline-block;
+    font-size: 0.875rem;
+    line-height: 1;
+    width: 0.875rem;
+    transition: transform 0.2s ease-out;
+}
+  
+.prose details[open] > summary::before {
+    content: "\f107"; /* fa-angle-down */
+}
+
+/* Add left margin to content inside details to align with heading text */
+/* Icon width (0.875rem) + gap (0.5rem) = ~1.375rem, round to 1.5rem for clean alignment */
+.prose details > *:not(summary) {
+    @apply ml-6;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.prose details[open] > *:not(summary) {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* {% expand-all %} heading that remote-controls one-level-down collapsibles */
+.prose .expand-all-heading {
+  @apply flex items-center gap-2 mb-4 w-full;
+}
+
+.prose .expand-all-h2 > .expand-all-heading {
+  @apply mt-8;
+}
+
+.prose .expand-all-heading > :is(h1, h2, h3, h4, h5) {
+  @apply !mt-0 !mb-0 flex-1 min-w-0;
+}
+
+.prose .expand-all-section {
+  @apply mb-8;
+}
+
+.prose .expand-all-toggle {
+  @apply p-1.5 text-black dark:text-gray-200 hover:text-sky-700 dark:hover:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-full w-7 h-7 transition-all duration-200 flex items-center justify-center shrink-0 ml-auto;
+}
+
+/* Keep the syllabus underline across the full h2 + toggle row */
+.syllabus-page .expand-all-h2 > .expand-all-heading,
+.activity-content .expand-all-h2 > .expand-all-heading,
+.lab-page .expand-all-h2 > .expand-all-heading {
+  @apply border-b-4 border-gray-900 dark:border-gray-300 pb-2 mb-4;
+}
+
+.syllabus-page .expand-all-h2 > .expand-all-heading > h2,
+.activity-content .expand-all-h2 > .expand-all-heading > h2,
+.lab-page .expand-all-h2 > .expand-all-heading > h2 {
+  @apply border-b-0 pb-0 mb-0;
+}
+
+.prose .expand-all-toggle-icon {
+  @apply relative inline-flex flex-col items-center justify-center h-3.5 w-3.5;
+}
+
+.prose .expand-all-section[data-expanded] .expand-all-toggle-icon {
+  flex-direction: column-reverse;
+}
+
+.prose .expand-all-toggle-icon i {
+  @apply text-[0.6rem] leading-none;
+}
+
+.prose .expand-all-toggle-icon i + i {
+  @apply -mt-0.5;
+}
+
+.prose .expand-all-section[data-expanded] .expand-all-toggle-icon i + i {
+  @apply mt-0 -mb-0.5;
+}
+
+/* Side-by-side parallel task columns (e.g. Person A / Person B) */
+.prose .parallel-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  align-items: stretch;
+}
+
+.prose .parallel-column {
+  min-width: 0;
+}
+
+.prose .parallel-column > :first-child {
+  margin-top: 0 !important;
+}
+
+@media (min-width: 640px) {
+  .prose .parallel-column:first-child {
+    border-right: 4px dashed #999;
+    padding-right: 1.5rem;
+  }
+
+  .dark .prose .parallel-column:first-child {
+    border-right-color: #374151;
+  }
+}
+
+
+/* Print stylesheet overrides */
+
+.print-only {
+    display: none;
+}
+@media print {
+    .page-break {
+        break-before: page;          /* modern */
+        page-break-before: always;   /* older browsers */
+    }
+
+    h1 {
+        @apply mt-0 mb-4;
+    }
+
+    /* Hide global navigation and side navigation in print */
+    nav,                       /* all semantic nav regions (breadcrumbs, TOCs, etc.) */
+    #breadcrumbs,             /* breadcrumbs */
+    .quick-links-nav,          /* right-hand quick links */
+    footer, 
+    .resources-nav {           /* resources sidebar nav */
+        display: none !important;
+    }
+
+    .print-only {
+        @apply block mb-12;
+    }
+}
+
+/* Sharp corners: keep circular controls (toggles, dots) */
+.rounded,
+.rounded-sm,
+.rounded-md,
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl,
+.rounded-t-lg,
+.rounded-r-lg,
+.rounded-l-lg,
+.rounded-b-lg {
+  border-radius: 0 !important;
+}
+
+/* Practice (not submitted) callouts: yellow, to contrast with the blue .info callouts */
+.practice,
+div.practice,
+blockquote.practice,
+.lab-page blockquote.practice {
+  @apply p-4 !bg-amber-50 dark:!bg-amber-950/40 !border-l-12 !border-amber-300 dark:!border-amber-600;
+  border: none;
+}
+
+/* "Submit" badge for headings of required sections: a solid pill */
+.badge.submit {
+  background-color: #0369a1; /* sky-700 */
+  color: #ffffff;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.dark .badge.submit {
+  background-color: #38bdf8; /* sky-400 */
+  color: #082f49; /* sky-950 */
+}
+
+/* Animated git history diagrams (final study guide).
+   Markup is generated by scripts/gen-git-diagrams.py. Every animation is paused and scrubbed with --p
+   (percent of the timeline); MarkdownContent.tsx moves --p between the per-step resting points. */
+.git-anim-card { margin: 1rem 0 1.5rem; padding: 1rem; border: 2px solid #cbd5e1; border-radius: 12px; background: #ffffff; }
+.dark .git-anim-card { border-color: #374151; background: #111827; }
+.prose details.git-anim-card > summary { font-size: 1.15rem; font-weight: 700; line-height: 1.3; cursor: pointer; align-items: center; }
+.git-anim-card[open] > summary { margin-bottom: 0.75rem; padding-bottom: 0.6rem; border-bottom: 2px solid #e5e7eb; }
+.dark .git-anim-card[open] > summary { border-bottom-color: #374151; }
+.prose details.git-anim-card > *:not(summary) { margin-left: 0; }
+.git-anim-figure { position: relative; margin: 0; }
+.git-anim-figure:focus-visible { outline: 3px solid #6b7280; outline-offset: 2px; }
+.git-anim-figure figcaption { font-size: 0.85rem; text-align: center; margin-top: 0.25rem; }
+.git-anim-stage { position: relative; }
+.git-anim {
+  --ga-node: #dbeafe; --ga-new: #bbf7d0; --ga-stroke: #1e3a8a; --ga-text: #111827;
+  --ga-box: #f3f4f6; --ga-box-stroke: #6b7280; --ga-ptr: #fef3c7; --ga-ptr-stroke: #b45309;
+  --ga-copy: #f59e0b; --ga-base: #2563eb;
+  width: 100%; max-width: 800px; height: auto; display: block; margin: 0 auto;
+}
+.dark .git-anim {
+  --ga-node: #1e3a8a; --ga-new: #166534; --ga-stroke: #93c5fd; --ga-text: #f3f4f6;
+  --ga-box: #1f2937; --ga-box-stroke: #6b7280; --ga-ptr: #78350f; --ga-ptr-stroke: #fbbf24;
+  --ga-copy: #fbbf24; --ga-base: #60a5fa;
+}
+.git-anim * { transform-box: view-box; }
+.git-anim .ga-node { fill: var(--ga-node); stroke: var(--ga-stroke); stroke-width: 2; }
+.git-anim .ga-node.ga-new { fill: var(--ga-new); }
+.git-anim .ga-ghost { stroke-dasharray: 4 3; }
+.git-anim .ga-ghost-conflict { stroke: #dc2626; stroke-width: 3; }
+.git-anim .ga-conflict { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.5; }
+.dark .git-anim .ga-conflict { fill: #7f1d1d; stroke: #f87171; }
+.git-anim .ga-conflict-text { fill: #7f1d1d; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.dark .git-anim .ga-conflict-text { fill: #fee2e2; }
+.git-anim .ga-letter { fill: var(--ga-text); font-weight: 700; font-family: inherit; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.git-anim .ga-edge { stroke: var(--ga-text); stroke-width: 2; fill: none; }
+.git-anim .ga-trail { stroke: var(--ga-copy); stroke-dasharray: 6 5; }
+.git-anim .ga-arrowhead { fill: var(--ga-text); }
+.git-anim .ga-box { fill: var(--ga-box); stroke: var(--ga-box-stroke); stroke-width: 1.5; }
+.git-anim .ga-ptr { fill: var(--ga-ptr); stroke: var(--ga-ptr-stroke); stroke-width: 1.5; }
+.git-anim .ga-ptr-text { fill: var(--ga-text); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.git-anim .ga-head-rect { fill: #111827; }
+.dark .git-anim .ga-head-rect { fill: #f3f4f6; }
+.git-anim .ga-head-text { fill: #ffffff; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.dark .git-anim .ga-head-text { fill: #111827; }
+.git-anim .ga-hl { fill: none; stroke: var(--ga-copy); stroke-width: 3.5; }
+.git-anim .ga-hl-base { stroke: var(--ga-base); }
+
+/* Overlays must never swallow clicks meant for commits (e.g. the invisible ghost copies parked on the originals) */
+.git-anim [class*="ga-fly"], .git-anim .ga-hl, .git-anim .ga-trail, .git-anim .ga-conflict, .git-anim .ga-conflict-text { pointer-events: none; }
+
+/* Clickable commits */
+.git-anim .ga-commit { cursor: pointer; outline: none; }
+.git-anim .ga-ring-sel { fill: none; stroke: var(--ga-ptr-stroke); stroke-width: 3; opacity: 0; }
+.git-anim .ga-commit:hover .ga-ring-sel, .git-anim .ga-commit:focus-visible .ga-ring-sel, .git-anim .ga-commit.ga-selected .ga-ring-sel { opacity: 1; }
+.git-anim-files:empty { display: none; }
+.git-anim-files { margin: 0.75rem auto 0; max-width: 640px; padding: 0.6rem 0.9rem; border: 1.5px solid #94a3b8; border-radius: 8px; background: #f8fafc; font-size: 0.85rem; }
+.dark .git-anim-files { background: #1f2937; border-color: #4b5563; }
+.git-anim-files table { width: 100%; border-collapse: collapse; margin: 0.4rem 0; }
+.git-anim-files th, .git-anim-files td { text-align: left; padding: 0.15rem 0.5rem; border: 0; }
+.git-anim-files .gaf-modified { font-weight: 700; background: #fef3c7; color: #111827; }
+.dark .git-anim-files .gaf-modified { background: #78350f; color: #f3f4f6; }
+.git-anim-files .gaf-conflict { background: #fecaca; color: #7f1d1d; }
+.dark .git-anim-files .gaf-conflict { background: #7f1d1d; color: #fee2e2; }
+.git-anim-files .gaf-same { opacity: 0.6; }
+.git-anim-files .gaf-note { margin: 0.25rem 0 0; font-style: italic; }
+
+/* Step panel */
+.git-anim-steps { margin: 0.75rem auto 0; max-width: 640px; font-size: 0.9rem; }
+.git-anim-steps ol { list-style: none; margin: 0; padding: 0; }
+.git-anim-steps li { margin: 0 0 0.75rem; }
+.git-anim-figure[data-ga-ready] .gas-step:not(.is-active) { display: none; }
+.git-anim-figure:not([data-ga-ready]) .git-anim-footer { display: none; }
+.gas-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; margin-bottom: 0.4rem; }
+.gas-num { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 9999px; background: #111827; color: #fff; font-weight: 700; font-size: 0.85rem; flex: none; }
+.dark .gas-num { background: #f3f4f6; color: #111827; }
+.gas-cmd { background: #0f172a; color: #e2e8f0; border-radius: 6px; padding: 0.3rem 0.7rem; margin-bottom: 0.25rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.gas-cmd code { background: transparent; color: inherit; padding: 0; font-size: 0.85rem; }
+.gas-cmd::before { content: "$ "; color: #4ade80; }
+.gas-branch { margin: 0.4rem 0 0.25rem; font-size: 0.85rem; }
+.gas-branch code { font-size: 0.8rem; }
+.gas-pill { display: inline-block; padding: 0.05rem 0.6rem; border-radius: 9999px; background: #fef3c7; border: 1.5px solid #b45309; color: #111827; font-weight: 700; font-size: 0.8rem; }
+.dark .gas-pill { background: #78350f; border-color: #fbbf24; color: #f3f4f6; }
+.gas-effect { margin: 0.25rem 0 0; }
+/* earlier commands in the session: shown dimmed, never retyped */
+.gas-cmd.gas-old { opacity: 0.55; }
+.gas-cmd.gas-pending { display: none; }
+.gas-cmd.gas-out { color: #94a3b8; }
+.gas-cmd.gas-out::before { content: none; }
+.gas-cmd.gas-out code { font-style: italic; }
+.gas-cmd.gas-note code { white-space: pre-wrap; display: block; }
+.gas-cmd.gas-note { padding: 0.5rem 0.7rem; }
+.gas-branch, .gas-effect { transition: opacity 0.4s ease; }
+.gas-step.is-typing .gas-branch, .gas-step.is-typing .gas-effect { opacity: 0; }
+.gas-cmd.is-current .gas-typed::after { content: "\2588"; color: #4ade80; animation: gas-blink 1s steps(1) infinite; }
+@keyframes gas-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* Previous / Next footer */
+.git-anim-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 2px solid #e5e7eb; }
+.dark .git-anim-footer { border-top-color: #374151; }
+.gas-count { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.git-anim-nav { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.4rem 0.9rem; border-radius: 9999px; cursor: pointer; font-weight: 600; font-size: 0.9rem; border: 2px solid #000; background: #000; color: #fff; }
+.git-anim-nav svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.git-anim-nav:hover:not(:disabled) { background: #fff; color: #000; }
+.git-anim-nav:disabled { opacity: 0.3; cursor: default; }
+.git-anim-nav:focus-visible { outline: 3px solid #6b7280; outline-offset: 2px; }
+.dark .git-anim-nav { border-color: #fff; background: #fff; color: #000; }
+.dark .git-anim-nav:hover:not(:disabled) { background: #000; color: #fff; }
+
+/* Animation plumbing: every animated element carries .gx; all are paused and positioned by --p */
+.git-anim .gx {
+  animation-duration: var(--ga-dur, 16s); animation-iteration-count: 1; animation-timing-function: ease-in-out;
+  animation-fill-mode: both; animation-play-state: paused;
+  animation-delay: calc(var(--ga-secs, 16) * var(--p, 0) * -0.01s);
+}
+.git-anim .ga-from2 { animation-name: ga-from2; } .git-anim .ga-from3 { animation-name: ga-from3; }
+.git-anim .ga-from4 { animation-name: ga-from4; } .git-anim .ga-from5 { animation-name: ga-from5; }
+.git-anim .ga-only2 { animation-name: ga-only2; } .git-anim .ga-only3 { animation-name: ga-only3; } .git-anim .ga-only4 { animation-name: ga-only4; }
+.git-anim .ga-slide3 { animation-name: ga-slide3; } .git-anim .ga-slide4 { animation-name: ga-slide4; } .git-anim .ga-slide5 { animation-name: ga-slide5; }
+.git-anim .ga-slidelate { animation-name: ga-slidelate; } .git-anim .ga-dimlate { animation-name: ga-dimlate; } .git-anim .ga-headin { animation-name: ga-headin; } .git-anim .ga-headfeat { animation-name: ga-headfeat; }
+.git-anim .ga-fly2 { animation-name: ga-fly2; } .git-anim .ga-fly3 { animation-name: ga-fly3; } .git-anim .ga-fly4 { animation-name: ga-fly4; }
+.git-anim .ga-land2 { animation-name: ga-land2; } .git-anim .ga-land3 { animation-name: ga-land3; } .git-anim .ga-land4 { animation-name: ga-land4; }
+
+@keyframes ga-from2 { 0%, 19% { opacity: 0; } 22%, 100% { opacity: 1; } }
+@keyframes ga-from3 { 0%, 39% { opacity: 0; } 42%, 100% { opacity: 1; } }
+@keyframes ga-from4 { 0%, 59% { opacity: 0; } 62%, 100% { opacity: 1; } }
+@keyframes ga-from5 { 0%, 84% { opacity: 0; } 88%, 100% { opacity: 1; } }
+@keyframes ga-only2 { 0%, 18% { opacity: 0; } 21%, 38% { opacity: 1; } 41%, 100% { opacity: 0; } }
+@keyframes ga-only3 { 0%, 38% { opacity: 0; } 41%, 58% { opacity: 1; } 61%, 100% { opacity: 0; } }
+@keyframes ga-only4 { 0%, 58% { opacity: 0; } 61%, 78% { opacity: 1; } 81%, 100% { opacity: 0; } }
+@keyframes ga-headin { 0%, 4% { opacity: 0; } 12%, 100% { opacity: 1; } }
+@keyframes ga-headfeat { 0%, 4% { opacity: 0; } 12%, 84% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@keyframes ga-slide3 { 0%, 41% { transform: translate(0, 0); } 52%, 100% { transform: translate(var(--dx), var(--dy, 0px)); } }
+@keyframes ga-slide4 { 0%, 61% { transform: translate(0, 0); } 72%, 100% { transform: translate(var(--dx), var(--dy, 0px)); } }
+@keyframes ga-slide5 { 0%, 89% { transform: translate(0, 0); } 97%, 100% { transform: translate(var(--dx), var(--dy, 0px)); } }
+@keyframes ga-slidelate { 0%, 75% { transform: translate(0, 0); } 81%, 100% { transform: translate(var(--dx), var(--dy, 0px)); } }
+@keyframes ga-dimlate { 0%, 75% { opacity: 1; } 81%, 100% { opacity: 0.3; } }
+/* Rebase: a ghost copy flies from the old commit to its new spot, then the real new commit lands */
+@keyframes ga-fly2 { 0%, 20.5% { opacity: 0; transform: translate(0, 0); } 21.5% { opacity: 1; transform: translate(0, 0); } 31% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 32.5%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes ga-fly3 { 0%, 40.5% { opacity: 0; transform: translate(0, 0); } 41.5% { opacity: 1; transform: translate(0, 0); } 51% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 52.5%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes ga-fly4 { 0%, 60.5% { opacity: 0; transform: translate(0, 0); } 61.5% { opacity: 1; transform: translate(0, 0); } 71% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 72.5%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes ga-land2 { 0%, 30% { opacity: 0; } 32%, 100% { opacity: 1; } }
+@keyframes ga-land3 { 0%, 50% { opacity: 0; } 52%, 100% { opacity: 1; } }
+@keyframes ga-land4 { 0%, 70% { opacity: 0; } 72%, 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gas-cmd.is-current .gas-typed::after { animation: none; }
+}
+
+/* Inline quiz buttons (embedded QuizButtons component): same look as the "Take Quiz" button, a bit smaller */
+.quiz-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.5rem 0 1.25rem; }
+.quiz-button { padding: 0.55rem 1.25rem; background: #2563eb; color: #ffffff; font-size: 1rem; font-weight: 500; line-height: 1.3; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); cursor: pointer; transition: background 0.15s; }
+.quiz-button:hover { background: #1d4ed8; }
+.dark .quiz-button { background: #3b82f6; }
+.dark .quiz-button:hover { background: #2563eb; }
+.quiz-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* Full-stack data flow diagram (FullStackFlowDiagram component) */
+.fs-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.fs-tab { padding: 0.35rem 0.9rem; border-radius: 9999px; border: 2px solid #000; background: #fff; color: #000; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.fs-tab.is-selected { background: #000; color: #fff; }
+.fs-tab:focus-visible { outline: 3px solid #6b7280; outline-offset: 2px; }
+.dark .fs-tab { border-color: #fff; background: #111827; color: #fff; }
+.dark .fs-tab.is-selected { background: #fff; color: #000; }
+.fs-stage { overflow-x: auto; }
+.fs-svg { display: block; width: 100%; min-width: 680px; height: auto; font-family: inherit; }
+.fs-node rect { stroke-width: 2; }
+.fs-client rect { fill: #f8fafc; stroke: #475569; }
+.fs-container rect { fill: #f1f5f9; stroke: #64748b; stroke-dasharray: 7 5; }
+.fs-app rect, .fs-inner rect { fill: #dbeafe; stroke: #1e3a8a; }
+.fs-node.is-active rect { stroke: #ea580c; stroke-width: 3; }
+.fs-node.is-pulsing rect { animation: fs-pulse 0.9s ease-out 2; }
+@keyframes fs-pulse { 0%, 100% { stroke-width: 3; } 50% { stroke-width: 6; } }
+.fs-title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+.fs-label { font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: middle; }
+.fs-sub { font-size: 11.5px; fill: #334155; text-anchor: middle; dominant-baseline: middle; }
+.dark .fs-client rect { fill: #111827; stroke: #94a3b8; }
+.dark .fs-container rect { fill: #1f2937; stroke: #94a3b8; }
+.dark .fs-app rect, .dark .fs-inner rect { fill: #1e3a5f; stroke: #93c5fd; }
+.dark .fs-node.is-active rect { stroke: #fb923c; }
+.dark .fs-title, .dark .fs-label { fill: #f3f4f6; }
+.dark .fs-sub { fill: #cbd5e1; }
+.fs-trail { fill: none; stroke-width: 3.5; stroke-linejoin: round; }
+.fs-trail.is-done { opacity: 0.45; }
+.fs-req { stroke: #2563eb; --fs-c: #2563eb; }
+.fs-res { stroke: #16a34a; --fs-c: #16a34a; }
+.fs-int { stroke: #6b7280; --fs-c: #6b7280; }
+.dark .fs-req { stroke: #60a5fa; --fs-c: #60a5fa; }
+.dark .fs-res { stroke: #4ade80; --fs-c: #4ade80; }
+.dark .fs-int { stroke: #9ca3af; --fs-c: #9ca3af; }
+.fs-head { fill: var(--fs-c); stroke: none; }
+.fs-packet circle { fill: var(--fs-c); stroke: #fff; stroke-width: 2; }
+.fs-packet rect { fill: var(--fs-c); stroke: none; }
+.fs-packet text { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.dark .fs-packet text { fill: #0b1220; }
+.fs-legend { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; font-size: 0.8rem; margin: 0.25rem 0 0.5rem; }
+.fs-key { stroke: none; display: inline-flex; align-items: center; gap: 0.35rem; }
+.fs-key::before { content: ""; width: 1.4rem; height: 4px; border-radius: 2px; background: var(--fs-c); }
+.gas-cmd.fs-wire code { font-style: normal; }
+@media (prefers-reduced-motion: reduce) { .fs-node.is-pulsing rect { animation: none; } }
+
