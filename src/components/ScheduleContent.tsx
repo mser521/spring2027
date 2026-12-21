@@ -160,7 +160,7 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
   const featuredModuleIndex = featuredEntry
     ? topics.findIndex((topic) => topic.id === featuredEntry.topic.id)
     : -1;
-  const featuredHeading = beforeTerm || current ? 'This Week' : afterTerm ? 'Final Week' : 'Next Week';
+  const featuredHeading = beforeTerm ? 'First Week' : current ? 'This Week' : afterTerm ? 'Final Week' : 'Next Week';
 
   const upcomingAssignments = useMemo(() => {
     return assignments

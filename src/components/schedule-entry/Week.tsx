@@ -39,7 +39,7 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
           aria-expanded={showDetails}
           aria-controls={`${week.id}-panel`}
           onClick={() => setShowDetails(!showDetails)}
-          className={`${rowClass} w-full cursor-pointer hover:bg-blue-tint focus-visible:-outline-offset-4 ${showDetails ? 'bg-blue-wash' : ''}`}
+          className={`${rowClass} w-full cursor-pointer hover:bg-blue-tint focus-visible:-outline-offset-4 ${showDetails ? 'bg-blue-tint' : ''}`}
         >
           <span className="text-sm font-bold text-bulldog">{week.dateRange}</span>
           <span className="text-[15px] font-semibold">{week.title}</span>
