@@ -583,6 +583,11 @@ a.dark\:hover\:text-blue-100:hover {
   color: #c4b5fd;
 }
 
+.schedule-content a.schedule-reading-link.reading-card-link,
+.schedule-content a.schedule-reading-link.reading-card-link:hover {
+  text-decoration: none;
+}
+
 .schedule-content a.schedule-reading-link:hover,
 .dark .schedule-content a.schedule-reading-link:hover {
   color: #5b21b6;
@@ -655,14 +660,13 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow-x: clip;
 }
 
 
 /* Custom global styles */
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 

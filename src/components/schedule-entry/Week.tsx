@@ -14,6 +14,13 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
   const isHoliday = week.meetings.length > 0 && week.meetings.every((meeting) => meeting.holiday);
   const holidayNote = week.meetings[0]?.topic || 'No class';
   const rowClass = 'grid min-h-13 grid-cols-[6.2rem_minmax(0,1fr)_auto] items-center gap-2 px-3 py-2.5 text-left sm:gap-4 sm:px-5';
+  const dueLabels = week.meetings.flatMap((meeting) => {
+    if (!meeting.due) return [];
+    const items = Array.isArray(meeting.due) ? meeting.due : [meeting.due];
+    return items
+      .filter((item) => typeof item === 'string' || item.draft !== 1)
+      .map((item) => (typeof item === 'string' ? item : item.titleShort || item.title));
+  });
 
   if (isHoliday) {
     return (
@@ -42,7 +49,21 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
           className={`${rowClass} w-full cursor-pointer hover:bg-blue-tint focus-visible:-outline-offset-4 ${showDetails ? 'bg-blue-tint' : ''}`}
         >
           <span className="text-sm font-bold text-bulldog">{week.dateRange}</span>
-          <span className="text-[15px] font-semibold">{week.title}</span>
+          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="text-[15px] font-semibold">{week.title}</span>
+            {!showDetails && dueLabels.length > 0 && (
+              <span className="inline-flex flex-wrap items-center gap-1.5">
+                {dueLabels.map((label, idx) => (
+                  <span
+                    key={`${label}-${idx}`}
+                    className="inline-flex items-center rounded-full bg-[#fcf0de] px-2.5 py-0.5 text-xs font-bold text-[#805022] dark:bg-[#3a2a18] dark:text-[#f0c48a]"
+                  >
+                    Due: {label}
+                  </span>
+                ))}
+              </span>
+            )}
+          </span>
           <ScheduleIcon
             name="chevron"
             size={17}
@@ -58,7 +79,7 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
             showDetails={true}
             setShowDetails={() => {}}
             collapsible={false}
-            enableLocalStorage={false}
+            enableLocalStorage={true}
             nested
             isLastNested={index === week.meetings.length - 1}
           />

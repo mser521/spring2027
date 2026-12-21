@@ -98,6 +98,10 @@ export default function Meeting({
       ? 'Tuesday'
       : meeting.date;
 
+  const readingDueLabel = meeting.date
+    .replace(/^Tu,/, 'Tue,')
+    .replace(/^Th,/, 'Thu,');
+
   // Use checklist hook only if enabled
   const checklist = useMeetingChecklist(meeting, meetingKey, {
     enableLocalStorage: enableChecklist && enableLocalStorage,
@@ -326,7 +330,7 @@ export default function Meeting({
                       <ReadingsList
                         readings={meeting.readings || []}
                         isOptional={false}
-                        title="Required reading"
+                        title={`Required reading (complete before ${readingDueLabel})`}
                         meetingKey={meetingKey}
                         checklist={checklist}
                         enableChecklist={enableChecklist}
@@ -336,7 +340,7 @@ export default function Meeting({
                       <ReadingsList
                         readings={meeting.optionalReadings || []}
                         isOptional={true}
-                        title="Optional reading"
+                        title={`Optional reading (for ${readingDueLabel})`}
                         meetingKey={meetingKey}
                         checklist={checklist}
                         enableChecklist={enableChecklist}

@@ -196,20 +196,20 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
 
   return (
     <div className="schedule-content" suppressHydrationWarning>
-      <section className="relative isolate overflow-hidden rounded-2xl bg-ink px-5 py-7 text-white sm:px-8 sm:py-8 lg:px-9">
+      <section className="relative isolate overflow-hidden rounded-2xl bg-ink px-5 py-5 text-white sm:px-8 sm:py-6 lg:px-9">
         <ScheduleArt />
         <div className="relative md:max-w-[60%]">
-          <p className="mb-3 flex items-center gap-2 text-sm font-bold tracking-[.1em] text-daybreak uppercase">
+          <p className="mb-2 flex items-center gap-2 text-sm font-bold tracking-[.1em] text-daybreak uppercase">
             <span className="size-2 rounded-full bg-morning" />
             {courseConfig.courseNumber}
             <span aria-hidden="true">·</span>
             {courseConfig.semester}
           </p>
-          <h1 className="font-display text-4xl leading-[1.1] font-bold tracking-tight text-white sm:text-[46px] lg:text-[55px]">
+          <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-[42px] lg:text-[48px]">
             Course Schedule
           </h1>
-          <p className="mt-3 text-base text-blue-tint">Tuesday classes, Thursday labs, and assignment deadlines.</p>
-          <p className="mt-2 text-sm text-daybreak">The schedule may change during the semester.</p>
+          <p className="mt-2 text-base text-blue-tint">Tuesday classes, Thursday labs, and assignment deadlines.</p>
+          <p className="mt-1 text-sm text-daybreak">The schedule may change during the semester.</p>
         </div>
       </section>
 
