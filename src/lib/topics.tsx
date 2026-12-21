@@ -69,6 +69,7 @@ export interface TopicWeek {
 export interface Topic {
   id: number;
   title: string;
+  short?: string;
   description: string | React.ReactElement;
   discussionQuestions?: DiscussionQuestion[];
   weeks?: TopicWeek[];
@@ -108,6 +109,7 @@ interface BaseTopicWeek {
 interface BaseTopic {
   id: number;
   title: string;
+  short?: string;
   description: string | React.ReactElement;
   discussionQuestions?: DiscussionQuestion[];
   weeks?: BaseTopicWeek[];

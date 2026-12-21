@@ -50,6 +50,7 @@ type ScheduleWeek = {
 type ScheduleModule = {
   id: number;
   title: string;
+  short?: string;
   description: string;
   weeks: ScheduleWeek[];
 };
@@ -58,6 +59,7 @@ const modules: ScheduleModule[] = [
   {
     "id": 1,
     "title": "Data Literacy and Visual Exploration",
+    "short": "Data literacy",
     "description": "Understand how data structures, analytical questions and visual encodings shape what we can see, interpret and communicate.",
     "weeks": [
       {
@@ -341,6 +343,7 @@ const modules: ScheduleModule[] = [
   {
     "id": 2,
     "title": "Data Wrangling with Python",
+    "short": "Python",
     "description": "Develop computational skills for purpose-driven data preparation, transformation and reproducible analytical workflows.",
     "weeks": [
       {
@@ -467,6 +470,7 @@ const modules: ScheduleModule[] = [
   {
     "id": 3,
     "title": "Applied Quantitative Data Analysis",
+    "short": "Quantitative analysis",
     "description": "Apply prerequisite statistics knowledge to real environmental questions, emphasizing interpretation, visualization and defensible claims rather than mathematical derivations.",
     "weeks": [
       {
@@ -624,6 +628,7 @@ const modules: ScheduleModule[] = [
   {
     "id": 4,
     "title": "Qualitative Data Analysis",
+    "short": "Qualitative analysis",
     "description": "Interpret narrative and visual evidence, examine lived experiences and situated knowledge, and explore how qualitative and quantitative evidence can complement one another.",
     "weeks": [
       {
@@ -741,6 +746,7 @@ const modules: ScheduleModule[] = [
   {
     "id": 5,
     "title": "Visual Communication and Storytelling",
+    "short": "Visual storytelling",
     "description": "Translate evidence into clear, accurate, audience-appropriate communication through narrative, visual design, public engagement and iterative feedback.",
     "weeks": [
       {
@@ -961,12 +967,14 @@ const modules: ScheduleModule[] = [
 export const baseTopics: {
   id: number;
   title: string;
+  short?: string;
   description: string;
   weeks: ScheduleWeek[];
   meetings: ScheduleMeeting[];
 }[] = modules.map((module) => ({
   id: module.id,
   title: module.title,
+  short: module.short,
   description: module.description,
   weeks: module.weeks,
   meetings: module.weeks.flatMap((week): ScheduleMeeting[] => week.meetings),

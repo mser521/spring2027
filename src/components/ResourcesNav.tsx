@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import QuickLinksBoxes, { QuickLinkItem } from './QuickLinksBoxes';
+import { stripBasePath } from '@/lib/base-path';
 
 interface ResourcePage {
   slug: string;
@@ -21,7 +22,7 @@ interface ResourcesNavProps {
 
 export default function ResourcesNav({ resourcePages, quickLinks = [] }: ResourcesNavProps) {
   const [navOpen, setNavOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = stripBasePath(usePathname());
   
   // Group pages by their group field
   const groupedPages = resourcePages.reduce((groups, page) => {

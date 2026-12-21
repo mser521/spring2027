@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { getCourseConfig, getNavConfig } from "@/lib/config";
+import { stripBasePath } from "@/lib/base-path";
 
 export default function Navigation() {
-  const pathname = usePathname();
+  const pathname = stripBasePath(usePathname());
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);

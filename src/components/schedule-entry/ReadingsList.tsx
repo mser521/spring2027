@@ -13,7 +13,6 @@ interface ReadingsListProps {
     toggleChecked: (key: string) => void;
   };
   enableChecklist: boolean;
-  isDark: boolean;
 }
 
 function ExternalLinkIcon() {
@@ -31,7 +30,6 @@ export default function ReadingsList({
   meetingKey,
   checklist,
   enableChecklist,
-  isDark,
 }: ReadingsListProps) {
   if (readings.length === 0) {
     return null;
@@ -39,7 +37,7 @@ export default function ReadingsList({
 
   return (
     <div className="mb-5">
-      <strong className="text-gray-900 dark:text-gray-100" style={isDark ? { color: '#f3f4f6' } : undefined}>{title}</strong>
+      <strong className="text-sm font-bold text-ink">{title}</strong>
       <ol className="!mt-2 !list-none !pl-0">
         {readings.map((reading, index) => {
           const itemKey = `${meetingKey}-${isOptional ? 'optional-reading' : 'reading'}-${index}`;
@@ -54,7 +52,7 @@ export default function ReadingsList({
               : reading.citation;
           
           return (
-            <li key={index} className="mb-2 text-gray-700 dark:text-gray-300">
+            <li key={index} className="mb-2 text-sm text-ink">
               <div className="flex items-start gap-2">
                 <input
                   type="checkbox"
@@ -63,11 +61,7 @@ export default function ReadingsList({
                   onChange={() => enableChecklist && checklist.toggleChecked(itemKey)}
                   disabled={!enableChecklist}
                   onClick={(e) => e.stopPropagation()}
-                  className="mt-1 w-4 h-4 rounded border-2 border-gray-300 dark:border-gray-600 accent-violet-600 dark:accent-violet-400 cursor-pointer flex-shrink-0"
-                  style={isDark ? { 
-                    backgroundColor: isChecked ? '#7c3aed' : '#1f2937',
-                    borderColor: isChecked ? '#7c3aed' : '#4b5563'
-                  } : undefined}
+                  className="mt-1 w-4 h-4 rounded border-2 border-line accent-bulldog cursor-pointer flex-shrink-0"
                 />
                 <div className={`flex-1 ${isChecked ? '!line-through opacity-60' : ''}`}>
                   {reading.url ? (() => {
@@ -77,7 +71,7 @@ export default function ReadingsList({
                         href={withBasePath(reading.url)}
                         target={isExternal ? '_blank' : undefined}
                         rel={isExternal ? 'noopener noreferrer' : undefined}
-                        className="schedule-reading-link text-violet-700 underline decoration-violet-300 underline-offset-2 hover:text-violet-900 dark:text-violet-300 dark:decoration-violet-700 dark:hover:text-violet-200"
+                        className="schedule-reading-link text-sm font-semibold text-bulldog underline underline-offset-2"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {citationContent}

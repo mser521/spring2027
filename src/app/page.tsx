@@ -1,14 +1,17 @@
-import ContentLayout from '@/components/ContentLayout';
-import QuickLinksNav from '@/components/QuickLinksNav';
+import ScheduleLayout from '@/components/ScheduleLayout';
 import ScheduleContent from '@/components/ScheduleContent';
+import { getScheduleAssignments } from '@/lib/schedule-assignments';
 import { getTopics } from '@/lib/topics';
 
 export default async function SchedulePage() {
-  const topics = await getTopics();
-  
+  const [topics, assignments] = await Promise.all([
+    getTopics(),
+    getScheduleAssignments(),
+  ]);
+
   return (
-    <ContentLayout variant="list" leftNav={<QuickLinksNav />}>
-      <ScheduleContent topics={topics} />
-    </ContentLayout>
+    <ScheduleLayout>
+      <ScheduleContent topics={topics} assignments={assignments} />
+    </ScheduleLayout>
   );
-} 
+}

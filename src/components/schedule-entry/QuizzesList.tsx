@@ -80,11 +80,7 @@ function QuizItem({
           }}
           disabled={!enableChecklist}
           onClick={(e) => e.stopPropagation()}
-          className="mt-1 w-4 h-4 rounded border-2 border-gray-300 dark:border-gray-600 accent-blue-600 dark:accent-blue-400 cursor-default flex-shrink-0"
-          style={isDark ? { 
-            backgroundColor: isChecked ? '#3b82f6' : '#1f2937',
-            borderColor: isChecked ? '#3b82f6' : '#4b5563'
-          } : undefined}
+            className="mt-1 w-4 h-4 rounded border-2 border-line accent-bulldog cursor-default flex-shrink-0"
         />
       )}
       <div className="flex-1">
@@ -102,7 +98,7 @@ function QuizItem({
                 e.stopPropagation();
                 onOpen(quiz.slug);
               }}
-              className={`text-left text-blue-600 dark:text-blue-400 hover:underline ${isChecked ? '!line-through opacity-60' : ''}`}
+              className={`text-left text-sm font-semibold text-bulldog hover:underline ${isChecked ? '!line-through opacity-60' : ''}`}
             >
               {quiz.title}
             </button>
@@ -148,7 +144,7 @@ export default function QuizzesList({
     const isExternalLink = quiz.url.startsWith('http');
     
     return (
-      <li key={index} className="mb-0 text-gray-700 dark:text-gray-300">
+      <li key={index} className="mb-0 text-sm text-ink">
         <div className="flex items-start gap-2">
           <input
             type="checkbox"
@@ -157,11 +153,7 @@ export default function QuizzesList({
             onChange={() => enableChecklist && checklist.toggleChecked(itemKey)}
             disabled={!enableChecklist}
             onClick={(e) => e.stopPropagation()}
-            className="mt-1 w-4 h-4 rounded border-2 border-gray-300 dark:border-gray-600 accent-blue-600 dark:accent-blue-400 cursor-pointer flex-shrink-0"
-            style={isDark ? { 
-              backgroundColor: isChecked ? '#3b82f6' : '#1f2937',
-              borderColor: isChecked ? '#3b82f6' : '#4b5563'
-            } : undefined}
+            className="mt-1 w-4 h-4 rounded border-2 border-line accent-bulldog cursor-pointer flex-shrink-0"
           />
           <div className={`flex-1 ${isChecked ? '!line-through opacity-60' : ''}`}>
             {isExternalLink ? (
@@ -169,7 +161,7 @@ export default function QuizzesList({
                 href={quiz.url} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="text-blue-600 dark:text-blue-400 hover:underline"
+                className="text-sm font-semibold text-bulldog hover:underline"
                 onClick={(e) => e.stopPropagation()}
               >
                 {quiz.quizName}
@@ -177,7 +169,7 @@ export default function QuizzesList({
             ) : (
               <Link 
                 href={quiz.url} 
-                className="text-blue-600 dark:text-blue-400 hover:underline"
+                className="text-sm font-semibold text-bulldog hover:underline"
                 onClick={(e) => e.stopPropagation()}
               >
                 {quiz.quizName}
@@ -191,11 +183,11 @@ export default function QuizzesList({
 
   return (
     <div className="mb-6">
-      <strong className="text-gray-700 dark:text-gray-300" style={isDark ? { color: '#d1d5db' } : undefined}>Quizzes</strong>
-      <ul className="!list-none !pl-4">
+      <strong className="text-sm font-bold text-ink">Quizzes</strong>
+      <ul className="!mt-2 !list-none !pl-0">
         {/* Render regular quizzes (with quizData) */}
         {hasQuizzes && quizzes!.map((quiz, index) => (
-          <li key={index} className="text-gray-700 dark:text-gray-300">
+          <li key={index} className="text-sm text-ink">
             <QuizItem 
               quiz={quiz} 
               index={index} 

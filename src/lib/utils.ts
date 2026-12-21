@@ -107,11 +107,15 @@ export function scrollToAnchor(
   
   // Find the scrollable container (main content area)
   const scrollContainer = document.getElementById('main-content-scroll');
-  if (!scrollContainer) return;
   
   // Find the target element (try within container first, then document-wide)
-  const element = findElementById(targetId, scrollContainer);
+  const element = findElementById(targetId, scrollContainer ?? document.documentElement);
   if (!element) return;
+
+  if (!scrollContainer) {
+    scrollWindowToElement(element, offset, behavior);
+    return;
+  }
 
   // Reveal the anchor before measuring its scroll position.
   let section = element.closest('details');

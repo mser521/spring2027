@@ -1,7 +1,7 @@
 'use client'
 
-import clsx from 'clsx';
 import Meeting from './Meeting';
+import ScheduleIcon from './ScheduleIcons';
 import { TopicWeek } from '@/lib/topics';
 
 interface WeekProps {
@@ -12,81 +12,58 @@ interface WeekProps {
 
 export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
   const isHoliday = week.meetings.length > 0 && week.meetings.every((meeting) => meeting.holiday);
+  const holidayNote = week.meetings[0]?.topic || 'No class';
+  const rowClass = 'grid min-h-13 grid-cols-[6.2rem_minmax(0,1fr)_auto] items-center gap-2 px-3 py-2.5 text-left sm:gap-4 sm:px-5';
 
-  function toggleDetails(e?: React.MouseEvent<HTMLElement>) {
-    if (e) {
-      const target = e.target as HTMLElement;
-      if (target.closest('a') || target.closest('button') || target.closest('input')) {
-        return;
-      }
-    }
-
-    setShowDetails(!showDetails);
-  }
-
-  function handleToggleButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
-    e.stopPropagation();
-    setShowDetails(!showDetails);
+  if (isHoliday) {
+    return (
+      <div id={week.id} tabIndex={-1} className="scroll-mt-24 bg-paper">
+        <div className={rowClass}>
+          <span className="text-sm font-bold text-bulldog">{week.dateRange}</span>
+          <span className="text-[15px] font-semibold">{week.title}</span>
+          <span className="col-start-2 text-sm text-muted sm:col-start-3">{holidayNote}</span>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <section
+    <div
       id={week.id}
-      className={clsx(
-        'overflow-hidden rounded-2xl border bg-white dark:bg-gray-900',
-        isHoliday
-          ? 'border-gray-200 dark:border-gray-700'
-          : 'border-violet-100 dark:border-gray-700'
-      )}
+      className={`relative scroll-mt-24 ${showDetails ? 'bg-paper before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-evening' : ''}`}
     >
-      <div
-        className={clsx(
-          'flex items-center justify-between gap-4 px-4 py-3.5 cursor-pointer',
-          showDetails && 'bg-violet-50 dark:bg-violet-950/40',
-          isHoliday && !showDetails && 'bg-gray-50 dark:bg-gray-800'
-        )}
-        onClick={toggleDetails}
-      >
-        <div className="flex items-center gap-3 min-w-0">
-          <span className="inline-flex flex-shrink-0 items-center rounded-full bg-violet-100 px-2.5 py-1 text-xs font-semibold text-violet-700 dark:bg-violet-900/60 dark:text-violet-200">
-            {week.dateRange}
-          </span>
-          <span className="font-bold text-gray-900 dark:text-gray-100 truncate">
-            {week.title}
-          </span>
-        </div>
+      <h4>
         <button
-          onClick={handleToggleButtonClick}
-          aria-label={showDetails ? `Collapse ${week.title}` : `Expand ${week.title}`}
+          id={`${week.id}-trigger`}
+          type="button"
           aria-expanded={showDetails}
-          className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-violet-500 hover:bg-violet-100 dark:text-violet-300 dark:hover:bg-violet-900/50"
+          aria-controls={`${week.id}-panel`}
+          onClick={() => setShowDetails(!showDetails)}
+          className={`${rowClass} w-full cursor-pointer hover:bg-blue-tint focus-visible:-outline-offset-4 ${showDetails ? 'bg-blue-wash' : ''}`}
         >
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {showDetails ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-            )}
-          </svg>
+          <span className="text-sm font-bold text-bulldog">{week.dateRange}</span>
+          <span className="text-[15px] font-semibold">{week.title}</span>
+          <ScheduleIcon
+            name="chevron"
+            size={17}
+            className={`text-bulldog transition-transform ${showDetails ? 'rotate-180' : ''}`}
+          />
         </button>
+      </h4>
+      <div id={`${week.id}-panel`} hidden={!showDetails} className="divide-y divide-line px-3 sm:px-5">
+        {week.meetings.map((meeting, index) => (
+          <Meeting
+            meeting={meeting}
+            key={`${week.id}-${index}`}
+            showDetails={true}
+            setShowDetails={() => {}}
+            collapsible={false}
+            enableLocalStorage={false}
+            nested
+            isLastNested={index === week.meetings.length - 1}
+          />
+        ))}
       </div>
-
-      {showDetails && (
-        <div className="border-t border-violet-100 dark:border-gray-700">
-          {week.meetings.map((meeting, index) => (
-            <Meeting
-              meeting={meeting}
-              key={`${week.id}-${index}`}
-              showDetails={true}
-              setShowDetails={() => {}}
-              collapsible={false}
-              enableLocalStorage={false}
-              nested
-              isLastNested={index === week.meetings.length - 1}
-            />
-          ))}
-        </div>
-      )}
-    </section>
+    </div>
   );
 }

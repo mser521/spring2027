@@ -11,7 +11,6 @@ interface ActivitiesListProps {
     toggleChecked: (key: string) => void;
   };
   enableChecklist: boolean;
-  isDark: boolean;
 }
 
 export default function ActivitiesList({
@@ -19,7 +18,6 @@ export default function ActivitiesList({
   meetingKey,
   checklist,
   enableChecklist,
-  isDark,
 }: ActivitiesListProps) {
   // Filter out excluded activities
   const filteredActivities = activities.filter(activity => !(activity.excluded === 1));
@@ -43,11 +41,7 @@ export default function ActivitiesList({
             onChange={() => enableChecklist && checklist.toggleChecked(itemKey)}
             disabled={!enableChecklist}
             onClick={(e) => e.stopPropagation()}
-            className="mt-1 w-4 h-4 rounded border-2 border-gray-300 dark:border-gray-600 accent-blue-600 dark:accent-blue-400 cursor-pointer flex-shrink-0"
-            style={isDark ? { 
-              backgroundColor: isChecked ? '#3b82f6' : '#1f2937',
-              borderColor: isChecked ? '#3b82f6' : '#4b5563'
-            } : undefined}
+            className="mt-1 w-4 h-4 rounded border-2 border-line accent-bulldog cursor-pointer flex-shrink-0"
           />
         )}
         <div className="flex-1">
@@ -58,7 +52,7 @@ export default function ActivitiesList({
               {(() => {
                 const isExternalLink = activity.url?.startsWith('https');
                 const url = activity.url || '#';
-                const linkClass = `text-violet-700 underline decoration-violet-300 underline-offset-2 hover:text-violet-900 dark:text-violet-300 dark:decoration-violet-700 ${isChecked ? '!line-through opacity-60' : ''}`;
+                const linkClass = `text-sm font-semibold text-bulldog underline underline-offset-2 ${isChecked ? '!line-through opacity-60' : ''}`;
                 
                 if (isExternalLink) {
                   return <Link href={url} target="_blank" className={linkClass} onClick={(e) => e.stopPropagation()}>{activity.title}</Link>;
@@ -74,13 +68,13 @@ export default function ActivitiesList({
 
   return (
     <div className="mb-6">
-      <strong className="text-gray-900 dark:text-gray-100" style={isDark ? { color: '#f3f4f6' } : undefined}>Slides / Activities</strong>
+      <strong className="text-sm font-bold text-ink">Slides / Activities</strong>
       <ul className="!mt-2 !list-none !pl-0">
         {filteredActivities.map((activity, filteredIndex) => {
           // Find the original index in the full activities array for the itemKey
           const originalIndex = activities.findIndex(a => a === activity) ?? filteredIndex;
           return (
-            <li key={filteredIndex} className="text-gray-700 dark:text-gray-300">
+            <li key={filteredIndex} className="text-sm text-ink">
               {renderActivity(activity, originalIndex)}
             </li>
           );

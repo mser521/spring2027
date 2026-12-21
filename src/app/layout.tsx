@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 // import TopicNav from "@/components/TopicNav";
 // import topics from "@/lib/topics";
-import { Inter, Abril_Fatface, Outfit } from "next/font/google";
+import { Inter, Abril_Fatface, Outfit, Lora, Montserrat } from "next/font/google";
 import Navigation from "@/components/Nav";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import ConditionalFooter from "@/components/ConditionalFooter";
@@ -19,6 +19,18 @@ const abril = Abril_Fatface({
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit"
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-lora"
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-montserrat"
 });
 
 const courseConfig = getCourseConfig();
@@ -62,7 +74,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} ${abril.variable} ${outfit.variable}`}>
+      <body className={`${inter.className} ${abril.variable} ${outfit.variable} ${lora.variable} ${montserrat.variable}`}>
         <Navigation />
         <LayoutWrapper>
           <main>

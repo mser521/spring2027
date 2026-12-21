@@ -33,6 +33,7 @@
   --table-header: #222;
 }
 
+@layer base {
 h1 {
   @apply text-4xl md:text-5xl font-light mb-8 mt-12;
   font-family: var(--font-outfit), serif;
@@ -83,6 +84,7 @@ h5 {
     @apply mb-4 mt-4 italic font-medium;
     font-family: var(--font-outfit), serif;
     color: var(--foreground);
+}
 }
 
 /* Side margins must be subtracted from width. A 100%-wide table plus
@@ -631,6 +633,20 @@ a.dark\:hover\:text-blue-100:hover {
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-lora), Georgia, serif;
+  --font-schedule: var(--font-montserrat), sans-serif;
+  --color-ink: #002855;
+  --color-muted: #465768;
+  --color-line: #d1dde6;
+  --color-bulldog: #003da5;
+  --color-evening: #0076a5;
+  --color-evergreen: #2f594c;
+  --color-daybreak: #c6d6e3;
+  --color-morning: #afcdd7;
+  --color-blue-tint: #e7f0fa;
+  --color-blue-wash: #f2f6fa;
+  --color-paper: #f8fafc;
+  --color-field-line: #788b9c;
 }
 
 /* Global base styles */
@@ -1760,4 +1776,246 @@ blockquote.practice,
 .fs-key::before { content: ""; width: 1.4rem; height: 4px; border-radius: 2px; background: var(--fs-c); }
 .gas-cmd.fs-wire code { font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .fs-node.is-pulsing rect { animation: none; } }
+
+/* Course pages: Figma Make visual system, scoped so leftover pages stay unchanged. */
+.course-page,
+.schedule-page {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+.dark .course-page,
+.dark .schedule-page {
+  --color-ink: #e8eef5;
+  --color-muted: #b7c4d1;
+  --color-line: #314155;
+  --color-bulldog: #8fb4ea;
+  --color-evening: #7ec4e0;
+  --color-evergreen: #9dccbc;
+  --color-daybreak: #8aa4b8;
+  --color-morning: #7fa3b0;
+  --color-blue-tint: #1b3148;
+  --color-blue-wash: #152536;
+  --color-paper: #0d1620;
+  --color-field-line: #6d8294;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Tailwind @theme inline bakes light hex values into utilities, so remap them here. */
+.dark .course-page .bg-white,
+.dark .schedule-page .bg-white {
+  background-color: #12202e;
+}
+
+.dark .course-page .bg-paper,
+.dark .schedule-page .bg-paper {
+  background-color: var(--color-paper);
+}
+
+.dark .course-page .bg-blue-wash,
+.dark .schedule-page .bg-blue-wash {
+  background-color: var(--color-blue-wash);
+}
+
+.dark .course-page .bg-blue-tint,
+.dark .schedule-page .bg-blue-tint {
+  background-color: var(--color-blue-tint);
+}
+
+.dark .course-page .text-ink,
+.dark .schedule-page .text-ink {
+  color: var(--color-ink);
+}
+
+.dark .course-page .text-muted,
+.dark .schedule-page .text-muted {
+  color: var(--color-muted);
+}
+
+.dark .course-page .text-bulldog,
+.dark .schedule-page .text-bulldog {
+  color: var(--color-bulldog);
+}
+
+.dark .course-page .border-line,
+.dark .schedule-page .border-line {
+  border-color: var(--color-line);
+}
+
+.dark .course-page .border-bulldog,
+.dark .schedule-page .border-bulldog {
+  border-color: var(--color-bulldog);
+}
+
+.dark .course-page .hover\:bg-blue-wash:hover,
+.dark .schedule-page .hover\:bg-blue-wash:hover,
+.dark .course-page .hover\:bg-blue-tint:hover,
+.dark .schedule-page .hover\:bg-blue-tint:hover {
+  background-color: var(--color-blue-wash);
+}
+
+.course-page h1,
+.course-page h2,
+.course-page h3,
+.course-page h4,
+.schedule-page h1,
+.schedule-page h2,
+.schedule-page h3,
+.schedule-page h4 {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+.course-page p,
+.schedule-page p {
+  margin-bottom: 0;
+  color: inherit;
+}
+
+.course-page ul,
+.course-page ol,
+.schedule-page ul,
+.schedule-page ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.course-page li,
+.schedule-page li {
+  margin: 0;
+}
+
+.course-page .assignment-check-row {
+  align-items: center;
+  gap: 0;
+}
+
+.course-page .assignment-check-row input[type="checkbox"] {
+  margin-top: 0;
+  margin-right: 0;
+}
+
+.course-page .font-display,
+.schedule-page .font-display {
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+.schedule-content a,
+.dark .schedule-content a,
+.schedule-content a.schedule-reading-link,
+.dark .schedule-content a.schedule-reading-link,
+.course-page a,
+.dark .course-page a {
+  color: var(--color-bulldog);
+}
+
+.schedule-content a:hover,
+.dark .schedule-content a:hover,
+.schedule-content a.schedule-reading-link:hover,
+.dark .schedule-content a.schedule-reading-link:hover,
+.course-page a:hover,
+.dark .course-page a:hover {
+  color: var(--color-bulldog);
+}
+
+.course-page footer,
+.schedule-page footer {
+  margin-top: 2.5rem;
+  border-color: var(--color-line);
+}
+
+.course-page footer p,
+.schedule-page footer p {
+  color: var(--color-muted);
+}
+
+.course-page .course-prose,
+.course-page .course-prose .prose {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.course-page .course-prose h2,
+.course-page .course-prose h3,
+.course-page .course-prose h4 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-ink);
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+.course-page .course-prose h2 { font-size: 1.25rem; }
+.course-page .course-prose h3 { font-size: 1.05rem; }
+.course-page .course-prose h4 { font-size: 1rem; }
+
+.course-page .course-prose p,
+.course-page .course-prose ul,
+.course-page .course-prose ol,
+.course-page .course-prose table,
+.course-page .course-prose blockquote {
+  margin: 0.75rem 0;
+}
+
+.course-page .course-prose ul,
+.course-page .course-prose ol {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+}
+
+.course-page .course-prose ul {
+  list-style: disc;
+}
+
+.course-page .course-prose ol {
+  list-style: decimal;
+}
+
+.course-page .course-prose li {
+  margin: 0.15rem 0;
+}
+
+.course-page .course-prose a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.course-page .course-prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.course-page .course-prose th,
+.course-page .course-prose td {
+  border: 1px solid var(--color-line);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+
+.course-page .course-toc nav > div {
+  padding-left: 0;
+}
+
+.course-page .course-toc .text-lg {
+  display: none;
+}
+
+.course-page .course-toc a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.5rem;
+  padding: 0 0.625rem;
+  font-weight: 700;
+}
+
+.course-page .course-toc a:hover,
+.course-page .course-toc .toc-active {
+  background: var(--color-blue-wash);
+}
 

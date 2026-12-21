@@ -12,7 +12,6 @@ interface AssignmentsListProps {
     toggleChecked: (key: string) => void;
   };
   enableChecklist: boolean;
-  isDark: boolean;
 }
 
 export default function AssignmentsList({
@@ -21,7 +20,6 @@ export default function AssignmentsList({
   meetingKey,
   checklist,
   enableChecklist,
-  isDark,
 }: AssignmentsListProps) {
   if (!assignments) {
     return null;
@@ -86,7 +84,7 @@ export default function AssignmentsList({
         displayText = (
           <Link 
             href={assignment.url || '#'} 
-            className="text-blue-600 dark:text-blue-400 hover:underline" 
+            className="text-sm font-semibold text-bulldog hover:underline" 
             onClick={(e) => e.stopPropagation()}
           >
             {tutorialLabel}: {assignment.title}
@@ -102,7 +100,7 @@ export default function AssignmentsList({
           <>
             <Link 
               href={assignment.url || '#'} 
-              className="text-blue-600 dark:text-blue-400 hover:underline" 
+              className="text-sm font-semibold text-bulldog hover:underline" 
               onClick={(e) => e.stopPropagation()}
             >
               {assignment.titleShort}
@@ -122,11 +120,7 @@ export default function AssignmentsList({
             onChange={handleToggle}
             disabled={!enableChecklist}
             onClick={(e) => e.stopPropagation()}
-            className="mt-1 w-4 h-4 rounded border-2 border-gray-300 dark:border-gray-600 accent-blue-600 dark:accent-blue-400 cursor-pointer flex-shrink-0"
-            style={isDark ? { 
-              backgroundColor: isChecked ? '#3b82f6' : '#1f2937',
-              borderColor: isChecked ? '#3b82f6' : '#4b5563'
-            } : undefined}
+            className="mt-1 w-4 h-4 rounded border-2 border-line accent-bulldog cursor-pointer flex-shrink-0"
           />
         )}
         <div className={`flex-1 ${isChecked ? '!line-through opacity-60' : ''}`}>
@@ -141,10 +135,10 @@ export default function AssignmentsList({
 
   return (
     <div className="mb-4">
-      <strong className="text-gray-700 dark:text-gray-300" style={isDark ? { color: '#d1d5db' } : undefined}>{label}: </strong>
-        <ul className={`!list-disc ${type === 'assigned' ? '!pl-8' : '!pl-4'}`}>
+      <strong className="text-sm font-bold text-ink">{label}: </strong>
+        <ul className="!mt-2 !list-none !pl-0">
           {assignmentsArray.map((assignment, index) => (
-            <li key={index} className="text-gray-700 dark:text-gray-300">
+            <li key={index} className="text-sm text-ink">
               {renderAssignment(assignment, index)}
             </li>
           ))}
