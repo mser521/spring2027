@@ -43,6 +43,7 @@ export interface DiscussionQuestion {
 
 export interface Meeting {
   date: string;
+  type?: string;
   topic: string;
   description?: string | React.ReactElement;
   activities?: Activity[];
@@ -82,6 +83,7 @@ interface ScheduleQuizInput {
 
 interface BaseMeeting {
   date: string;
+  type?: string;
   topic: string;
   description?: string | React.ReactElement;
   activities?: Activity[];

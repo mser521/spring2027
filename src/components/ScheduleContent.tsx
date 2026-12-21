@@ -4,7 +4,6 @@ import { useState, useEffect, useLayoutEffect, useMemo } from 'react';
 import PageHeader from '@/components/PageHeaderExpandable';
 import Week from '@/components/schedule-entry/Week';
 import DiscussionQuestions from '@/components/schedule-entry/DiscussionQuestions';
-import ExpandableSectionHeading from '@/components/ExpandableSectionHeading';
 import { useExpandedSet } from '@/hooks/useExpandedSet';
 
 import { Topic, TopicWeek } from '@/lib/topics';
@@ -109,18 +108,6 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
     }
   };
 
-  const setTopicWeekStates = (topic: Topic, expanded: boolean) => {
-    setWeekStates((prev) => {
-      const next = { ...prev };
-      weeksFor(topic).forEach((week) => {
-        const weekKey = weekKeyFor(week);
-        next[weekKey] = expanded;
-        localStorage.setItem(weekKey, JSON.stringify(expanded));
-      });
-      return next;
-    });
-  };
-
   const setAllWeekStates = (expanded: boolean) => {
     const newStates: Record<string, boolean> = {};
     topics.forEach((topic) => {
@@ -136,24 +123,6 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
   const setAllStudyQuestionStates = (expanded: boolean) => {
     setStudyQuestionStates(
       Object.fromEntries(topicKeys.map((key) => [key, expanded]))
-    );
-  };
-
-  const handleToggleTopic = (topic: Topic) => {
-    const topicKey = String(topic.id);
-    const nextExpanded = !expandedTopics.has(topicKey);
-    toggleTopic(topicKey);
-    setTopicWeekStates(topic, nextExpanded);
-    setStudyQuestionStates((prev) => ({
-      ...prev,
-      [topicKey]: nextExpanded,
-    }));
-
-    const nextExpandedTopics = new Set(expandedTopics);
-    if (nextExpanded) nextExpandedTopics.add(topicKey);
-    else nextExpandedTopics.delete(topicKey);
-    setIsExpandedAll(
-      topicKeys.length > 0 && topicKeys.every((key) => nextExpandedTopics.has(key))
     );
   };
 
@@ -198,37 +167,33 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
       />
       {topics.map((topic) => {
         const topicKey = String(topic.id);
-        const isTopicExpanded = expandedTopics.has(topicKey);
-        const title = `${topic.id}. ${topic.title}`;
+        const moduleLabel = `MODULE ${String(topic.id).padStart(2, '0')}`;
 
         return (
           <div key={topic.id} id={`topic-${topic.id}`} className="pt-12 mb-16 first:pt-8">
-            <ExpandableSectionHeading
-              title={title}
-              isExpanded={isTopicExpanded}
-              onToggle={() => handleToggleTopic(topic)}
-              ariaLabelExpand={`Expand weeks in ${title}`}
-              ariaLabelCollapse={`Collapse weeks in ${title}`}
-              isDark={isDark}
-            />
-            <div className="mt-4">
-              <div
-                className="pb-6 !mb-0 border-b border-black dark:border-gray-800 text-gray-700 dark:text-gray-300"
-                style={isDark ? { borderColor: '#1f2937', color: '#d1d5db' } : undefined}
-              >
-                {topic.description && (
-                  typeof topic.description === 'string'
+            <div className="mb-5">
+              <span className="inline-flex items-center rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-semibold tracking-[0.14em] text-violet-700 dark:bg-violet-900/50 dark:text-violet-200">
+                {moduleLabel}
+              </span>
+              <h2 className="!mt-3 !mb-2 text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100">
+                {topic.title}
+              </h2>
+              {topic.description && (
+                <div className="text-gray-500 dark:text-gray-400">
+                  {typeof topic.description === 'string'
                     ? <p className="!mb-0">{topic.description}</p>
-                    : topic.description
-                )}
-                <DiscussionQuestions
-                  discussionQuestions={topic.discussionQuestions}
-                  isDark={isDark}
-                  isExpanded={!!studyQuestionStates[topicKey]}
-                  onToggle={() => handleToggleStudyQuestions(topicKey)}
-                />
-              </div>
+                    : topic.description}
+                </div>
+              )}
+              <DiscussionQuestions
+                discussionQuestions={topic.discussionQuestions}
+                isDark={isDark}
+                isExpanded={!!studyQuestionStates[topicKey]}
+                onToggle={() => handleToggleStudyQuestions(topicKey)}
+              />
+            </div>
 
+            <div className="space-y-3">
               {weeksFor(topic).map((week) => {
                 const weekKey = weekKeyFor(week);
                 const isWeekExpanded = !!weekStates[weekKey];

@@ -41,6 +41,7 @@ export interface Assignment {
 
 export interface MeetingData {
   date: string;
+  type?: string;
   topic: string;
   description?: string | React.ReactElement;
   activities?: Activity[];

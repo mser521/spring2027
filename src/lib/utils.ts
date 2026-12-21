@@ -244,13 +244,4 @@ function scrollWindowToElement(
 }
 
 export { formatDate, getWeek };
-
-const SITE_BASE_PATH = '/fall2026';
-
-export function withBasePath(url?: string): string | undefined {
-  if (!url) return url;
-  if (url.startsWith('/') && !url.startsWith(`${SITE_BASE_PATH}/`) && url !== SITE_BASE_PATH) {
-    return `${SITE_BASE_PATH}${url}`;
-  }
-  return url;
-}
+export { BASE_PATH, stripBasePath, withBasePath } from './base-path';

@@ -1,7 +1,6 @@
 'use client'
 
 import clsx from 'clsx';
-import { useEffect, useState } from 'react';
 import Meeting from './Meeting';
 import { TopicWeek } from '@/lib/topics';
 
@@ -12,22 +11,7 @@ interface WeekProps {
 }
 
 export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
-  const [isDark, setIsDark] = useState(false);
   const isHoliday = week.meetings.length > 0 && week.meetings.every((meeting) => meeting.holiday);
-
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains('dark'));
-
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class'],
-    });
-
-    return () => observer.disconnect();
-  }, []);
 
   function toggleDetails(e?: React.MouseEvent<HTMLElement>) {
     if (e) {
@@ -46,58 +30,49 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
   }
 
   return (
-    <section id={week.id}>
+    <section
+      id={week.id}
+      className={clsx(
+        'overflow-hidden rounded-2xl border bg-white dark:bg-gray-900',
+        isHoliday
+          ? 'border-gray-200 dark:border-gray-700'
+          : 'border-violet-100 dark:border-gray-700'
+      )}
+    >
       <div
-        className={clsx('flex justify-between gap-4 pt-4 pb-2 cursor-pointer', {
-          'border-b border-black dark:border-gray-700': !showDetails,
-          'bg-gray-100 dark:bg-gray-800': isHoliday,
-        })}
-        style={isDark ? { ...(!showDetails ? { borderColor: '#374151' } : {}), ...(isHoliday ? { backgroundColor: '#1f2937' } : {}) } : undefined}
+        className={clsx(
+          'flex items-center justify-between gap-4 px-4 py-3.5 cursor-pointer',
+          showDetails && 'bg-violet-50 dark:bg-violet-950/40',
+          isHoliday && !showDetails && 'bg-gray-50 dark:bg-gray-800'
+        )}
         onClick={toggleDetails}
       >
-        <div className={clsx('flex gap-4 min-w-0', {
-          'flex-col': showDetails,
-          'md:flex-row': showDetails,
-        })}>
-          <span className="w-[120px] sm:w-[140px] flex-shrink-0 font-bold transition-all duration-300 ease-in-out">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="inline-flex flex-shrink-0 items-center rounded-full bg-violet-100 px-2.5 py-1 text-xs font-semibold text-violet-700 dark:bg-violet-900/60 dark:text-violet-200">
             {week.dateRange}
           </span>
-          <div className="w-full min-w-0">
-            <p className={clsx({
-              '!mb-3': !showDetails,
-              '!mb-0': showDetails,
-            })}>
-              <span className={clsx('transition-all duration-300 ease-in-out', {
-                'font-bold': showDetails,
-                'text-black dark:text-white': showDetails,
-              })}>
-                {week.title}
-              </span>
-            </p>
-          </div>
+          <span className="font-bold text-gray-900 dark:text-gray-100 truncate">
+            {week.title}
+          </span>
         </div>
-        <div>
-          <button
-            onClick={handleToggleButtonClick}
-            aria-label={showDetails ? `Collapse ${week.title}` : `Expand ${week.title}`}
-            aria-expanded={showDetails}
-            className="text-black dark:text-white hover:text-sky-700 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-white flex justify-center items-center rounded-full w-[35px] h-[35px]"
-          >
+        <button
+          onClick={handleToggleButtonClick}
+          aria-label={showDetails ? `Collapse ${week.title}` : `Expand ${week.title}`}
+          aria-expanded={showDetails}
+          className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-violet-500 hover:bg-violet-100 dark:text-violet-300 dark:hover:bg-violet-900/50"
+        >
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {showDetails ? (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="M5 15l7-7 7 7" />
-              </svg>
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
             ) : (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="M19 9l-7 7-7-7" />
-              </svg>
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             )}
-          </button>
-        </div>
+          </svg>
+        </button>
       </div>
 
       {showDetails && (
-        <div className="px-0">
+        <div className="border-t border-violet-100 dark:border-gray-700">
           {week.meetings.map((meeting, index) => (
             <Meeting
               meeting={meeting}

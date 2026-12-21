@@ -92,6 +92,11 @@ export default function Meeting({
   const tutorialInfo = getTutorialInfo();
   const isHoliday = 'holiday' in meeting && meeting.holiday;
   const detailsOpen = collapsible ? showDetails : true;
+  const weekdayLabel = meeting.date.startsWith('Th')
+    ? 'Thursday'
+    : meeting.date.startsWith('Tu')
+      ? 'Tuesday'
+      : meeting.date;
 
   // Use checklist hook only if enabled
   const checklist = useMeetingChecklist(meeting, meetingKey, {
@@ -184,19 +189,68 @@ export default function Meeting({
     );
   }
 
+  function renderWeekdayIcon() {
+    const iconClass = "h-3.5 w-3.5";
+    if (isHoliday || meeting.type === 'holiday') {
+      return (
+        <svg className={iconClass} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
+        </svg>
+      );
+    }
+    if (meeting.type === 'lab') {
+      return (
+        <svg className={iconClass} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3h6M10 3v6.5L5.2 18.2A2 2 0 007 21h10a2 2 0 001.8-2.8L14 9.5V3" />
+        </svg>
+      );
+    }
+    if (meeting.type === 'presentation') {
+      return (
+        <svg className={iconClass} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 5h16v10H4zM8 19h8M12 15v4" />
+        </svg>
+      );
+    }
+    return (
+      <svg className={iconClass} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 014 16.5v-11zM8 7h8M8 11h8" />
+      </svg>
+    );
+  }
+
+  function renderWeekdayBadge() {
+    if (!nested) return null;
+
+    const badgeClassName = clsx(
+      'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase',
+      isHoliday || meeting.type === 'holiday'
+        ? 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300'
+        : meeting.type === 'lab'
+          ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
+          : 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200'
+    );
+
+    return (
+      <span className={badgeClassName}>
+        {renderWeekdayIcon()}
+        {weekdayLabel}
+      </span>
+    );
+  }
+
   function getMeetingContainerStyles(allChecked: boolean) {
     const baseClassName = nested
       ? clsx(
-          "flex justify-between gap-4 pt-4 pb-3 transition-colors",
-          !isLastNested && "border-b border-gray-300 dark:border-gray-700"
+          "flex justify-between gap-4 px-4 py-5 transition-colors",
+          !isLastNested && "border-b border-violet-100 dark:border-gray-700"
         )
       : "flex justify-between gap-4 border-b border-black dark:border-gray-800 pt-4 pb-2 transition-colors";
     
     const className = clsx(baseClassName, {
       'bg-gray-100 dark:bg-gray-800': isHoliday && !nested,
       'bg-gray-50 dark:bg-green-900/20': allChecked && !isHoliday && !nested,
-      'rounded-md': nested && allChecked && !isHoliday,
-      'bg-green-50 dark:bg-green-900/20': nested && allChecked && !isHoliday,
+      'bg-green-50/70 dark:bg-green-900/20': nested && allChecked && !isHoliday,
     });
 
     let style: React.CSSProperties | undefined = undefined;
@@ -204,9 +258,7 @@ export default function Meeting({
     if (isDark) {
       if (nested) {
         if (allChecked && !isHoliday) {
-          style = { backgroundColor: 'rgba(20, 83, 45, 0.2)', ...(!isLastNested ? { borderColor: '#374151' } : {}) };
-        } else if (!isLastNested) {
-          style = { borderColor: '#374151' };
+          style = { backgroundColor: 'rgba(20, 83, 45, 0.2)' };
         }
       } else if (isHoliday) {
         style = { borderColor: '#1f2937', backgroundColor: '#1f2937' };
@@ -234,9 +286,10 @@ export default function Meeting({
       style={containerStyle}
     >
         <div className={clsx("flex gap-2 sm:gap-3 flex-1 min-w-0", {
-            'flex-col': detailsOpen,
-            'md:flex-row': detailsOpen
+            'flex-col': (detailsOpen && !nested) || nested,
+            'md:flex-row': (detailsOpen && !nested) || nested
         })}>
+            {!nested && (
             <div className="flex gap-1 sm:gap-2 items-start flex-shrink-0">
               {renderExpandButton()}
               <span className={clsx("w-[120px] sm:w-[140px] flex-shrink-0 transition-all duration-300 ease-in-out pt-1", {
@@ -244,6 +297,12 @@ export default function Meeting({
                   'cursor-pointer': collapsible && !isTutorialOnlyMeeting
               })} onClick={!collapsible || isTutorialOnlyMeeting ? undefined : toggleDetails}>{meeting.date}</span>
             </div>
+            )}
+            {nested && (
+              <div className="md:w-[148px] flex-shrink-0">
+                {renderWeekdayBadge()}
+              </div>
+            )}
             <div className="w-full min-w-0">
                 <p className={clsx({
                     '!mb-3': !detailsOpen && !isTutorialOnlyMeeting,
@@ -284,7 +343,7 @@ export default function Meeting({
                     { meeting.description && (
                         <div className="mb-4">
                           {typeof meeting.description === 'string' 
-                            ? <p>{meeting.description}</p>
+                            ? <p className="text-gray-500 dark:text-gray-400">{meeting.description}</p>
                             : meeting.description}
                         </div>
                     )}
@@ -301,7 +360,7 @@ export default function Meeting({
                       <ReadingsList
                         readings={meeting.readings || []}
                         isOptional={false}
-                        title="Required Readings"
+                        title="Required reading"
                         meetingKey={meetingKey}
                         checklist={checklist}
                         enableChecklist={enableChecklist}
@@ -312,7 +371,7 @@ export default function Meeting({
                       <ReadingsList
                         readings={meeting.optionalReadings || []}
                         isOptional={true}
-                        title="Optional Readings"
+                        title="Optional reading"
                         meetingKey={meetingKey}
                         checklist={checklist}
                         enableChecklist={enableChecklist}

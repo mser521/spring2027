@@ -8,6 +8,7 @@ import highlight from 'remark-highlight.js';
 import smartypants from 'remark-smartypants';
 import { preprocessCheckboxes, postprocessCheckboxes } from './markdown-checkboxes';
 import { preprocessMarkdownTags, parseCollapsibleHeadingsOption, injectAutoCollapsibleMarkers } from './markdown-tags';
+import { prefixRootRelativeUrls } from './base-path';
 
 const postsDirectory = path.join(process.cwd(), 'content');
 const quizzesDirectory = path.join(process.cwd(), 'content', 'quizzes');
@@ -692,10 +693,7 @@ export async function getPostData(id: string, subdirectory?: string): Promise<Po
   );
 
   // Prefix site-root paths so markdown href/src work with Next.js basePath
-  contentHtml = contentHtml.replace(
-    /\b(href|src)="\/(?!fall2026\/)([^"]*)"/g,
-    '$1="/fall2026/$2"',
-  );
+  contentHtml = prefixRootRelativeUrls(contentHtml);
 
   // Combine the data with the id and contentHtml
   return {

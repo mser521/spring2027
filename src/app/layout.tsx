@@ -6,6 +6,7 @@ import Navigation from "@/components/Nav";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import ConditionalFooter from "@/components/ConditionalFooter";
 import { getCourseConfig } from "@/lib/config";
+import { getTrailingSlashRedirectScript } from "@/lib/base-path";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -56,17 +57,7 @@ export default function RootLayout({
               })();
               
               // Handle trailing slash redirects for static export
-              (function() {
-                const path = window.location.pathname;
-                const basePath = '/fall2026';
-                // Remove basePath from path for checking
-                const pathWithoutBase = path.startsWith(basePath) ? path.slice(basePath.length) : path;
-                // If path ends with / and is not just / or /basePath/, redirect to version without trailing slash
-                if (pathWithoutBase.endsWith('/') && pathWithoutBase !== '/') {
-                  const newPath = path.slice(0, -1);
-                  window.location.replace(newPath);
-                }
-              })();
+              ${getTrailingSlashRedirectScript()}
             `,
           }}
         />

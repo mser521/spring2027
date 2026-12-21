@@ -570,6 +570,26 @@ a.dark\:hover\:text-blue-100:hover {
   text-decoration: underline;
 }
 
+.schedule-content a.schedule-reading-link,
+.dark .schedule-content a.schedule-reading-link {
+  color: #6d28d9;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .schedule-content a.schedule-reading-link {
+  color: #c4b5fd;
+}
+
+.schedule-content a.schedule-reading-link:hover,
+.dark .schedule-content a.schedule-reading-link:hover {
+  color: #5b21b6;
+}
+
+.dark .schedule-content a.schedule-reading-link:hover {
+  color: #ddd6fe;
+}
+
 .toc-link,
 .toc-link:hover,
 .dark .toc-link,

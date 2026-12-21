@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import TableOfContents from './TableOfContents';
 import Footer from './Footer';
 import { scrollToAnchor } from '@/lib/utils';
+import { stripBasePath } from '@/lib/base-path';
 
 interface ResourcePage {
   slug: string;
@@ -128,7 +129,7 @@ export default function ContentLayout({
     
     // Check if we're on the schedule page - if so, wait for meeting states to be restored
     // Normalize pathname by removing base path if present
-    const normalizedPath = pathname.replace(/^\/fall2026/, '') || '/';
+    const normalizedPath = stripBasePath(pathname);
     const isSchedulePage = normalizedPath === '/';
     
     if (isSchedulePage) {

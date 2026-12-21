@@ -21,7 +21,7 @@ The goal of today's lab is to:
 1. Exploring some common UX/UI widgets and how they're implemented using JavaScript.
 
 ## Cheatsheet
-Please see the [JavaScript Cheatsheet](/fall2026/resources/js-dom-cheatsheet) to get some hints and tips.
+Please see the [JavaScript Cheatsheet](/resources/js-dom-cheatsheet) to get some hints and tips.
 
 
 ## Setup

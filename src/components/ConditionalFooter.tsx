@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import Footer from './Footer';
+import { stripBasePath } from '@/lib/base-path';
 
 export default function ConditionalFooter() {
   const pathname = usePathname();
@@ -9,7 +10,7 @@ export default function ConditionalFooter() {
   // Hide footer on pages that use ContentLayout (footer is included in ContentLayout)
   // These pages use the 'content-layout-page' class
   // Normalize pathname by removing base path if present
-  const normalizedPath = pathname.replace(/^\/fall2026/, '') || '/';
+  const normalizedPath = stripBasePath(pathname);
   
   const usesContentLayout = normalizedPath === '/' || 
                             normalizedPath === '/syllabus' ||

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { withBasePath } from '@/lib/base-path';
 
 export default function StyleGuideStyles() {
   useEffect(() => {
@@ -10,7 +11,7 @@ export default function StyleGuideStyles() {
       if (!document.getElementById('utility-classes-stylesheet')) {
         const utilityLink = document.createElement('link');
         utilityLink.rel = 'stylesheet';
-        utilityLink.href = '/fall2026/downloads/project/solutions/utility-classes.css';
+        utilityLink.href = withBasePath('/downloads/project/solutions/utility-classes.css') ?? '';
         utilityLink.id = 'utility-classes-stylesheet';
         document.head.appendChild(utilityLink);
       }
@@ -19,7 +20,7 @@ export default function StyleGuideStyles() {
       if (!document.getElementById('style-guide-demo-stylesheet')) {
         const demoLink = document.createElement('link');
         demoLink.rel = 'stylesheet';
-        demoLink.href = '/fall2026/downloads/project/solutions/style-guide-demo.css';
+        demoLink.href = withBasePath('/downloads/project/solutions/style-guide-demo.css') ?? '';
         demoLink.id = 'style-guide-demo-stylesheet';
         document.head.appendChild(demoLink);
       }

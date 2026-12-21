@@ -58,7 +58,7 @@ export default function ActivitiesList({
               {(() => {
                 const isExternalLink = activity.url?.startsWith('https');
                 const url = activity.url || '#';
-                const linkClass = `text-blue-600 dark:text-blue-400 hover:underline ${isChecked ? '!line-through opacity-60' : ''}`;
+                const linkClass = `text-violet-700 underline decoration-violet-300 underline-offset-2 hover:text-violet-900 dark:text-violet-300 dark:decoration-violet-700 ${isChecked ? '!line-through opacity-60' : ''}`;
                 
                 if (isExternalLink) {
                   return <Link href={url} target="_blank" className={linkClass} onClick={(e) => e.stopPropagation()}>{activity.title}</Link>;
@@ -74,8 +74,8 @@ export default function ActivitiesList({
 
   return (
     <div className="mb-6">
-      <strong className="text-gray-700 dark:text-gray-300" style={isDark ? { color: '#d1d5db' } : undefined}>Slides / Activities</strong>
-      <ul className="!list-none !pl-4">
+      <strong className="text-gray-900 dark:text-gray-100" style={isDark ? { color: '#f3f4f6' } : undefined}>Slides / Activities</strong>
+      <ul className="!mt-2 !list-none !pl-0">
         {filteredActivities.map((activity, filteredIndex) => {
           // Find the original index in the full activities array for the itemKey
           const originalIndex = activities.findIndex(a => a === activity) ?? filteredIndex;
