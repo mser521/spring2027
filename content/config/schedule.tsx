@@ -1,774 +1,973 @@
-export const baseTopics = [
+// MSER 521: Visualizing and Communicating Data — Spring 2027
+// Edit weeks and meetings below. Legacy module.meetings is derived at export.
+// Proposed assignment dates and resources needing revision are draft milestones.
+
+type ScheduleActivity = {
+  title: string;
+  url?: string;
+  draft?: number;
+};
+
+type ScheduleReading = {
+  citation: string;
+  url?: string;
+};
+
+type ScheduleAssignment = {
+  status?: string;
+  titleShort: string;
+  title: string;
+  url?: string;
+  draft?: number;
+};
+
+type ScheduleMeeting = {
+  isoDate?: string;
+  date: string;
+  type?: string;
+  topic: string;
+  description?: string;
+  activities?: ScheduleActivity[];
+  readings?: ScheduleReading[];
+  optionalReadings?: ScheduleReading[];
+  datasets?: string[];
+  milestones?: ScheduleAssignment[];
+  holiday?: boolean;
+  assigned?: ScheduleAssignment;
+  due?: ScheduleAssignment;
+};
+
+type ScheduleWeek = {
+  id: string;
+  number: number | null;
+  title: string;
+  dateRange: string;
+  startDate: string;
+  endDate: string;
+  meetings: ScheduleMeeting[];
+};
+
+type ScheduleModule = {
+  id: number;
+  title: string;
+  description: string;
+  weeks: ScheduleWeek[];
+};
+
+const modules: ScheduleModule[] = [
   {
-    id: 1,
-    title: "Science Communication",
-    description: "Examining the importance of evidence-based communication, including the role of science communication in a democratic society.",
-    meetings: [
+    "id": 1,
+    "title": "Data Literacy and Visual Exploration",
+    "description": "Understand how data structures, analytical questions and visual encodings shape what we can see, interpret and communicate.",
+    "weeks": [
       {
-        date: "Tu, Jan 12",
-        topic: "Course overview and introduction",
-        description: "Welcome to the course!",
-        activities: [
+        "id": "week-01",
+        "number": 1,
+        "title": "Why Visualize Data?",
+        "dateRange": "Jan 12–14",
+        "startDate": "2027-01-12",
+        "endDate": "2027-01-14",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1hutd4lpwzqO-RZKIL1GDzUOc_O5UYFVdwxOpOBuBkJI/edit?usp=sharing",
-            draft: 0,
+            "isoDate": "2027-01-12",
+            "date": "Tu, Jan 12",
+            "type": "lecture",
+            "topic": "Course introduction and the purposes of visualization",
+            "description": "Distinguish visual exploration from explanation. Consider what environmental data visualizations can reveal, conceal and communicate.",
+            "readings": [
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 1: Introduction.",
+                "url": "https://clauswilke.com/dataviz/introduction.html"
+              },
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 5: Directory of Visualizations (browse as a reference).",
+                "url": "https://clauswilke.com/dataviz/directory-of-visualizations.html"
+              }
+            ],
+            "activities": [
+              {
+                "title": "Syllabus",
+                "url": "/syllabus/",
+                "draft": 0
+              },
+              {
+                "title": "AI Policy Activity",
+                "url": "/activities/ai-policy/",
+                "draft": 1
+              }
+            ]
           },
           {
-            title: "Syllabus",
-            url: "/syllabus/",
-          },
-          {
-            title: "AI Policy Activity",
-            url: "/activities/ai-policy/",
-            draft: 1,
-          },
-        ],
+            "isoDate": "2027-01-14",
+            "date": "Th, Jan 14",
+            "type": "lab",
+            "topic": "Lab 1: Introduction to Tableau",
+            "description": "Sketch alternative representations by hand, then use Tableau to explore a prepared climate dataset. Build basic bar, line and scatter charts; discuss what each makes visible.",
+            "activities": [
+              {
+                "title": "Hand-Drawn Charts Activity",
+                "url": "/activities/vis01",
+                "draft": 0
+              },
+              {
+                "title": "Existing Tableau tutorial (adapt for climate data)",
+                "url": "/assignments/lab02/",
+                "draft": 1
+              }
+            ],
+            "datasets": [
+              "ME Avg Temp.csv",
+              "ME Precipitation.csv"
+            ]
+          }
+        ]
       },
       {
-        date: "Th, Jan 14",
-        topic: "Introduction to science communication",
-        description: "These readings introduce two different moments in the history of science communication: early arguments for why the public should understand science, and current debates about how science communication research and practice should move forward",
-        activities: [
+        "id": "week-02",
+        "number": 2,
+        "title": "From Data to Visual Representation",
+        "dateRange": "Jan 19–21",
+        "startDate": "2027-01-19",
+        "endDate": "2027-01-21",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1-sJCYIeiRY0Ipx0xwzy0MESvKaExJEU8MdmzxG1wyt8/edit?usp=sharing",
-            draft: 0,
+            "isoDate": "2027-01-19",
+            "date": "Tu, Jan 19",
+            "type": "lecture",
+            "topic": "What–Why–How: data, tasks and visual representations",
+            "description": "Introduce data abstraction, variable types, schemas and analytical tasks. Connect the structure of a dataset and the question being asked to possible visual encodings.",
+            "readings": [
+              {
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 2: What: Data Abstraction (video, 27:34).",
+                "url": "https://www.youtube.com/watch?v=tBWMOSrASkE"
+              },
+              {
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 3: Why: Task Abstraction (video, 14:21).",
+                "url": "https://www.youtube.com/watch?v=pHljd-cgICY"
+              },
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 2: Visualizing Data: Mapping Data onto Aesthetics.",
+                "url": "https://clauswilke.com/dataviz/aesthetic-mapping.html"
+              }
+            ],
+            "optionalReadings": [
+              {
+                "citation": "Financial Times Visual Vocabulary (chart-selection reference).",
+                "url": "https://ft-interactive.github.io/visual-vocabulary/"
+              }
+            ],
+            "milestones": [
+              {
+                "status": "assigned",
+                "titleShort": "Visualization Analysis",
+                "title": "Critique one effective and one ineffective visualization",
+                "url": "/assignments/hw02/",
+                "draft": 1
+              }
+            ],
+            "assigned": {
+              "status": "assigned",
+              "titleShort": "Visualization Analysis",
+              "title": "Critique one effective and one ineffective visualization",
+              "url": "/assignments/hw02/",
+              "draft": 1
+            }
           },
           {
-            title: "Discussion Questions",
-            url: "/activities/communication01/",
-            draft: 0,
-          },
-        ],
-        readings: [
-          {
-            citation: (
-              <>
-                Thomas, G., & Durant, J. (1987). <em>Why should we promote the public understanding of science?</em> Scientific literacy papers, 1, 1-14.
-              </>
-            ),
-            url: "https://ocw.mit.edu/courses/sts-014-principles-and-practice-of-science-communication-spring-2006/9a2dfa5e9d69b2c0bd06b38606827f1c_durant_promote.pdf",
-          },
-          {
-            citation: (
-              <>
-                Druckman, J. N., Ellenbogen, K. M., Scheufele, D. A., & Yanovitzky, I. (2025). <em>An agenda for science communication research and practice</em>. Proceedings of the National Academy of Sciences, 122(27), e2400932122.
-              </>
-            ),
-            url: "https://www.pnas.org/doi/epdf/10.1073/pnas.2400932122",
-          },
-        ],
-        optionalReadings: [
-          {
-            citation: (
-              <>
-                Stilgoe, J., Lock, S. J., & Wilsdon, J. (2014). <em>Why should we promote public engagement with science?.</em> Public understanding of science (Bristol, England), 23(1), 4-15.
-              </>
-            ),
-            url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5753839/",
-          },
-          {
-            citation: (
-              <>
-                Simis MJ, Madden H, Cacciatore MA, Yeo SK. <em>The lure of rationality: Why does the deficit model persist in science communication?</em> Public Underst Sci. 2016 May;25(4):400-14.
-              </>
-            ),
-            url: "https://journals.sagepub.com/doi/10.1177/0963662516629749",
-          },
-        ],
+            "isoDate": "2027-01-21",
+            "date": "Th, Jan 21",
+            "type": "lab",
+            "topic": "Lab 2: Visual exploration and chart selection",
+            "description": "Use prepared Portland, Maine temperature and precipitation data to answer questions about variation, seasonality and relationships. Compare chart types, filters and visual encodings.",
+            "datasets": [
+              "ME Avg Temp.csv",
+              "ME Precipitation.csv"
+            ]
+          }
+        ]
       },
       {
-        date: "Tu, Jan 19",
-        topic: "Communicating science in politicized environments",
-        description: "In politicized environments, science communication is complicated by conflicting values, interests, and social identities. Communicators must balance accuracy with transparency while remaining attentive to the broader political context.",
-        activities: [
+        "id": "week-03",
+        "number": 3,
+        "title": "Designing Effective Visualizations",
+        "dateRange": "Jan 26–28",
+        "startDate": "2027-01-26",
+        "endDate": "2027-01-28",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1DimSgHSduEtvL6AiFOoXcVX2IYNNK6UEIcAZ86VX5WA/edit?usp=sharing",
-            draft: 0,
+            "isoDate": "2027-01-26",
+            "date": "Tu, Jan 26",
+            "type": "lecture",
+            "topic": "Visual encoding, perception and graphical integrity",
+            "description": "Examine position, length, area, color, scale and accessibility. Evaluate whether visual choices support accurate interpretation.",
+            "readings": [
+              {
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 5: Marks & Channels I (video, 12:36).",
+                "url": "https://www.youtube.com/watch?v=xplSAMwlTmY"
+              },
+              {
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 5: Marks & Channels II (video, 16:53).",
+                "url": "https://www.youtube.com/watch?v=xP1J_FKx9JM"
+              },
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 3: Coordinate Systems and Axes.",
+                "url": "https://clauswilke.com/dataviz/coordinate-systems-axes.html"
+              },
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 4: Color Scales.",
+                "url": "https://clauswilke.com/dataviz/color-basics.html"
+              }
+            ],
+            "optionalReadings": [
+              {
+                "citation": "Healey, C. G. Perception in Visualization.",
+                "url": "https://www.csc2.ncsu.edu/faculty/healey/PP/"
+              }
+            ],
+            "activities": [
+              {
+                "title": "Chart Redesign Activity",
+                "url": "/activities/vis02",
+                "draft": 0
+              }
+            ]
           },
           {
-            title: "Politicized Science Communication Activity",
-            url: "/activities/communication02/",
-            draft: 0,
-          },
-          {
-            title: "HTML Activity",
-            url: "/activities/html01/",
-            draft: 0,
-          },
-        ],
-        readings: [
-          {
-            citation: (
-              <>
-                A. Lupia, Communicating science in politicized environments, Proc. Natl. Acad. Sci. U.S.A. 110 (supplement_3) 14048-14054 (2013).
-              </>
-            ),
-            url: "https://doi.org/10.1073/pnas.1212726110",
-          },
-          {
-            citation: "A. Tyson, C. Funk, B. Kennedy, What the Data Says About Americans' Views of Climate Change (Pew Research Center, 2023).",
-            url: "https://www.pewresearch.org/short-reads/2023/08/09/what-the-data-says-about-americans-views-of-climate-change/",
-          },
-        ],
-        optionalReadings: [
-          {
-            citation: (
-              <>
-                <em>ClimateTalk: Science and Solutions</em> | Susan Joy Hassol | TEDxUMontana. 2015.
-              </>
-            ),
-            url: "https://www.youtube.com/watch?v=V-tEmE85QDE",
-          },
-          {
-            citation: "T. Bolsen, J. N. Druckman, Do partisanship and politicization undermine the impact of a scientific consensus message about climate change? Group Process Intergr. Relat. 21, 389-402 (2018).",
-            url: "https://faculty.wcas.northwestern.edu/jnd260/pub/Bolsen%20and%20Druckman%20Do%20Partisanship%20and%20Politicization%20Undermine.pdf",
-          },
-          {
-            citation: "E. Merkley, D. A. Stecula, Party cues in the news: Democratic elites, Republican backlash, and the dynamics of climate skepticism. Br. J. Polit. Sci. 51, 1439–1456 (2021)",
-            url: "https://www.researchgate.net/publication/338823789_Party_Cues_in_the_News_Democratic_Elites_Republican_Backlash_and_the_Dynamics_of_Climate_Skepticism",
-          },
-          {
-            citation: "L. Van Boven, P. J. Ehret, D. K. Sherman, Psychological barriers to bipartisan public support for climate policy. Perspect. Psychol. Sci. 13, 492–507 (2018).",
-            url: "https://journals.sagepub.com/doi/10.1177/1745691617748966",
-          },
-          {
-            citation: "M. Vlasceanu et al., Addressing climate change with behavioral science: A global intervention tournament in 63 countries. Sci. Adv. 10, eadj5778 (2024).",
-            url: "https://pubmed.ncbi.nlm.nih.gov/38324680/",
-          },
-        ],
-        assigned: {
-          titleShort: "Homework 1",
-          title: "Analyze a public communication campaign",
-          url: "/assignments/hw01/",
-          draft: 0,
-        },
+            "isoDate": "2027-01-28",
+            "date": "Th, Jan 28",
+            "type": "lab",
+            "topic": "Lab 3: Chart critique and redesign",
+            "description": "Critique public-facing environmental visualizations. Redesign the same evidence using different encodings, scales, annotations and color choices; compare interpretive trade-offs.",
+            "milestones": [
+              {
+                "status": "due",
+                "titleShort": "Visualization Analysis",
+                "title": "Critique one effective and one ineffective visualization",
+                "url": "/assignments/hw02/",
+                "draft": 1
+              }
+            ],
+            "due": {
+              "status": "due",
+              "titleShort": "Visualization Analysis",
+              "title": "Critique one effective and one ineffective visualization",
+              "url": "/assignments/hw02/",
+              "draft": 1
+            }
+          }
+        ]
       },
       {
-        date: "Th, Jan 21",
-        topic: "Communication is a dialog: public participation in science",
-        description: "Communication is a dialog, not a monologue. This means we must consider how everyday people engage with science, not just receive information from it. One way this happens is through citizen science or participatory science, where members of the public take part in scientific processes in various ways. These efforts can serve different purposes—such as addressing gaps in scientific knowledge or influencing research priorities—and they can also be sites of negotiation, debate, and even contestation over what counts as valid knowledge.",
-        activities: [
+        "id": "week-04",
+        "number": 4,
+        "title": "Interactive Visual Exploration",
+        "dateRange": "Feb 2–4",
+        "startDate": "2027-02-02",
+        "endDate": "2027-02-04",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1cw3sV3Ub7JGgkBYE6XvSJWK_uiFBe9JQtlJd0jvBkI8/edit?usp=sharing",
-            draft: 0,
+            "isoDate": "2027-02-02",
+            "date": "Tu, Feb 2",
+            "type": "lecture",
+            "topic": "Interactivity, aggregation and data granularity",
+            "description": "Investigate how filtering, grouping and aggregation affect an analytical result. Discuss how data collection, classification, provenance and granularity constrain visualization.",
+            "readings": [
+              {
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 11: Interactive Views (video, 25:39).",
+                "url": "https://www.youtube.com/watch?v=dHSYXZMY96s"
+              },
+              {
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 13: Reduce: Aggregation & Filtering (video, 24:40).",
+                "url": "https://www.youtube.com/watch?v=3KjGpVo6JDU"
+              },
+              {
+                "citation": "Gitelman, L., & Jackson, V. (2013). Introduction: Raw Data Is an Oxymoron. MIT Press.",
+                "url": "https://dsl.lsu.edu/nehtextualdata/wp-content/uploads/2017/11/RawData.pdf"
+              }
+            ],
+            "optionalReadings": [
+              {
+                "citation": "Kitchin, R. (2014). The Data Revolution, Ch. 1: Conceptualising Data.",
+                "url": "https://drive.google.com/file/d/1WkUeYB0mpsoURsy3B8RIYXzG5kqNl1Z2/view?usp=sharing"
+              }
+            ],
+            "activities": [
+              {
+                "title": "Raw Data Discussion",
+                "url": "/activities/data01",
+                "draft": 0
+              }
+            ]
           },
-        ],
-        readings: [
           {
-            citation: (
-              <>
-                Fan, F. ti, & Chen, S. L. (2019). Citizen, Science, and Citizen Science. East Asian Science, Technology and Society: An International Journal, 13(2), 181-193.
-              </>
-            ),
-            url: "https://www.tandfonline.com/doi/full/10.1215/18752160-7542643",
-          },
-        ],
-        optionalReadings: [
-          {
-            citation: (
-              <>
-                Van Wart, S.J., Lanouette, K., Parikh, T.S. (2020). <em>Scripts and counterscripts in community-based data science: Participatory digital mapping and the pursuit of a third space</em>. Journal of the Learning Sciences.
-              </>
-            ),
-            url: "https://www.researchgate.net/profile/Kathryn-Lanouette/publication/337550012_Scripts_and_Counterscripts_in_Community-Based_Data_Science_Participatory_Digital_Mapping_and_the_Pursuit_of_a_Third_Space/links/5de1bc73299bf10bc3314696/Scripts-and-Counterscripts-in-Community-Based-Data-Science-Participatory-Digital-Mapping-and-the-Pursuit-of-a-Third-Space.pdf",
-          },
-          {
-            citation: (
-              <>
-                Reincke, C. M., Bredenoord, A. L., & van Mil, M. H. (2020). <em>From deficit to dialogue in science communication: The dialogue communication model requires additional roles from scientists.</em> EMBO reports, 21(9), e51278.
-              </>
-            ),
-            url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7506985/",
-          },
-          {
-            citation: (
-              <>
-                Nadkarni, N. M., Weber, C. Q., Goldman, S. V., Schatz, D. L., Allen, S., & Menlove, R. (2019). <em>Beyond the deficit model: The ambassador approach to public engagement</em>. BioScience, 69(4), 305-313.
-              </>
-            ),
-            url: "https://d1wqtxts1xzle7.cloudfront.net/89134373/biz018-libre.pdf?1659220295=&response-content-disposition=inline%3B+filename%3DBeyond_the_Deficit_Model_The_Ambassador.pdf&Expires=1755690837&Signature=F0xRhp9IVo0oE2TDN3NYjNIILdNgJocJVXdqQ~e6Cyf5P~PRBjd5U4Dx4OeXI-uqU92wiayAzLSITsE0E5IxoKB5bofThukN92j5vyhf1UPqrejTsFJ5rPYHtLo0iUoPeK8XG-WPaibTcaEKLiagcKZu8VOAoayRulThWjjdAfyc79wUzT-CyPA2Qu9pEX8rvDiyAiyT55lvGISQC3zWrfIcZntj8rZf4M8iYkc1KLrhnPtb35s3bj9AMj4kSoHvgVV5dsprpn4rz-4E-9sv41bo8KfR1~eoxjAb2t96br1g4K4u3ZaEBPlDzEQXGr6CL50lXs9twXlw970Wjwigiw__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA",
-          },
-        ],
-      },
-    ],
+            "isoDate": "2027-02-04",
+            "date": "Th, Feb 4",
+            "type": "lab",
+            "topic": "Lab 4: Tableau dashboards and data organization",
+            "description": "Construct an interactive dashboard with a meaningful analytical question. Inspect the original climate CSV files and sea level workbook; document obstacles to making desired charts (metadata, date formats, missing values, multiple tables, wide-format years).",
+            "activities": [
+              {
+                "title": "Existing Data Organization lab (adapt for this dataset)",
+                "url": "/assignments/lab01/",
+                "draft": 1
+              }
+            ],
+            "datasets": [
+              "ME Avg Temp.csv",
+              "ME Precipitation.csv",
+              "ME Sealevel Data.xlsx"
+            ],
+            "milestones": [
+              {
+                "status": "assigned",
+                "titleShort": "Visualization Redesign",
+                "title": "Reconstruct or obtain data and design two alternative visualizations",
+                "url": "/assignments/hw03/",
+                "draft": 1
+              }
+            ],
+            "assigned": {
+              "status": "assigned",
+              "titleShort": "Visualization Redesign",
+              "title": "Reconstruct or obtain data and design two alternative visualizations",
+              "url": "/assignments/hw03/",
+              "draft": 1
+            }
+          }
+        ]
+      }
+    ]
   },
   {
-    id: 2,
-    title: "Data",
-    description: "An overview of data types, schemas, metadata, provenance, and potential sources and consequences of data bias.",
-    meetings: [
+    "id": 2,
+    "title": "Data Wrangling with Python",
+    "description": "Develop computational skills for purpose-driven data preparation, transformation and reproducible analytical workflows.",
+    "weeks": [
       {
-        date: "Tu, Jan 26",
-        topic: "Data fundamentals",
-        readings: [
+        "id": "week-05",
+        "number": 5,
+        "title": "Getting Started with Python",
+        "dateRange": "Feb 9–11",
+        "startDate": "2027-02-09",
+        "endDate": "2027-02-11",
+        "meetings": [
           {
-            citation: (
-              <>
-                Gitelman, L. & Jackson, V. (2013). <em>Introduction: Raw data is an oxymoron.</em> In L. Gitelman (Ed.), Raw data is an oxymoron (pp. 1-14). MIT Press.
-              </>
-            ),
-            url: "https://dsl.lsu.edu/nehtextualdata/wp-content/uploads/2017/11/RawData.pdf",
+            "isoDate": "2027-02-09",
+            "date": "Tu, Feb 9",
+            "type": "lecture",
+            "topic": "Python fundamentals and computational notebooks",
+            "description": "Introduce variables, numeric and string types, lists, indexing, conditionals, loops and functions through small environmental data examples.",
+            "readings": [
+              {
+                "citation": "Python Tutorial, Ch. 3: An Informal Introduction to Python (selected examples).",
+                "url": "https://docs.python.org/3/tutorial/introduction.html"
+              }
+            ]
           },
           {
-            citation: (
-              <>
-                Available through the Ramsey Library: Chapter 1. Conceptualising Data. Kitchin, R. (2014). <em>The data revolution: Big data, open data, data infrastructures and their consequences</em>. Sage.
-              </>
-            ),
-            url: "https://drive.google.com/file/d/1WkUeYB0mpsoURsy3B8RIYXzG5kqNl1Z2/view?usp=sharing",
-          },
-        ],
-        activities: [
-          {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1rkNTkJ2Z82lXXa7JcqrStTkcmx1WMzfvOs8gEtb07LU/edit?usp=sharing",
-            draft: 0,
-          },
-          {
-            title: "HTML Activity",
-            url: "/activities/html01",
-            draft: 0,
-          },
-        ],
-        due: {
-          titleShort: "Homework 1",
-          title: "Analyze a public communication campaign",
-          url: "/assignments/hw01/",
-          draft: 0,
-        },
+            "isoDate": "2027-02-11",
+            "date": "Th, Feb 11",
+            "type": "lab",
+            "topic": "Lab 5: Python and Jupyter notebooks",
+            "description": "Practice core Python operations, inspect structured data and write a small reproducible notebook with code, output and explanatory Markdown.",
+            "datasets": [
+              "ME Avg Temp.csv",
+              "ME Precipitation.csv"
+            ]
+          }
+        ]
       },
       {
-        date: "Th, Jan 28",
-        topic: "Lab 1: Concepts in Data Organization",
-        activities: [
+        "id": "week-06",
+        "number": 6,
+        "title": "Preparing Data for Analysis",
+        "dateRange": "Feb 16–18",
+        "startDate": "2027-02-16",
+        "endDate": "2027-02-18",
+        "meetings": [
           {
-            title: "'Raw Data' is an Oxymoron Discussion",
-            url: "/activities/data01",
-            draft: 0,
+            "isoDate": "2027-02-16",
+            "date": "Tu, Feb 16",
+            "type": "lecture",
+            "topic": "DataFrames, data quality and transformations",
+            "description": "Introduce pandas, column selection, filtering, derived columns, date parsing, missing values and data types. Distinguish legitimate missing data from errors.",
+            "readings": [
+              {
+                "citation": "pandas Getting Started Tutorials: What kind of data does pandas handle?; How do I read and write tabular data?; How do I select a subset of a DataFrame?.",
+                "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+              },
+              {
+                "citation": "pandas Getting Started Tutorials: How to create new columns derived from existing columns.",
+                "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+              },
+              {
+                "citation": "pandas Getting Started Tutorials: How to combine data from multiple tables; How to handle time series data with ease.",
+                "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+              }
+            ],
+            "optionalReadings": [
+              {
+                "citation": "Crawford, K. (2017). The Trouble with Bias (video).",
+                "url": "https://www.youtube.com/watch?v=fMym_BKWQzk"
+              }
+            ]
           },
           {
-            title: "Lab 1: Introduction to Data",
-            url: "/assignments/lab01",
-            draft: 0,
-          },
-        ],
+            "isoDate": "2027-02-18",
+            "date": "Th, Feb 18",
+            "type": "lab",
+            "topic": "Lab 6: Cleaning and joining Maine climate data",
+            "description": "Skip descriptive metadata rows, parse YYYYMM month codes, handle a missing temperature observation, derive seasonal categories, and join temperature and precipitation by month. Export data for Tableau or Python visualization.",
+            "datasets": [
+              "ME Avg Temp.csv",
+              "ME Precipitation.csv"
+            ]
+          }
+        ]
       },
       {
-        date: "Tu, Feb 2",
-        topic: "Bias, Categorization, and Classification",
-        description: "This meeting will focus on the sources and consequences of data bias, with a particular emphasis on the role of social constructs in data collection and analysis.",
-        activities: [
+        "id": "week-07",
+        "number": 7,
+        "title": "Restructuring Data for Visualization",
+        "dateRange": "Feb 23–25",
+        "startDate": "2027-02-23",
+        "endDate": "2027-02-25",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/17gPwFHLRP5IDCjmJnxkDP6-ZGg0sHqKE0LWlM252pTo/edit?usp=sharing",
-            draft: 0,
+            "isoDate": "2027-02-23",
+            "date": "Tu, Feb 23",
+            "type": "lecture",
+            "topic": "Reshaping, grouping and aggregating data",
+            "description": "Use long versus wide formats, group-by operations and joins to answer different questions. Document transformation decisions; introduce Plotly Express as the primary Python visualization tool.",
+            "readings": [
+              {
+                "citation": "pandas Getting Started Tutorials: How to reshape the layout of tables; How to calculate summary statistics.",
+                "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+              },
+              {
+                "citation": "Plotly Express in Python (overview and chart examples).",
+                "url": "https://plotly.com/python/plotly-express/"
+              }
+            ]
           },
           {
-            title: "Discussion Questions",
-            url: "/activities/data02/",
-            draft: 0,
-          },
-        ],
-        readings: [
-          {
-            citation: <>[49:30] Video: “The Trouble with Bias” (2017, Dec) - Kate Crawford</>,
-            url: "https://www.youtube.com/watch?v=fMym_BKWQzk",
-          },
-          {
-            citation: <>[33:22] Video: Noble, S. U. (2019, July). Imagining a future free from the algorithms of oppression [Conference keynote]. Association for Computational Linguistics (ACL 2019), Florence, Italy.</>,
-            url: "https://www.youtube.com/watch?v=tNi_U1Bb1S0&t=772s",
-          },
-          {
-            citation: <>[24:16] Video: Thorn, Abigail (2021, July). Social Constructs (YouTube Video). Philosophy Tube.</>,
-            url: "https://www.youtube.com/watch?v=koud7hgGyQ8",
-          },
-        ],
-        optionalReadings: [
-          {
-            citation: <>D&apos;Ignazio, C., & Klein, L. (2020). 6. The numbers don&apos;t speak for themselves. Data feminism.</>,
-            url: "https://direct.mit.edu/books/book/4660/chapter/213291/The-Numbers-Don-t-Speak-for-Themselves",
-          },
-        ],
-      },
-    ],
+            "isoDate": "2027-02-25",
+            "date": "Th, Feb 25",
+            "type": "lab",
+            "topic": "Lab 7: Wrangling sea level projections",
+            "description": "Import the Future-Total worksheet, reshape year columns into a year field, filter socioeconomic scenarios and quantiles, and visualize trajectories. Preserve units and projection baselines; document each transformation.",
+            "datasets": [
+              "ME Sealevel Data.xlsx"
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
-    id: 3,
-    title: "Data Visualization",
-    description: "An overview of data visualization principles and techniques.",
-    meetings: [
+    "id": 3,
+    "title": "Applied Quantitative Data Analysis",
+    "description": "Apply prerequisite statistics knowledge to real environmental questions, emphasizing interpretation, visualization and defensible claims rather than mathematical derivations.",
+    "weeks": [
       {
-        date: "Th, Feb 4",
-        topic: "What is the purpose of data visualization?",
-        description: "Intro to the purpose of data visualization, and the principles of graphical excellence and graphical integrity.",
-        activities: [
+        "id": "week-08",
+        "number": 8,
+        "title": "Comparing Distributions and Indicators",
+        "dateRange": "Mar 2–4",
+        "startDate": "2027-03-02",
+        "endDate": "2027-03-04",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/18YEmR55Ignbw9GqSqLHnjHlpIwjpMAWKLUfkjSM0H7U/edit?usp=sharing",
-            draft: 0,
+            "isoDate": "2027-03-02",
+            "date": "Tu, Mar 2",
+            "type": "lecture",
+            "topic": "Exploratory data analysis and meaningful comparisons",
+            "description": "Review distributions, variability, outliers and group comparisons. Discuss rates, normalization, sample sizes and uncertainty when comparing environmental indicators.",
+            "readings": [
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 5: Directory of Visualizations (focus on distributions and proportions).",
+                "url": "https://clauswilke.com/dataviz/directory-of-visualizations.html"
+              },
+              {
+                "citation": "Plotly Python graphing library: statistical charts (histograms, box plots and error bars).",
+                "url": "https://plotly.com/python/"
+              }
+            ],
+            "milestones": [
+              {
+                "status": "due",
+                "titleShort": "Visualization Redesign",
+                "title": "Reconstruct or obtain data and design two alternative visualizations",
+                "url": "/assignments/hw03/",
+                "draft": 1
+              },
+              {
+                "status": "assigned",
+                "titleShort": "Quantitative Investigation",
+                "title": "Reproducible environmental data analysis notebook",
+                "draft": 1
+              }
+            ],
+            "due": {
+              "status": "due",
+              "titleShort": "Visualization Redesign",
+              "title": "Reconstruct or obtain data and design two alternative visualizations",
+              "url": "/assignments/hw03/",
+              "draft": 1
+            }
           },
           {
-            title: "Hand-Drawn Charts Activity",
-            url: "/activities/vis01",
-            draft: 0,
-          },
-        ],
-        readings: [
-          {
-            citation: <>Chapter 1: Graphical Excellence, In The Visual Display of Quantitative Information. Tufte.</>,
-          },
-          {
-            citation: <>Chapter 2: Graphical Integrity, In The Visual Display of Quantitative Information. Tufte.</>,
-          },
-        ],
-        due: {
-          titleShort: "Lab 1",
-          title: "Concepts in Data Organization",
-          url: "/assignments/lab01/",
-          draft: 0,
-        },
+            "isoDate": "2027-03-04",
+            "date": "Th, Mar 4",
+            "type": "lab",
+            "topic": "Lab 8: Comparing seasonal climate patterns",
+            "description": "Use pandas and Plotly Express to summarize monthly temperature and precipitation, compare seasonal distributions, and interpret patterns using appropriate denominators and uncertainty. Revisit the familiar ANOVA exercise without reteaching ANOVA.",
+            "datasets": [
+              "ME Avg Temp.csv",
+              "ME Precipitation.csv",
+              "ANOVA.R"
+            ]
+          }
+        ]
       },
       {
-        date: "Tu, Feb 9",
-        topic: "Visualization Dos and Don'ts",
-        description: "What to do / not to do when creating data visualizations.",
-        activities: [
+        "id": "spring-break",
+        "number": null,
+        "title": "Spring Break",
+        "dateRange": "Mar 9–11",
+        "startDate": "2027-03-09",
+        "endDate": "2027-03-11",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1sPRjPw7f0_c2_X_mAfyZjtA6aPpm0DkCe2rGODD6oks/edit?usp=sharing",
-            draft: 0,
+            "isoDate": "2027-03-09",
+            "date": "Tu, Mar 9",
+            "type": "holiday",
+            "topic": "Spring Break – No class",
+            "description": "",
+            "holiday": true
           },
           {
-            title: "Redesign Activity",
-            url: "/activities/vis02",
-            draft: 0,
-          },
-        ],
-        readings: [
-          {
-            citation: <>Chapter 3: Sources of Graphical Integrity, In The Visual Display of Quantitative Information. Tufte.</>,
-          },
-          {
-            citation: <>Chapter 4: Data-Ink and Graphical Redesign, In The Visual Display of Quantitative Information. Tufte.</>,
-          },
-          {
-            citation: <>Chapter 5: Chartjunk, In The Visual Display of Quantitative Information. Tufte.</>,
-          },
-        ],
-        assigned: {
-          titleShort: "Homework 2",
-          title: "Critique an information visualization in the news",
-          url: "/assignments/hw02/",
-          draft: 0,
-        },
+            "isoDate": "2027-03-11",
+            "date": "Th, Mar 11",
+            "type": "holiday",
+            "topic": "Spring Break – No class",
+            "description": "",
+            "holiday": true
+          }
+        ]
       },
       {
-        date: "Th, Feb 11",
-        topic: "Perception",
-        description: "Psychological principles that influence how we perceive data visualizations.",
-        activities: [
+        "id": "week-09",
+        "number": 9,
+        "title": "Trends, Relationships and Uncertainty",
+        "dateRange": "Mar 16–18",
+        "startDate": "2027-03-16",
+        "endDate": "2027-03-18",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/114ov6B6L6UodILR5ZS9xv5NyrCDlcHQAAiF4eYFHFJI/edit?usp=sharing",
-            draft: 0,
+            "isoDate": "2027-03-16",
+            "date": "Tu, Mar 16",
+            "type": "lecture",
+            "topic": "Temporal trends, statistical relationships and communicating uncertainty",
+            "description": "Review correlation versus causation, regression interpretation, observational trends and scenario-based projections. Distinguish uncertainty intervals from model scenarios and observed data from projections.",
+            "readings": [
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 12: Visualizing Associations Among Two or More Quantitative Variables.",
+                "url": "https://clauswilke.com/dataviz/visualizing-associations.html"
+              },
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 16: Visualizing Uncertainty.",
+                "url": "https://clauswilke.com/dataviz/visualizing-uncertainty.html"
+              }
+            ],
+            "milestones": [
+              {
+                "status": "assigned",
+                "titleShort": "Final Project",
+                "title": "Audience-specific communication product integrating quantitative and qualitative evidence",
+                "url": "/assignments/project/",
+                "draft": 1
+              }
+            ],
+            "assigned": {
+              "status": "assigned",
+              "titleShort": "Final Project",
+              "title": "Audience-specific communication product integrating quantitative and qualitative evidence",
+              "url": "/assignments/project/",
+              "draft": 1
+            }
           },
-        ],
-        readings: [
           {
-            citation: (
-              <>
-                <em>Perception in Visualization</em>. Christopher G. Healey. Department of Computer Science, North Carolina State University.
-              </>
-            ),
-            url: "https://www.csc2.ncsu.edu/faculty/healey/PP/",
-          },
-        ],
-        optionalReadings: [
-          {
-            citation: (
-              <>
-                Durand, F. (2002, July). <em>Perceptual and artistic principles for effective computer depiction</em> [Course materials]. SIGGRAPH 2002, San Antonio, Texas. Massachusetts Institute of Technology.
-              </>
-            ),
-            url: "https://people.csail.mit.edu/fredo/SIG02_ArtScience/",
-          },
-        ],
-      },
-    ],
+            "isoDate": "2027-03-18",
+            "date": "Th, Mar 18",
+            "type": "lab",
+            "topic": "Lab 9: Climate trends and sea level scenarios",
+            "description": "Visualize long-term climate trends and relationships. Compare IPCC sea level projection scenarios using median and 17th/83rd percentile estimates; explain what the bands represent and what the data cannot establish.",
+            "datasets": [
+              "ME Avg Temp.csv",
+              "ME Precipitation.csv",
+              "ME Sealevel Data.xlsx"
+            ],
+            "milestones": [
+              {
+                "status": "assigned",
+                "titleShort": "Project Proposal",
+                "title": "Question, audience, purpose and preliminary data sources",
+                "draft": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
-    id: 4,
-    title: "Visualization Tools & Technologies",
-    description: "An overview of tools and technologies for creating interactive visualizations.",
-    meetings: [
+    "id": 4,
+    "title": "Qualitative Data Analysis",
+    "description": "Interpret narrative and visual evidence, examine lived experiences and situated knowledge, and explore how qualitative and quantitative evidence can complement one another.",
+    "weeks": [
       {
-        date: "Tu, Feb 16",
-        topic: "Introduction to Tableau",
-        activities: [
+        "id": "week-10",
+        "number": 10,
+        "title": "Analyzing Community Narratives",
+        "dateRange": "Mar 23–25",
+        "startDate": "2027-03-23",
+        "endDate": "2027-03-25",
+        "meetings": [
           {
-            title: "Slides",
-            url: "#",
-            draft: 1,
+            "isoDate": "2027-03-23",
+            "date": "Tu, Mar 23",
+            "type": "lecture",
+            "topic": "Qualitative evidence, coding and thematic analysis",
+            "description": "Distinguish qualitative data from quantitative indicators; practice moving from excerpts to descriptive codes and defensible themes. Discuss context, ethics, reflexivity and the limits of generalization.",
+            "readings": [
+              {
+                "citation": "Braun, V., & Clarke, V. Thematic Analysis: Online Resources (selected process and coding examples).",
+                "url": "https://study.sagepub.com/thematicanalysis"
+              },
+              {
+                "citation": "Fan, F. T., & Chen, S. L. (2019). Citizen, Science, and Citizen Science. East Asian Science, Technology and Society, 13(2), 181–193.",
+                "url": "https://www.tandfonline.com/doi/full/10.1215/18752160-7542643"
+              }
+            ],
+            "optionalReadings": [
+              {
+                "citation": "Van Wart, S. J., Lanouette, K., & Parikh, T. S. (2020). Scripts and Counterscripts in Community-Based Data Science. Journal of the Learning Sciences.",
+                "url": "https://www.researchgate.net/profile/Kathryn-Lanouette/publication/337550012_Scripts_and_Counterscripts_in_Community-Based_Data_Science_Participatory_Digital_Mapping_and_the_Pursuit_of_a_Third_Space/links/5de1bc73299bf10bc3314696/Scripts-and-Counterscripts-in-Community-Based-Data-Science-Participatory-Digital-Mapping-and-the-Pursuit-of-a-Third-Space.pdf"
+              }
+            ],
+            "milestones": [
+              {
+                "status": "due",
+                "titleShort": "Quantitative Investigation",
+                "title": "Reproducible environmental data analysis notebook",
+                "draft": 1
+              },
+              {
+                "status": "assigned",
+                "titleShort": "Qualitative Investigation",
+                "title": "Thematic analysis and visual narrative",
+                "draft": 1
+              }
+            ]
           },
           {
-            title: "Lab 2: Intro to Tableau Public",
-            url: "/assignments/lab02",
-            draft: 0,
-          },
-        ],
-        due: {
-          titleShort: "Homework 2",
-          title: "Critique an information visualization in the news",
-          url: "/assignments/hw02/",
-          draft: 0,
-        },
+            "isoDate": "2027-03-25",
+            "date": "Th, Mar 25",
+            "type": "lab",
+            "topic": "Lab 10: Coding Helene oral histories",
+            "description": "Work with selected, appropriately permitted community interview excerpts. Develop and compare codes, construct themes, select supporting quotations and discuss what the narratives reveal that quantitative records may not.",
+            "activities": [
+              {
+                "title": "Come Hell or High Water – Oral Histories & Audio",
+                "url": "https://helenehistory.omeka.net/collections/show/8",
+                "draft": 0
+              }
+            ]
+          }
+        ]
       },
       {
-        date: "Th, Feb 18",
-        topic: "Tableau Continued",
-        activities: [
+        "id": "week-11",
+        "number": 11,
+        "title": "Visual Evidence and Mixed Methods",
+        "dateRange": "Mar 30–Apr 1",
+        "startDate": "2027-03-30",
+        "endDate": "2027-04-01",
+        "meetings": [
           {
-            title: "Geospatial Visualization Activity",
-            url: "/activities/vis03",
-            draft: 0,
-          },
-        ],
-      },
-      {
-        date: "Tu, Feb 23",
-        topic: "HTML + GitHub Lab",
-        activities: [
-          {
-            title: "Slides from HTML Lecture",
-            url: "https://docs.google.com/presentation/d/1hZ1fDB2bEBQvWieqKQD-mp-8qnrUKpo7mHKk-yuYFMg/edit?slide=id.g378bcfc7f86_0_0#slide=id.g378bcfc7f86_0_0",
-            draft: 0,
-          },
-          {
-            title: "Today's Slides",
-            url: "https://docs.google.com/presentation/d/1RJ3077a6vAYrl77jQPGzV0WKsFfqtiU-/edit?usp=sharing&ouid=113376576186080604800&rtpof=true&sd=true",
-            draft: 0,
-          },
-          {
-            title: "Activity: Configuring GitHub",
-            url: "/activities/github",
-            draft: 0,
-          },
-        ],
-      },
-      {
-        date: "Th, Feb 25",
-        topic: "HTML Continued",
-        activities: [
-          {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1q3TIUw9Fh1P6aygcKg4vHaynIFX84OFE/edit?usp=sharing&ouid=113376576186080604800&rtpof=true&sd=true",
-            draft: 0,
+            "isoDate": "2027-03-30",
+            "date": "Tu, Mar 30",
+            "type": "lecture",
+            "topic": "Photography, representation and mixed-methods evidence",
+            "description": "Analyze what photographs, captions and contextual information reveal and omit. Examine the ethics of representing people and places, and consider how multiple forms of evidence interact.",
+            "readings": [
+              {
+                "citation": "D'Ignazio, C., & Klein, L. (2020). Data Feminism, Ch. 6: The Numbers Don't Speak for Themselves.",
+                "url": "https://direct.mit.edu/books/book/4660/chapter/213291/The-Numbers-Don-t-Speak-for-Themselves"
+              },
+              {
+                "citation": "Gill, S. L. (2024). About Research – Qualitative Data Collection: Photo Elicitation. Journal of Human Lactation, 40(4).",
+                "url": "https://doi.org/10.1177/08903344241273863"
+              }
+            ],
+            "milestones": [
+              {
+                "status": "due",
+                "titleShort": "Project Proposal",
+                "title": "Question, audience, purpose and preliminary data sources",
+                "draft": 1
+              }
+            ]
           },
           {
-            title: "Lab 3: Intro to HTML & CSS",
-            url: "/assignments/lab03",
-            draft: 0,
-          },
-          {
-            title: "Activity: Linking",
-            url: "/downloads/activities/linking-activity.zip",
-            draft: 0,
-          },
-        ],
-      },
-      {
-        date: "Tu, Mar 2",
-        topic: "Intro to CSS and Responsive Design",
-        description: "Intro to CSS and layout techniques.",
-        activities: [
-          {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/15bYEixF3LYEARx-rtKYQ8vwkMrH39FaD/edit?usp=sharing&ouid=113376576186080604800&rtpof=true&sd=true",
-            draft: 0,
-          },
-          {
-            title: "Photo Gallery Activity",
-            url: "/activities/css01/",
-            draft: 0,
-          },
-        ],
-        due: {
-          titleShort: "Lab 3",
-          title: "HTML + CSS Lab",
-          url: "/assignments/lab03/",
-          draft: 0,
-        },
-      },
-      {
-        date: "Th, Mar 4",
-        topic: "Lab 4: CSS",
-        description: "The goal of this lab is to get you familiar with CSS layout techniques.",
-        activities: [
-          {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1RARJYCCSgurwVkvT-hBXYE57GoIT7Yqi/edit?usp=sharing&ouid=113376576186080604800&rtpof=true&sd=true",
-            draft: 0,
-          },
-          {
-            title: "CSS Layout Activity",
-            url: "/activities/css02/",
-            draft: 0,
-          },
-          {
-            title: "Lab 4: CSS Lab",
-            url: "/assignments/lab04",
-            draft: 0,
-          },
-        ],
-      },
-      {
-        date: "Tu, Mar 9",
-        holiday: true,
-        topic: "Spring Break - No class",
-      },
-      {
-        date: "Th, Mar 11",
-        holiday: true,
-        topic: "Spring Break - No class",
-      },
-      {
-        date: "Tu, Mar 16",
-        topic: "Lab 4 Continued",
-        description: "Today we will spend some time working on the lab and creating a homepage. You will also be sharing out your HW3 Presentations.",
-        activities: [
-          {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1kTUosyGL5qHgmT0SQ0qWB3Wz7QeEYyrE/edit?usp=sharing&rtpof=true&sd=true",
-            draft: 0,
-          },
-          {
-            title: "Activity: Homepage",
-            url: "/activities/html02",
-            draft: 0,
-          },
-        ],
-      },
-      {
-        date: "Th, Mar 18",
-        topic: "CSS Flourishes",
-        description: "An overview of some techniques to add visual interest to your website.",
-        activities: [
-          {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1HmaecghrgmCwfvXzAddrz1X3yvKWpC6l/edit?usp=sharing&ouid=113376576186080604800&rtpof=true&sd=true",
-            draft: 0,
-          },
-          {
-            title: "Demo Files",
-            url: "/downloads/activities/css-flourishes-demos.zip",
-            draft: 0,
-          },
-          {
-            title: "Activity: CSS Flourishes",
-            url: "/activities/css03",
-            draft: 0,
-          },
-        ],
-      },
-    ],
+            "isoDate": "2027-04-01",
+            "date": "Th, Apr 1",
+            "type": "lab",
+            "topic": "Lab 11: Constructing a mixed-methods visual narrative",
+            "description": "Analyze selected archival photographs and community accounts. Create an annotated visual narrative or thematic display integrating a relevant quantitative indicator. Attend to permissions, source context and distinctions between illustration and evidence.",
+            "activities": [
+              {
+                "title": "Come Hell or High Water Community Memory Project",
+                "url": "https://helenehistory.omeka.net/",
+                "draft": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
-    id: 5,
-    title: "JavaScript",
-    description: "An overview of design principles and techniques for creating effective visualizations.",
-    meetings: [
+    "id": 5,
+    "title": "Visual Communication and Storytelling",
+    "description": "Translate evidence into clear, accurate, audience-appropriate communication through narrative, visual design, public engagement and iterative feedback.",
+    "weeks": [
       {
-        date: "Tu, Mar 23",
-        topic: "Intro to JavaScript",
-        description: "An overview of JavaScript and its use in web development.",
-        activities: [
+        "id": "week-12",
+        "number": 12,
+        "title": "Science Communication and Audience Strategy",
+        "dateRange": "Apr 6–8",
+        "startDate": "2027-04-06",
+        "endDate": "2027-04-08",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1gVaCiW9abReMbq8-gYRfMDleDa4t9c1k/edit?usp=sharing&ouid=113376576186080604800&rtpof=true&sd=true",
-            draft: 0,
+            "isoDate": "2027-04-06",
+            "date": "Tu, Apr 6",
+            "type": "lecture",
+            "topic": "Communicating science: audience, trust, framing and purpose",
+            "description": "Examine communication in politicized environments, audience knowledge, values, trust and goals. Compare informing, engaging and persuading; distinguish ethical framing from misleading claims.",
+            "readings": [
+              {
+                "citation": "Druckman, J. N., Ellenbogen, K. M., Scheufele, D. A., & Yanovitzky, I. (2025). An Agenda for Science Communication Research and Practice. PNAS, 122(27), e2400932122.",
+                "url": "https://www.pnas.org/doi/epdf/10.1073/pnas.2400932122"
+              },
+              {
+                "citation": "Lupia, A. (2013). Communicating Science in Politicized Environments. PNAS, 110(Suppl. 3), 14048–14054.",
+                "url": "https://doi.org/10.1073/pnas.1212726110"
+              }
+            ],
+            "optionalReadings": [
+              {
+                "citation": "Thomas, G., & Durant, J. (1987). Why Should We Promote the Public Understanding of Science?",
+                "url": "https://ocw.mit.edu/courses/sts-014-principles-and-practice-of-science-communication-spring-2006/9a2dfa5e9d69b2c0bd06b38606827f1c_durant_promote.pdf"
+              },
+              {
+                "citation": "Tyson, A., Funk, C., & Kennedy, B. (2023). What the Data Says About Americans' Views of Climate Change. Pew Research Center.",
+                "url": "https://www.pewresearch.org/short-reads/2023/08/09/what-the-data-says-about-americans-views-of-climate-change/"
+              }
+            ],
+            "activities": [
+              {
+                "title": "Science Communication Discussion Questions",
+                "url": "/activities/communication01/",
+                "draft": 0
+              },
+              {
+                "title": "Politicized Science Communication Activity",
+                "url": "/activities/communication02/",
+                "draft": 0
+              }
+            ],
+            "milestones": [
+              {
+                "status": "due",
+                "titleShort": "Qualitative Investigation",
+                "title": "Thematic analysis and visual narrative",
+                "draft": 1
+              },
+              {
+                "status": "assigned",
+                "titleShort": "Campaign Analysis",
+                "title": "Analyze an environmental science communication campaign",
+                "url": "/assignments/hw01/",
+                "draft": 1
+              }
+            ],
+            "assigned": {
+              "status": "assigned",
+              "titleShort": "Campaign Analysis",
+              "title": "Analyze an environmental science communication campaign",
+              "url": "/assignments/hw01/",
+              "draft": 1
+            }
           },
           {
-            title: "Activity: Online DOM Tester",
-            url: "/downloads/dom-tester/index.html",
-            draft: 0,
-          },
-          {
-            title: "Activity: Introductory JavaScript Exercises",
-            url: "/activities/js01",
-            draft: 0,
-          },
-        ],
+            "isoDate": "2027-04-08",
+            "date": "Th, Apr 8",
+            "type": "lab",
+            "topic": "Workshop: Designing a communication strategy",
+            "description": "Analyze an environmental communication campaign, identify its audience and goals, and create a communication plan for the final project. Select a format suited to the audience rather than defaulting to a website."
+          }
+        ]
       },
       {
-        date: "Th, Mar 25",
-        topic: "Lab 5: JavaScript DOM Manipulation",
-        activities: [
+        "id": "week-13",
+        "number": 13,
+        "title": "Visual Design and Narrative",
+        "dateRange": "Apr 13–15",
+        "startDate": "2027-04-13",
+        "endDate": "2027-04-15",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/15J_LOZvPqkmNVcJZqzqWfIa0yyW8MnsQ/edit?usp=sharing&ouid=113376576186080604800&rtpof=true&sd=true",
-            draft: 0,
+            "isoDate": "2027-04-13",
+            "date": "Tu, Apr 13",
+            "type": "lecture",
+            "topic": "Narrative visualization, visual hierarchy and presentation design",
+            "description": "Translate analytical findings into a focused narrative. Use visual hierarchy, annotations, accessible design, slide structure and consistent graphical choices to guide attention and communicate evidence.",
+            "readings": [
+              {
+                "citation": "Norman, D. A. (1994). Things That Make Us Smart. Ch. 3: The Power of Representation.",
+                "url": "https://hci.ucsd.edu/220/representation.pdf"
+              },
+              {
+                "citation": "Segel, E., & Heer, J. (2010). Narrative Visualization: Telling Stories with Data. IEEE Transactions on Visualization and Computer Graphics, 16(6), 1139–1148.",
+                "url": "https://cpb-us-e1.wpmucdn.com/sites.northwestern.edu/dist/3/3481/files/2015/02/Narrative_Visualization.pdf"
+              }
+            ],
+            "optionalReadings": [
+              {
+                "citation": "Knaflic, C. N. Storytelling with Data: teaching examples and chapter resources (especially focusing attention).",
+                "url": "https://www.storytellingwithdata.com/book/downloads"
+              }
+            ],
+            "activities": [
+              {
+                "title": "Narrative Visualization & Storytelling",
+                "url": "/resources/narrative-visualization",
+                "draft": 0
+              }
+            ],
+            "milestones": [
+              {
+                "status": "due",
+                "titleShort": "Campaign Analysis",
+                "title": "Analyze an environmental science communication campaign",
+                "url": "/assignments/hw01/",
+                "draft": 1
+              }
+            ],
+            "due": {
+              "status": "due",
+              "titleShort": "Campaign Analysis",
+              "title": "Analyze an environmental science communication campaign",
+              "url": "/assignments/hw01/",
+              "draft": 1
+            }
           },
           {
-            title: "Sign up for a project proposal meeting",
-            url: "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0WlhbiJDcZXnMdgIYBxag1M22tER2wiUT8D1R--ITr766TsnobDhjZAO1u9DsxSMAIbysB1zel",
-          },
-          {
-            title: "Lab 5: JavaScript DOM Manipulation",
-            url: "/assignments/lab05",
-            draft: 0,
-          },
-        ],
+            "isoDate": "2027-04-15",
+            "date": "Th, Apr 15",
+            "type": "lab",
+            "topic": "Workshop: Presentation development and visual redesign",
+            "description": "Develop an audience-specific narrative and presentation with accurate visualizations, a clear argument, source attribution and appropriate uncertainty. Critique draft slides in pairs."
+          }
+        ]
       },
       {
-        date: "Tu, Mar 30",
-        topic: "Working with Data + JavaScript Libraries",
-        activities: [
+        "id": "week-14",
+        "number": 14,
+        "title": "Public Engagement and Iterative Refinement",
+        "dateRange": "Apr 20–22",
+        "startDate": "2027-04-20",
+        "endDate": "2027-04-22",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1iy2jKlFnM-Z8YGqD9Iu9MHdx8wtIO9HsaWMN510ziZo/edit?usp=sharing",
-            draft: 0,
+            "isoDate": "2027-04-20",
+            "date": "Tu, Apr 20",
+            "type": "holiday",
+            "topic": "Undergraduate Research Symposium – No class",
+            "description": "Independent project development and preparation for Thursday's workshop.",
+            "holiday": true
           },
           {
-            title: "Lab 6: JavaScript DOM Manipulation",
-            url: "/assignments/lab06",
-            draft: 0,
-          },
-        ],
-        assigned: {
-          titleShort: "Midterm Project",
-          title: "Build a Scroll-Based Website",
-          url: "/assignments/midterm/",
-          draft: 0,
-        },
+            "isoDate": "2027-04-22",
+            "date": "Th, Apr 22",
+            "type": "lab",
+            "topic": "Workshop: Presentation rehearsal and peer feedback",
+            "description": "Examine communication as dialogue. Rehearse final presentations, solicit audience feedback on clarity, credibility and design, and revise the communication product.",
+            "readings": [
+              {
+                "citation": "Reincke, C. M., Bredenoord, A. L., & van Mil, M. H. (2020). From Deficit to Dialogue in Science Communication. EMBO Reports, 21(9), e51278.",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7506985/"
+              }
+            ],
+            "optionalReadings": [
+              {
+                "citation": "Stilgoe, J., Lock, S. J., & Wilsdon, J. (2014). Why Should We Promote Public Engagement with Science? Public Understanding of Science, 23(1), 4–15.",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5753839/"
+              }
+            ]
+          }
+        ]
       },
       {
-        date: "Th, Apr 1",
-        topic: "Lab 6: Build an Interactive Chart + Map with Javascript",
-        activities: [
+        "id": "final-presentations",
+        "number": null,
+        "title": "Final Presentations",
+        "dateRange": "Apr 27",
+        "startDate": "2027-04-27",
+        "endDate": "2027-04-27",
+        "meetings": [
           {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/11EsdXYMXe1rW_2yc5YGSYEza1HrAO0nHdMPEmNRXZFY/edit?usp=sharing",
-            draft: 0,
-          },
-          {
-            title: "Activity: Intro to Charts Warmup",
-            url: "/downloads/activities/intro-to-charts-warmup.zip",
-            draft: 0,
-          },
-        ],
-      },
-      {
-        date: "Tu, Apr 6",
-        topic: "'Data wrangling' + Spreadsheet Integration",
-        activities: [
-          {
-            title: "Spreadsheet Link",
-            url: "https://docs.google.com/spreadsheets/d/1rteYnB3u5jGWbiSqLCv02f1mwbGv119GJKOsq6tATN0/edit?usp=sharing",
-            draft: 0,
-          },
-          {
-            title: "Lab 7: Build an Interactive Chart + Map with Javascript",
-            url: "/assignments/lab07",
-            draft: 0,
-          },
-        ],
-      },
-      {
-        date: "Th, Apr 8",
-        topic: "Lab 7",
-        description: "JavaScript Wrap-up",
-        readings: [
-          {
-            citation: (
-              <>
-                Segel, E., & Heer, J. (2010). Narrative visualization: Telling stories with data. IEEE transactions on visualization and computer graphics, 16(6), 1139-1148.
-              </>
-            ),
-            url: "https://cpb-us-e1.wpmucdn.com/sites.northwestern.edu/dist/3/3481/files/2015/02/Narrative_Visualization.pdf",
-          },
-          {
-            citation: <>Narrative Visualization & Storytelling (Course Website)</>,
-            url: "/resources/narrative-visualization",
-          },
-        ],
-        activities: [
-          {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/1HZXX0Lo2D1Y8fMmF3zZ4ZXGVs7M29apMT-W_KNjgG0w/edit?usp=sharing",
-            draft: 0,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 6,
-    title: "Special Topics",
-    description: "An overview of design principles and techniques for creating effective visualizations.",
-    meetings: [
-      {
-        date: "Tu, Apr 13",
-        topic: "Fundamentals of design + narrative visualization techniques",
-        description: "How do you transform a data visualization into a story?",
-        activities: [
-          {
-            title: "Slides",
-            url: "https://docs.google.com/presentation/d/11N3VHlN2tnTf18O2otd6zWWEdqllKIq6HOQRbBBd_U0/edit?usp=sharing",
-            draft: 0,
-          },
-        ],
-        readings: [
-          {
-            citation: (
-              <>
-                Norman, D. A. (1994). <em>Things that make us smart</em>. Basic Books. <em>Chapter 3: The Power of Representation</em>
-              </>
-            ),
-            url: "https://hci.ucsd.edu/220/representation.pdf",
-          },
-        ],
-        due: {
-          titleShort: "Midterm Project",
-          title: "Build a Scroll-Based Website",
-          url: "/assignments/midterm/",
-          draft: 0,
-        },
-      },
-      {
-        date: "Th, Apr 15",
-        topic: "Final Project Workday + Peer Feedback",
-        description: "We will spend the day workshopping drafts of the final project with your peers.",
-        activities: [
-          {
-            title: "Agenda for Today",
-            url: "https://docs.google.com/document/d/1y_U-RGBL-K8xgiJB_3cVsPc5w6NHSsX2EKhk-j64tek/edit?usp=sharing",
-            draft: 0,
-          },
-          {
-            title: "Feedback Form",
-            url: "https://docs.google.com/document/d/17dTSTRJi18n_aP5zBOydsBiZxKQHhlsWtm4qRDAe6r4/edit?usp=sharing",
-            draft: 0,
-          },
-        ],
-      },
-      {
-        date: "Tu, Apr 20",
-        holiday: true,
-        topic: "Undergraduate Research Symposium - No class",
-      },
-      {
-        date: "Th, Apr 22",
-        topic: "Final Project Workday",
-        description: "Continued workshop time for final project drafts.",
-      },
-      {
-        date: "Tu, Apr 27",
-        topic: "3PM: Final Project Presentations",
-      },
-    ],
-  },
+            "isoDate": "2027-04-27",
+            "date": "Tu, Apr 27",
+            "type": "presentation",
+            "topic": "Final Project Presentations",
+            "description": "Present an audience-specific, evidence-based communication product integrating quantitative and qualitative evidence. Explain key findings, design choices and limitations.",
+            "milestones": [
+              {
+                "status": "due",
+                "titleShort": "Final Project",
+                "title": "Audience-specific communication product integrating quantitative and qualitative evidence",
+                "url": "/assignments/project/",
+                "draft": 1
+              }
+            ],
+            "due": {
+              "status": "due",
+              "titleShort": "Final Project",
+              "title": "Audience-specific communication product integrating quantitative and qualitative evidence",
+              "url": "/assignments/project/",
+              "draft": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
 ];
+
+export const baseTopics: {
+  id: number;
+  title: string;
+  description: string;
+  weeks: ScheduleWeek[];
+  meetings: ScheduleMeeting[];
+}[] = modules.map((module) => ({
+  id: module.id,
+  title: module.title,
+  description: module.description,
+  weeks: module.weeks,
+  meetings: module.weeks.flatMap((week): ScheduleMeeting[] => week.meetings),
+}));

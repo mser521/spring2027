@@ -21,6 +21,9 @@ interface MeetingProps {
   enableChecklist?: boolean;
   enableLocalStorage?: boolean;
   enableConfetti?: boolean;
+  collapsible?: boolean;
+  nested?: boolean;
+  isLastNested?: boolean;
 }
 
 export default function Meeting({ 
@@ -30,6 +33,9 @@ export default function Meeting({
   enableChecklist = true,
   enableLocalStorage = true,
   enableConfetti = true,
+  collapsible = true,
+  nested = false,
+  isLastNested = false,
 }: MeetingProps) {
   const [isDark, setIsDark] = useState(false);
   const [openQuizSlug, setOpenQuizSlug] = useState<string | null>(null);
@@ -85,6 +91,7 @@ export default function Meeting({
   
   const tutorialInfo = getTutorialInfo();
   const isHoliday = 'holiday' in meeting && meeting.holiday;
+  const detailsOpen = collapsible ? showDetails : true;
 
   // Use checklist hook only if enabled
   const checklist = useMeetingChecklist(meeting, meetingKey, {
@@ -109,6 +116,7 @@ export default function Meeting({
   }, []);
 
   function toggleDetails(e: React.MouseEvent<HTMLElement>) {
+    if (!collapsible) return;
     // Don't toggle if clicking on a link or button within the clickable div:
     const target = e.target as HTMLElement;
     if (target.closest('a') || target.closest('button') || target.closest('input')) {
@@ -135,8 +143,8 @@ export default function Meeting({
 
 
   function renderExpandButton() {
-    if (!hasMoreDetails || isTutorialOnlyMeeting) {
-      return <span className="w-7 h-7 flex-shrink-0" aria-hidden="true" />;
+    if (!collapsible || !hasMoreDetails || isTutorialOnlyMeeting) {
+      return collapsible ? <span className="w-7 h-7 flex-shrink-0" aria-hidden="true" /> : null;
     }
 
     return (
@@ -177,27 +185,38 @@ export default function Meeting({
   }
 
   function getMeetingContainerStyles(allChecked: boolean) {
-    const baseClassName = "flex justify-between gap-4 border-b border-black dark:border-gray-800 pt-4 pb-2 transition-colors";
+    const baseClassName = nested
+      ? clsx(
+          "flex justify-between gap-4 pt-4 pb-3 transition-colors",
+          !isLastNested && "border-b border-gray-300 dark:border-gray-700"
+        )
+      : "flex justify-between gap-4 border-b border-black dark:border-gray-800 pt-4 pb-2 transition-colors";
     
     const className = clsx(baseClassName, {
-      'bg-gray-100 dark:bg-gray-800': isHoliday,
-      'bg-gray-50 dark:bg-green-900/20': allChecked && !isHoliday
+      'bg-gray-100 dark:bg-gray-800': isHoliday && !nested,
+      'bg-gray-50 dark:bg-green-900/20': allChecked && !isHoliday && !nested,
+      'rounded-md': nested && allChecked && !isHoliday,
+      'bg-green-50 dark:bg-green-900/20': nested && allChecked && !isHoliday,
     });
 
     let style: React.CSSProperties | undefined = undefined;
 
     if (isDark) {
-      if (isHoliday) {
+      if (nested) {
+        if (allChecked && !isHoliday) {
+          style = { backgroundColor: 'rgba(20, 83, 45, 0.2)', ...(!isLastNested ? { borderColor: '#374151' } : {}) };
+        } else if (!isLastNested) {
+          style = { borderColor: '#374151' };
+        }
+      } else if (isHoliday) {
         style = { borderColor: '#1f2937', backgroundColor: '#1f2937' };
       } else if (allChecked) {
         style = { borderColor: '#1f2937', backgroundColor: 'rgba(20, 83, 45, 0.2)' };
       } else {
         style = { borderColor: '#1f2937' };
       }
-    } else {
-      if (allChecked && !isHoliday) {
-        style = { backgroundColor: '#f5faf6' };
-      }
+    } else if (!nested && allChecked && !isHoliday) {
+      style = { backgroundColor: '#f5faf6' };
     }
 
     return { className, style };
@@ -215,23 +234,23 @@ export default function Meeting({
       style={containerStyle}
     >
         <div className={clsx("flex gap-2 sm:gap-3 flex-1 min-w-0", {
-            'flex-col': showDetails,
-            'md:flex-row': showDetails
+            'flex-col': detailsOpen,
+            'md:flex-row': detailsOpen
         })}>
             <div className="flex gap-1 sm:gap-2 items-start flex-shrink-0">
               {renderExpandButton()}
-              <span className={clsx("w-[100px] flex-shrink-0 transition-all duration-300 ease-in-out pt-1", {
+              <span className={clsx("w-[120px] sm:w-[140px] flex-shrink-0 transition-all duration-300 ease-in-out pt-1", {
                   'font-bold': true,
-                  'cursor-pointer': !isTutorialOnlyMeeting
-              })} onClick={isTutorialOnlyMeeting ? undefined : toggleDetails}>{meeting.date}</span>
+                  'cursor-pointer': collapsible && !isTutorialOnlyMeeting
+              })} onClick={!collapsible || isTutorialOnlyMeeting ? undefined : toggleDetails}>{meeting.date}</span>
             </div>
             <div className="w-full min-w-0">
                 <p className={clsx({
-                    '!mb-3': !showDetails && !isTutorialOnlyMeeting,
-                    '!mb-2': showDetails || isTutorialOnlyMeeting,
-                    'cursor-pointer': !isTutorialOnlyMeeting && 'pointer',
-                    'pt-1': !showDetails && !isTutorialOnlyMeeting,
-                  })} onClick={isTutorialOnlyMeeting ? undefined : toggleDetails}>
+                    '!mb-3': !detailsOpen && !isTutorialOnlyMeeting,
+                    '!mb-2': detailsOpen || isTutorialOnlyMeeting,
+                    'cursor-pointer': collapsible && !isTutorialOnlyMeeting && 'pointer',
+                    'pt-1': !detailsOpen && !isTutorialOnlyMeeting,
+                  })} onClick={!collapsible || isTutorialOnlyMeeting ? undefined : toggleDetails}>
                   {isTutorialOnlyMeeting && tutorialInfo ? (
                     tutorialInfo.isDraft ? (
                       <span className="transition-all duration-300 ease-in-out text-black dark:text-white">
@@ -248,8 +267,8 @@ export default function Meeting({
                     )
                   ) : (
                     <span className={clsx("transition-all duration-300 ease-in-out", {
-                      'font-bold': showDetails || isTutorialOnlyMeeting,
-                      'text-black dark:text-white': showDetails || isTutorialOnlyMeeting,
+                      'font-bold': detailsOpen || isTutorialOnlyMeeting,
+                      'text-black dark:text-white': detailsOpen || isTutorialOnlyMeeting,
                       // 'uppercase': showDetails
                     })}>{meeting.topic}</span>
                   )}
@@ -257,8 +276,8 @@ export default function Meeting({
                 <div 
                   className={clsx("overflow-hidden transition-all duration-300 ease-in-out", {
                       'text-gray-100 dark:text-gray-300': isHoliday,
-                      'max-h-0 opacity-0': !showDetails && !isTutorialOnlyMeeting,
-                      'max-h-[1000px] opacity-100': showDetails || isTutorialOnlyMeeting
+                      'max-h-0 opacity-0': !detailsOpen && !isTutorialOnlyMeeting,
+                      'max-h-[1000px] opacity-100': detailsOpen || isTutorialOnlyMeeting
                   })}
                   style={isDark && isHoliday ? { color: '#d1d5db' } : undefined}
                 >

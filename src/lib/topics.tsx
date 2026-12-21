@@ -55,11 +55,22 @@ export interface Meeting {
   due?: Assignment | string | (Assignment | string)[];
 }
 
+export interface TopicWeek {
+  id: string;
+  number: number | null;
+  title: string;
+  dateRange: string;
+  startDate: string;
+  endDate: string;
+  meetings: Meeting[];
+}
+
 export interface Topic {
   id: number;
   title: string;
   description: string | React.ReactElement;
   discussionQuestions?: DiscussionQuestion[];
+  weeks?: TopicWeek[];
   meetings: Meeting[];
 }
 
@@ -82,11 +93,22 @@ interface BaseMeeting {
   due?: Assignment | string | (Assignment | string)[];
 }
 
+interface BaseTopicWeek {
+  id: string;
+  number: number | null;
+  title: string;
+  dateRange: string;
+  startDate: string;
+  endDate: string;
+  meetings: BaseMeeting[];
+}
+
 interface BaseTopic {
   id: number;
   title: string;
   description: string | React.ReactElement;
   discussionQuestions?: DiscussionQuestion[];
+  weeks?: BaseTopicWeek[];
   meetings: BaseMeeting[];
 }
 
@@ -234,14 +256,24 @@ async function enrichTopicsWithMarkdown(baseTopics: BaseTopicsArray): Promise<To
   // Clone baseTopics to avoid mutating the original
   // We need to preserve React elements in descriptions, so we do a shallow copy
   // Cast baseTopics to allow quizzes to be (Quiz | Reading)[] initially
-  const enrichedTopics: TopicsArray = baseTopics.map((topic: BaseTopic) => ({
-    ...topic,
-    meetings: topic.meetings.map((meeting: BaseMeeting) => ({
-      ...meeting,
-      activities: meeting.activities ? [...meeting.activities] : undefined,
-      assigned: meeting.assigned ? (typeof meeting.assigned === 'object' ? { ...meeting.assigned } : meeting.assigned) : undefined,
-    })) as Meeting[]
-  }));
+  const cloneMeeting = (meeting: BaseMeeting): Meeting => ({
+    ...meeting,
+    activities: meeting.activities ? [...meeting.activities] : undefined,
+    assigned: meeting.assigned ? (typeof meeting.assigned === 'object' ? { ...meeting.assigned } : meeting.assigned) : undefined,
+  }) as Meeting;
+
+  const enrichedTopics: TopicsArray = baseTopics.map((topic: BaseTopic) => {
+    // Clone week meetings once so enrichment updates the same objects the schedule renders.
+    const weeks = topic.weeks?.map((week) => ({
+      ...week,
+      meetings: week.meetings.map(cloneMeeting),
+    }));
+    return {
+      ...topic,
+      weeks,
+      meetings: weeks ? weeks.flatMap((week) => week.meetings) : topic.meetings.map(cloneMeeting),
+    };
+  });
   
   // Enrich each meeting
   enrichedTopics.forEach((topic) => {

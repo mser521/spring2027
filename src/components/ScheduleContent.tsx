@@ -2,24 +2,36 @@
 
 import { useState, useEffect, useLayoutEffect, useMemo } from 'react';
 import PageHeader from '@/components/PageHeaderExpandable';
-import Meeting from '@/components/schedule-entry/Meeting';
+import Week from '@/components/schedule-entry/Week';
 import DiscussionQuestions from '@/components/schedule-entry/DiscussionQuestions';
 import ExpandableSectionHeading from '@/components/ExpandableSectionHeading';
 import { useExpandedSet } from '@/hooks/useExpandedSet';
 
-import { Topic } from '@/lib/topics';
+import { Topic, TopicWeek } from '@/lib/topics';
 
 interface ScheduleContentProps {
   topics: Topic[];
 }
 
-function meetingKeyFor(meeting: { date: string; topic: string }) {
-  return `meeting-${meeting.date}-${meeting.topic.replace(/\s+/g, '-').toLowerCase()}`;
+function weekKeyFor(week: TopicWeek) {
+  return `week-${week.id}`;
+}
+
+function weeksFor(topic: Topic): TopicWeek[] {
+  if (topic.weeks && topic.weeks.length > 0) return topic.weeks;
+  return [{
+    id: `topic-${topic.id}`,
+    number: topic.id,
+    title: topic.title,
+    dateRange: '',
+    startDate: '',
+    endDate: '',
+    meetings: topic.meetings,
+  }];
 }
 
 export default function ScheduleContent({ topics }: ScheduleContentProps) {
-  // Start with empty state to match server render (prevents hydration mismatch)
-  const [meetingStates, setMeetingStates] = useState<Record<string, boolean>>({});
+  const [weekStates, setWeekStates] = useState<Record<string, boolean>>({});
   const [studyQuestionStates, setStudyQuestionStates] = useState<Record<string, boolean>>({});
 
   const topicKeys = useMemo(
@@ -35,55 +47,47 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
   } = useExpandedSet();
 
   const [isExpandedAll, setIsExpandedAll] = useState(false);
-  
-  // Load saved states from localStorage synchronously before paint
-  // This ensures meeting states are restored BEFORE scroll position restoration
-  // We use useLayoutEffect to run before paint, but only on client
+
   useLayoutEffect(() => {
     if (typeof window === 'undefined') return;
-    
-    const savedStates: Record<string, boolean> = {};
-    const topicsWithExpandedMeetings: string[] = [];
 
-    topics.forEach(topic => {
-      let topicHasExpandedMeeting = false;
-      topic.meetings.forEach((meeting) => {
-        const meetingKey = meetingKeyFor(meeting);
-        const savedState = localStorage.getItem(meetingKey);
+    const savedStates: Record<string, boolean> = {};
+    const topicsWithExpandedWeeks: string[] = [];
+
+    topics.forEach((topic) => {
+      let topicHasExpandedWeek = false;
+      weeksFor(topic).forEach((week) => {
+        const weekKey = weekKeyFor(week);
+        const savedState = localStorage.getItem(weekKey);
         if (savedState !== null) {
           const expanded = JSON.parse(savedState);
-          savedStates[meetingKey] = expanded;
-          if (expanded) topicHasExpandedMeeting = true;
+          savedStates[weekKey] = expanded;
+          if (expanded) topicHasExpandedWeek = true;
         }
       });
-      if (topicHasExpandedMeeting) {
-        topicsWithExpandedMeetings.push(String(topic.id));
+      if (topicHasExpandedWeek) {
+        topicsWithExpandedWeeks.push(String(topic.id));
       }
     });
-    setMeetingStates(savedStates);
-    expandAllTopics(topicsWithExpandedMeetings);
+    setWeekStates(savedStates);
+    expandAllTopics(topicsWithExpandedWeeks);
     setStudyQuestionStates(
-      Object.fromEntries(topicsWithExpandedMeetings.map((id) => [id, true]))
+      Object.fromEntries(topicsWithExpandedWeeks.map((id) => [id, true]))
     );
     setIsExpandedAll(
-      topics.length > 0 && topicsWithExpandedMeetings.length === topics.length
+      topics.length > 0 && topicsWithExpandedWeeks.length === topics.length
     );
-    
-    // Signal that meeting states are ready for scroll restoration
-    // Dispatch a custom event that ContentLayout can listen for
-    // Use a small delay to ensure state update has been processed
+
     requestAnimationFrame(() => {
       window.dispatchEvent(new CustomEvent('meeting-states-restored'));
     });
   }, [topics, expandAllTopics]);
-  
+
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    // Check if dark mode is active
     setIsDark(document.documentElement.classList.contains('dark'));
-    
-    // Watch for dark mode changes
+
     const observer = new MutationObserver(() => {
       setIsDark(document.documentElement.classList.contains('dark'));
     });
@@ -91,42 +95,42 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
       attributes: true,
       attributeFilter: ['class']
     });
-    
+
     return () => observer.disconnect();
   }, []);
 
-  const setMeetingState = (meetingKey: string, show: boolean) => {
-    setMeetingStates(prev => ({
+  const setWeekState = (weekKey: string, show: boolean) => {
+    setWeekStates((prev) => ({
       ...prev,
-      [meetingKey]: show
+      [weekKey]: show,
     }));
     if (typeof window !== 'undefined') {
-      localStorage.setItem(meetingKey, JSON.stringify(show));
+      localStorage.setItem(weekKey, JSON.stringify(show));
     }
   };
 
-  const setTopicMeetingStates = (topic: Topic, expanded: boolean) => {
-    setMeetingStates((prev) => {
+  const setTopicWeekStates = (topic: Topic, expanded: boolean) => {
+    setWeekStates((prev) => {
       const next = { ...prev };
-      topic.meetings.forEach((meeting) => {
-        const meetingKey = meetingKeyFor(meeting);
-        next[meetingKey] = expanded;
-        localStorage.setItem(meetingKey, JSON.stringify(expanded));
+      weeksFor(topic).forEach((week) => {
+        const weekKey = weekKeyFor(week);
+        next[weekKey] = expanded;
+        localStorage.setItem(weekKey, JSON.stringify(expanded));
       });
       return next;
     });
   };
 
-  const setAllMeetingStates = (expanded: boolean) => {
+  const setAllWeekStates = (expanded: boolean) => {
     const newStates: Record<string, boolean> = {};
     topics.forEach((topic) => {
-      topic.meetings.forEach((meeting) => {
-        const meetingKey = meetingKeyFor(meeting);
-        newStates[meetingKey] = expanded;
-        localStorage.setItem(meetingKey, JSON.stringify(expanded));
+      weeksFor(topic).forEach((week) => {
+        const weekKey = weekKeyFor(week);
+        newStates[weekKey] = expanded;
+        localStorage.setItem(weekKey, JSON.stringify(expanded));
       });
     });
-    setMeetingStates(newStates);
+    setWeekStates(newStates);
   };
 
   const setAllStudyQuestionStates = (expanded: boolean) => {
@@ -139,7 +143,7 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
     const topicKey = String(topic.id);
     const nextExpanded = !expandedTopics.has(topicKey);
     toggleTopic(topicKey);
-    setTopicMeetingStates(topic, nextExpanded);
+    setTopicWeekStates(topic, nextExpanded);
     setStudyQuestionStates((prev) => ({
       ...prev,
       [topicKey]: nextExpanded,
@@ -161,7 +165,7 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
     } else {
       collapseAllTopics();
     }
-    setAllMeetingStates(nextExpanded);
+    setAllWeekStates(nextExpanded);
     setAllStudyQuestionStates(nextExpanded);
   };
 
@@ -170,6 +174,17 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
       ...prev,
       [topicKey]: !prev[topicKey],
     }));
+  };
+
+  const handleToggleWeek = (topic: Topic, week: TopicWeek) => {
+    const weekKey = weekKeyFor(week);
+    const nextExpanded = !weekStates[weekKey];
+    setWeekState(weekKey, nextExpanded);
+
+    const topicKey = String(topic.id);
+    if (nextExpanded && !expandedTopics.has(topicKey)) {
+      toggleTopic(topicKey);
+    }
   };
 
   return (
@@ -192,8 +207,8 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
               title={title}
               isExpanded={isTopicExpanded}
               onToggle={() => handleToggleTopic(topic)}
-              ariaLabelExpand={`Expand meetings in ${title}`}
-              ariaLabelCollapse={`Collapse meetings in ${title}`}
+              ariaLabelExpand={`Expand weeks in ${title}`}
+              ariaLabelCollapse={`Collapse weeks in ${title}`}
               isDark={isDark}
             />
             <div className="mt-4">
@@ -213,15 +228,17 @@ export default function ScheduleContent({ topics }: ScheduleContentProps) {
                   onToggle={() => handleToggleStudyQuestions(topicKey)}
                 />
               </div>
-              
-              {topic.meetings.map((meeting, index) => {
-                const meetingKey = meetingKeyFor(meeting);
+
+              {weeksFor(topic).map((week) => {
+                const weekKey = weekKeyFor(week);
+                const isWeekExpanded = !!weekStates[weekKey];
+
                 return (
-                  <Meeting 
-                    meeting={meeting} 
-                    key={`${topic.id}-${index}`}
-                    showDetails={meetingStates[meetingKey] || false}
-                    setShowDetails={(show) => setMeetingState(meetingKey, show)}
+                  <Week
+                    key={week.id}
+                    week={week}
+                    showDetails={isWeekExpanded}
+                    setShowDetails={() => handleToggleWeek(topic, week)}
                   />
                 );
               })}
