@@ -33,7 +33,7 @@ export default function ActivitiesList({
     
     return (
       <div className="flex items-start gap-2">
-        {!isDraft && (
+        {!isDraft && enableChecklist && (
           <input
             type="checkbox"
             aria-label={`Mark activity "${activity.title}" as ${isChecked ? 'uncompleted' : 'completed'}`}
@@ -69,7 +69,7 @@ export default function ActivitiesList({
   return (
     <div className="mb-6">
       <strong className="text-sm font-bold text-ink">Slides / Activities</strong>
-      <ul className="!mt-2 !list-none !pl-0">
+      <ul className="!mt-2 !list-disc !pl-5">
         {filteredActivities.map((activity, filteredIndex) => {
           // Find the original index in the full activities array for the itemKey
           const originalIndex = activities.findIndex(a => a === activity) ?? filteredIndex;

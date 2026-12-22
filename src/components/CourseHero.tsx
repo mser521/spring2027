@@ -1,5 +1,3 @@
-import { getCourseConfig } from '@/lib/config';
-
 type HeroIcon = 'book' | 'check' | 'layers' | 'calendar';
 
 const artwork: Record<HeroIcon, string> = {
@@ -17,10 +15,8 @@ interface CourseHeroProps {
 }
 
 export default function CourseHero({ title, description, detail, icon = 'book' }: CourseHeroProps) {
-  const course = getCourseConfig();
-
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl bg-ink px-5 py-5 text-white sm:px-8 sm:py-6 lg:px-9">
+    <section className="relative isolate left-1/2 -mt-5 w-screen -translate-x-1/2 overflow-hidden bg-ink py-8 text-white sm:-mt-7 sm:py-11">
       <svg aria-hidden="true" viewBox="0 0 420 220" fill="none" className="pointer-events-none absolute right-0 bottom-0 hidden h-full w-auto md:block">
         <circle cx="303" cy="107" r="122" className="fill-bulldog" />
         <circle cx="303" cy="107" r="148" className="stroke-morning" opacity=".5" />
@@ -30,14 +26,12 @@ export default function CourseHero({ title, description, detail, icon = 'book' }
         <path d={artwork[icon]} transform="translate(262 72) scale(2.666)" className="stroke-bulldog" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" fill="none" />
         <path d="M197 70v18m-9-9h18m194 66v20m-10-10h20" className="stroke-morning" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
-      <div className="relative md:max-w-[62%]">
-        <p className="mb-2 flex items-center gap-2 text-sm font-bold tracking-[.1em] text-daybreak uppercase">
-          <span className="size-2 rounded-full bg-morning" />
-          {course.courseNumber} <span aria-hidden="true">·</span> {course.semester}
-        </p>
-        <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-[42px] lg:text-[48px]">{title}</h1>
-        <p className="mt-2 text-base text-blue-tint">{description}</p>
-        {detail && <p className="mt-1 text-sm text-daybreak">{detail}</p>}
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="md:max-w-[62%]">
+          <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-[42px] lg:text-[48px]">{title}</h1>
+          <p className="mt-2 text-base text-blue-tint">{description}</p>
+          {detail && <p className="mt-1 text-sm text-daybreak">{detail}</p>}
+        </div>
       </div>
     </section>
   );

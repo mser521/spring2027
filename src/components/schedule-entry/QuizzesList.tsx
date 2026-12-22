@@ -68,7 +68,7 @@ function QuizItem({
   
   return (
     <div className="flex items-start gap-2">
-      {!isDraft && (
+      {!isDraft && enableChecklist && (
         <input
           type="checkbox"
           aria-label={`Quiz "${quiz.title}" ${isChecked ? 'completed' : 'not completed'}`}
@@ -146,15 +146,16 @@ export default function QuizzesList({
     return (
       <li key={index} className="mb-0 text-sm text-ink">
         <div className="flex items-start gap-2">
-          <input
-            type="checkbox"
-            aria-label={`Mark quiz "${quiz.quizName}" as ${isChecked ? 'uncompleted' : 'completed'}`}
-            checked={isChecked}
-            onChange={() => enableChecklist && checklist.toggleChecked(itemKey)}
-            disabled={!enableChecklist}
-            onClick={(e) => e.stopPropagation()}
-            className="mt-1 w-4 h-4 rounded border-2 border-line accent-bulldog cursor-pointer flex-shrink-0"
-          />
+          {enableChecklist && (
+            <input
+              type="checkbox"
+              aria-label={`Mark quiz "${quiz.quizName}" as ${isChecked ? 'uncompleted' : 'completed'}`}
+              checked={isChecked}
+              onChange={() => checklist.toggleChecked(itemKey)}
+              onClick={(e) => e.stopPropagation()}
+              className="mt-1 w-4 h-4 rounded border-2 border-line accent-bulldog cursor-pointer flex-shrink-0"
+            />
+          )}
           <div className={`flex-1 ${isChecked ? '!line-through opacity-60' : ''}`}>
             {isExternalLink ? (
               <a 

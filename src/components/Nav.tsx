@@ -6,8 +6,9 @@ import { useState, useEffect } from "react";
 import { useDarkMode } from "@/hooks/useDarkMode";
 import { getCourseConfig, getNavConfig } from "@/lib/config";
 import { stripBasePath } from "@/lib/base-path";
+import AlertsMenu, { AlertsData } from "@/components/AlertsMenu";
 
-export default function Navigation() {
+export default function Navigation({ alertsData }: { alertsData?: AlertsData }) {
   const pathname = stripBasePath(usePathname());
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -116,6 +117,9 @@ export default function Navigation() {
             );
           })}
           
+          {/* Alerts Menu */}
+          {alertsData && <AlertsMenu data={alertsData} />}
+
           {/* Dark Mode Toggle */}
           <button
             onClick={toggleDarkMode}
@@ -161,6 +165,9 @@ export default function Navigation() {
 
         {/* Mobile menu button and dark mode toggle */}
         <div className="md:hidden flex items-center space-x-2">
+          {/* Alerts Menu */}
+          {alertsData && <AlertsMenu data={alertsData} />}
+
           {/* Dark Mode Toggle */}
           <button
             onClick={toggleDarkMode}

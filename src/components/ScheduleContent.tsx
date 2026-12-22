@@ -4,7 +4,6 @@ import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Week from '@/components/schedule-entry/Week';
 import ScheduleIcon from '@/components/schedule-entry/ScheduleIcons';
-import { getCourseConfig } from '@/lib/config';
 import { formatDate } from '@/lib/utils';
 import { Topic, TopicWeek } from '@/lib/topics';
 import { ScheduleAssignment } from '@/lib/schedule-assignments';
@@ -79,10 +78,17 @@ function ScheduleArt() {
   );
 }
 
+const MODULE_THEMES = [
+  {
+    header: 'bg-[#d9edf7] dark:bg-[#102836]',
+    weekHeader: 'bg-[#ebf5fa] dark:bg-[#163649]',
+    weekHover: 'hover:bg-[#ebf5fa] dark:hover:bg-[#163649]',
+    badge: 'bg-[#0076a5] text-white dark:bg-[#0284c7] dark:text-white',
+  },
+] as const;
+
 export default function ScheduleContent({ topics, assignments }: ScheduleContentProps) {
-  const courseConfig = getCourseConfig();
   const [weekStates, setWeekStates] = useState<Record<string, boolean>>({});
-  const [isExpandedAll, setIsExpandedAll] = useState(false);
 
   const allWeeks = useMemo(
     () => topics.flatMap((topic) => weeksFor(topic).map((week) => ({ topic, week }))),
@@ -93,24 +99,18 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
     if (typeof window === 'undefined') return;
 
     const savedStates: Record<string, boolean> = {};
-    let expandedCount = 0;
-    let weekCount = 0;
 
     topics.forEach((topic) => {
       weeksFor(topic).forEach((week) => {
-        weekCount += 1;
         const weekKey = weekKeyFor(week);
         const savedState = localStorage.getItem(weekKey);
         if (savedState !== null) {
-          const expanded = JSON.parse(savedState);
-          savedStates[weekKey] = expanded;
-          if (expanded) expandedCount += 1;
+          savedStates[weekKey] = JSON.parse(savedState);
         }
       });
     });
 
     setWeekStates(savedStates);
-    setIsExpandedAll(weekCount > 0 && expandedCount === weekCount);
   }, [topics]);
 
   const setWeekState = (weekKey: string, show: boolean) => {
@@ -123,27 +123,54 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
     }
   };
 
-  const setAllWeekStates = (expanded: boolean) => {
-    const newStates: Record<string, boolean> = {};
-    topics.forEach((topic) => {
-      weeksFor(topic).forEach((week) => {
-        const weekKey = weekKeyFor(week);
-        newStates[weekKey] = expanded;
-        localStorage.setItem(weekKey, JSON.stringify(expanded));
-      });
-    });
-    setWeekStates(newStates);
-  };
-
-  const handleToggleAll = () => {
-    const nextExpanded = !isExpandedAll;
-    setIsExpandedAll(nextExpanded);
-    setAllWeekStates(nextExpanded);
-  };
-
   const handleToggleWeek = (week: TopicWeek) => {
     const weekKey = weekKeyFor(week);
     setWeekState(weekKey, !weekStates[weekKey]);
+  };
+
+  const expandableWeeksFor = (topic: Topic) =>
+    weeksFor(topic).filter((week) => !(week.meetings.length > 0 && week.meetings.every((m) => m.holiday)));
+
+  const allExpandableWeeks = useMemo(
+    () => topics.flatMap((topic) => expandableWeeksFor(topic)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [topics]
+  );
+
+  const isExpandedAll =
+    allExpandableWeeks.length > 0 && allExpandableWeeks.every((week) => !!weekStates[weekKeyFor(week)]);
+
+  const handleToggleAll = () => {
+    const nextExpanded = !isExpandedAll;
+    setWeekStates((prev) => {
+      const next = { ...prev };
+      allExpandableWeeks.forEach((week) => {
+        const weekKey = weekKeyFor(week);
+        next[weekKey] = nextExpanded;
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(weekKey, JSON.stringify(nextExpanded));
+        }
+      });
+      return next;
+    });
+  };
+
+  const handleToggleModule = (topic: Topic) => {
+    const moduleWeeks = expandableWeeksFor(topic);
+    if (moduleWeeks.length === 0) return;
+    const allOpen = moduleWeeks.every((week) => !!weekStates[weekKeyFor(week)]);
+    const nextExpanded = !allOpen;
+    setWeekStates((prev) => {
+      const next = { ...prev };
+      moduleWeeks.forEach((week) => {
+        const weekKey = weekKeyFor(week);
+        next[weekKey] = nextExpanded;
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(weekKey, JSON.stringify(nextExpanded));
+        }
+      });
+      return next;
+    });
   };
 
   const today = todayISO();
@@ -156,11 +183,17 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
     ?? (beforeTerm ? allWeeks[0] : undefined)
     ?? allWeeks.find(({ week }) => week.startDate && week.startDate >= today)
     ?? allWeeks[allWeeks.length - 1];
-  const featured = featuredEntry?.week;
+  const featuredWeek = featuredEntry?.week;
   const featuredModuleIndex = featuredEntry
     ? topics.findIndex((topic) => topic.id === featuredEntry.topic.id)
     : -1;
-  const featuredHeading = beforeTerm ? 'First Week' : current ? 'This Week' : afterTerm ? 'Final Week' : 'Next Week';
+  const jumpWeekLabel = beforeTerm
+    ? 'Jump to first week'
+    : current
+      ? 'Jump to this week'
+      : afterTerm
+        ? 'Jump to final week'
+        : 'Jump to next week';
 
   const upcomingAssignments = useMemo(() => {
     return assignments
@@ -186,163 +219,70 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
   };
 
   useEffect(() => {
-    const hash = window.location.hash.slice(1);
-    if (!hash) return;
-    const match = allWeeks.find(({ week }) => week.id === hash);
-    if (match) goToWeek(match.week);
-    // Only handle the initial hash once weeks are available.
+    const openFromHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (!hash) return;
+      const match = allWeeks.find(({ week }) => week.id === hash);
+      if (match) goToWeek(match.week);
+    };
+    const handleOpenWeek = (event: Event) => {
+      const weekId = (event as CustomEvent<string>).detail;
+      const match = allWeeks.find(({ week }) => week.id === weekId);
+      if (match) goToWeek(match.week);
+    };
+
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    window.addEventListener('schedule:open-week', handleOpenWeek);
+    return () => {
+      window.removeEventListener('hashchange', openFromHash);
+      window.removeEventListener('schedule:open-week', handleOpenWeek);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allWeeks.length]);
 
   return (
     <div className="schedule-content" suppressHydrationWarning>
-      <section className="relative isolate overflow-hidden rounded-2xl bg-ink px-5 py-5 text-white sm:px-8 sm:py-6 lg:px-9">
+      <section className="relative isolate left-1/2 -mt-5 w-screen -translate-x-1/2 overflow-hidden bg-ink py-8 text-white sm:-mt-7 sm:py-11">
         <ScheduleArt />
-        <div className="relative md:max-w-[60%]">
-          <p className="mb-2 flex items-center gap-2 text-sm font-bold tracking-[.1em] text-daybreak uppercase">
-            <span className="size-2 rounded-full bg-morning" />
-            {courseConfig.courseNumber}
-            <span aria-hidden="true">·</span>
-            {courseConfig.semester}
-          </p>
-          <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-[42px] lg:text-[48px]">
-            Course Schedule
-          </h1>
-          <p className="mt-2 text-base text-blue-tint">Tuesday classes, Thursday labs, and assignment deadlines.</p>
-          <p className="mt-1 text-sm text-daybreak">The schedule may change during the semester.</p>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="md:max-w-[60%]">
+            <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-[42px] lg:text-[48px]">
+              Course Schedule
+            </h1>
+            <p className="mt-2 text-base text-blue-tint">Tuesday classes, Thursday labs, and assignment deadlines.</p>
+            <p className="mt-1 text-sm text-daybreak">The schedule may change during the semester.</p>
+          </div>
         </div>
       </section>
 
-      <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_310px]">
-        <section aria-labelledby="featured-title" className="rounded-2xl border border-line bg-white px-4 pt-4 pb-1 sm:px-5 dark:bg-[#12202e]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-            <div className="flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-blue-tint text-bulldog">
-                <ScheduleIcon name="calendar" size={19} />
-              </span>
-              <div>
-                <h2 id="featured-title" className="font-display text-lg font-extrabold tracking-tight">
-                  {featuredHeading}
-                </h2>
-                <p className="mt-0.5 text-sm text-muted">{featured?.title}</p>
-              </div>
-            </div>
-            {featured?.dateRange && (
-              <span className="rounded-full bg-blue-wash px-3 py-1 text-sm font-bold text-bulldog">
-                {featured.dateRange}
-              </span>
-            )}
-          </div>
-          <div className="divide-y divide-line">
-            {featured?.meetings.map((meeting, index) => {
-              const isHoliday = Boolean(meeting.holiday) || meeting.type === 'holiday';
-              const isLab = meeting.type === 'lab';
-              const weekday = meeting.date.startsWith('Th') ? 'Thursday' : meeting.date.startsWith('Tu') ? 'Tuesday' : meeting.date;
-              const tone = isHoliday
-                ? 'bg-blue-wash text-muted'
-                : isLab
-                  ? 'bg-[#e7f1ec] text-evergreen dark:bg-[#1b332c]'
-                  : 'bg-blue-tint text-bulldog';
-              return (
-                <article key={`${featured.id}-${index}`} className="grid gap-2 py-3.5 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-center sm:gap-4">
-                  <span className={`inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-sm leading-5 font-bold ${tone}`}>
-                    <ScheduleIcon name={isHoliday ? 'holiday' : isLab ? 'flask' : meeting.type === 'presentation' ? 'presentation' : 'book'} size={14} />
-                    {weekday}
-                  </span>
-                  <p className="font-sans text-[15px] leading-snug font-semibold">{meeting.topic}</p>
-                </article>
-              );
-            })}
-            {featured && featured.meetings.length === 0 && (
-              <p className="py-4 text-sm text-muted">No class this week.</p>
-            )}
-          </div>
-          {featured && (
-            <a
-              href={`#${featured.id}`}
-              onClick={(event) => {
-                event.preventDefault();
-                goToWeek(featured);
-              }}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-bold text-bulldog hover:underline"
-            >
-              View this week in the schedule
-              <ScheduleIcon name="arrow" size={16} />
-            </a>
-          )}
-        </section>
-
-        <aside aria-labelledby="deadlines-title" className="rounded-2xl border border-line bg-white px-4 pt-4 pb-1 sm:px-5 dark:bg-[#12202e]">
-          <div className="flex items-center gap-3 border-b border-line pb-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#fcf0de] text-[#805022] dark:bg-[#3a2a18] dark:text-[#f0c48a]">
-              <ScheduleIcon name="clock" size={19} />
-            </span>
-            <h2 id="deadlines-title" className="font-display text-lg font-extrabold tracking-tight">
-              Upcoming Due Dates
-            </h2>
-          </div>
-          <ul className="divide-y divide-line">
-            {upcomingAssignments.map((assignment) => (
-              <li key={assignment.id}>
-                {assignment.external_url ? (
-                  <a
-                    href={assignment.external_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-13 flex-wrap items-center justify-between gap-x-2 rounded-sm py-2 text-sm hover:text-bulldog"
-                  >
-                    <span className="font-bold">{assignmentLabel(assignment)}</span>
-                    {assignment.due_date && (
-                      <time dateTime={assignment.due_date} className="text-muted">{formatDate(assignment.due_date)}</time>
-                    )}
-                  </a>
-                ) : (
-                  <Link
-                    href={`/assignments/${assignment.id}`}
-                    className="flex min-h-13 flex-wrap items-center justify-between gap-x-2 rounded-sm py-2 text-sm hover:text-bulldog"
-                  >
-                    <span className="font-bold">{assignmentLabel(assignment)}</span>
-                    {assignment.due_date && (
-                      <time dateTime={assignment.due_date} className="text-muted">{formatDate(assignment.due_date)}</time>
-                    )}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-          {upcomingAssignments.length === 0 && (
-            <p className="py-4 text-sm text-muted">No upcoming deadlines.</p>
-          )}
-          <Link href="/assignments" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-bold text-bulldog hover:underline">
-            All assignments
-            <ScheduleIcon name="arrow" size={16} />
-          </Link>
-        </aside>
-      </div>
-
-      <section aria-labelledby="semester-title" className="mt-8">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-x-5 gap-y-2">
-          <div>
-            <h2 id="semester-title" className="font-display text-[28px] font-extrabold tracking-[-.035em]">
-              Full Semester
-            </h2>
-            <p className="mt-0.5 text-sm text-muted">Open a week to see activities and readings.</p>
-          </div>
-          <button
-            type="button"
-            onClick={handleToggleAll}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-line bg-white px-3 text-sm font-bold text-bulldog hover:bg-blue-wash dark:bg-[#12202e]"
-          >
-            <ScheduleIcon name="chevron" size={16} className={isExpandedAll ? 'rotate-180' : ''} />
-            {isExpandedAll ? 'Collapse all weeks' : 'Expand all weeks'}
-          </button>
-        </div>
-
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_310px]">
-          <nav aria-label="Jump to module" className="rounded-2xl border border-line bg-white p-4 lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1 dark:bg-[#12202e]">
-            <p className="px-2 pb-1 font-display text-sm font-extrabold">Jump to module</p>
+      <section aria-label="Course schedule" className="mt-10">
+        <p className="!mb-6 max-w-3xl text-sm leading-relaxed text-muted">
+          This schedule is subject to change. Check back here for updates throughout the semester, and watch Canvas for announcements about any changes to class meetings, readings, or deadlines.
+        </p>
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-8">
+          <nav aria-label="Jump to module" className="border border-line bg-white p-4 lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1 dark:bg-[#12202e]">
             <ul className="grid gap-0.5 sm:grid-cols-2 lg:grid-cols-1">
-              {topics.map((topic, index) => (
+              {featuredWeek && (
+                <li className="mb-2 border-b border-line pb-3">
+                  <button
+                    type="button"
+                    onClick={() => goToWeek(featuredWeek)}
+                    className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg bg-[#003da5] px-3 py-2 text-left text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#002855] dark:bg-[#2563eb] dark:hover:bg-[#1d4ed8]"
+                  >
+                    <ScheduleIcon name="calendar" size={16} className="shrink-0" />
+                    <span className="flex-1">{jumpWeekLabel}</span>
+                    {featuredWeek.dateRange && (
+                      <span className="rounded-md bg-white/15 px-2 py-0.5 text-xs font-bold text-white">
+                        {featuredWeek.dateRange}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              )}
+              {topics.map((topic, index) => {
+                const theme = MODULE_THEMES[index % MODULE_THEMES.length];
+                return (
                 <li key={topic.id}>
                   <a
                     href={`#module-${topic.id}`}
@@ -350,41 +290,97 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
                       featuredModuleIndex === index ? 'bg-blue-wash text-bulldog' : 'text-muted'
                     }`}
                   >
-                    <span className="rounded-md bg-blue-tint px-1.5 py-0.5 text-xs font-bold text-bulldog">
+                    <span className={`rounded-md px-2 py-1 text-xs font-bold ${theme.badge}`}>
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     {topic.short || topic.title}
                   </a>
                 </li>
-              ))}
+                );
+              })}
             </ul>
+            <div className="mt-3 border-t border-line pt-3">
+              <button
+                type="button"
+                onClick={handleToggleAll}
+                className="flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 text-sm font-bold text-bulldog transition-colors hover:bg-blue-tint dark:bg-[#12202e]"
+              >
+                <span className="relative flex h-4 w-4 flex-col items-center justify-center">
+                  <i
+                    aria-hidden="true"
+                    className={`fa-solid text-[0.7rem] leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-down' : 'fa-chevron-up'}`}
+                  />
+                  <i
+                    aria-hidden="true"
+                    className={`fa-solid -mt-0.5 text-[0.7rem] leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-up' : 'fa-chevron-down'}`}
+                  />
+                </span>
+                {isExpandedAll ? 'Collapse all weeks' : 'Expand all weeks'}
+              </button>
+            </div>
           </nav>
 
-          <div className="space-y-4 lg:col-start-1 lg:row-start-1">
-            {topics.map((topic, index) => (
+          <div className="space-y-8 lg:col-start-1 lg:row-start-1">
+            {topics.map((topic, index) => {
+              const theme = MODULE_THEMES[index % MODULE_THEMES.length];
+              return (
               <section
                 key={topic.id}
                 id={`module-${topic.id}`}
                 aria-labelledby={`module-heading-${topic.id}`}
                 tabIndex={-1}
-                className="scroll-mt-24 rounded-2xl border border-line bg-white dark:bg-[#12202e]"
+                className="scroll-mt-24 border border-line bg-white dark:bg-[#12202e]"
               >
-                <div className="rounded-t-2xl border-b border-line bg-paper px-4 py-4 sm:px-5">
-                  <p className="text-xs font-bold tracking-[.095em] text-bulldog uppercase">
-                    Module {String(index + 1).padStart(2, '0')}
-                  </p>
-                  <h3 id={`module-heading-${topic.id}`} className="mt-1 font-display text-xl leading-snug font-extrabold tracking-tight">
-                    {topic.title}
-                  </h3>
-                  {topic.description && (
-                    <div className="mt-1 text-sm leading-relaxed text-muted">
-                      {typeof topic.description === 'string'
-                        ? <p>{topic.description}</p>
-                        : topic.description}
+                <div className={`border-b border-line px-4 py-4 sm:px-5 ${theme.header}`}>
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <span className={`inline-flex items-center rounded-md px-3 py-1 text-xs font-bold tracking-[.095em] uppercase ${theme.badge}`}>
+                        Module {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <h3 id={`module-heading-${topic.id}`} className="!mt-2 font-display text-xl leading-snug font-extrabold tracking-tight">
+                        {topic.title}
+                      </h3>
+                      {topic.description && (
+                        <div className="mt-1 text-sm leading-relaxed text-muted">
+                          {typeof topic.description === 'string'
+                            ? <p>{topic.description}</p>
+                            : topic.description}
+                        </div>
+                      )}
                     </div>
-                  )}
+                    {(() => {
+                      const moduleWeeks = expandableWeeksFor(topic);
+                      if (moduleWeeks.length === 0) return null;
+                      const isModuleExpanded = moduleWeeks.every((week) => !!weekStates[weekKeyFor(week)]);
+                      const moduleLabel = `Module ${String(index + 1).padStart(2, '0')}`;
+                      const actionLabel = isModuleExpanded
+                        ? `Collapse all weeks in ${moduleLabel}`
+                        : `Expand all weeks in ${moduleLabel}`;
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => handleToggleModule(topic)}
+                          aria-label={actionLabel}
+                          title={actionLabel}
+                          aria-expanded={isModuleExpanded}
+                          className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-bulldog transition-colors hover:bg-blue-tint dark:bg-[#12202e]"
+                        >
+                          <span className="relative flex h-4 w-4 flex-col items-center justify-center">
+                            <i
+                              aria-hidden="true"
+                              className={`fa-solid text-[0.7rem] leading-none transition-transform duration-300 ${isModuleExpanded ? 'fa-chevron-down' : 'fa-chevron-up'}`}
+                            />
+                            <i
+                              aria-hidden="true"
+                              className={`fa-solid -mt-0.5 text-[0.7rem] leading-none transition-transform duration-300 ${isModuleExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}`}
+                            />
+                          </span>
+                        </button>
+                      );
+                    })()}
+                  </div>
                 </div>
-                <div className="divide-y divide-line overflow-hidden rounded-b-2xl">
+                <div className="divide-y divide-line overflow-hidden">
                   {weeksFor(topic).map((week) => {
                     const weekKey = weekKeyFor(week);
                     return (
@@ -393,12 +389,15 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
                         week={week}
                         showDetails={!!weekStates[weekKey]}
                         setShowDetails={() => handleToggleWeek(week)}
+                        openHeaderClass={theme.weekHeader}
+                        hoverHeaderClass={theme.weekHover}
                       />
                     );
                   })}
                 </div>
               </section>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

@@ -8,9 +8,17 @@ interface WeekProps {
   week: TopicWeek;
   showDetails: boolean;
   setShowDetails: (show: boolean) => void;
+  openHeaderClass?: string;
+  hoverHeaderClass?: string;
 }
 
-export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
+export default function Week({
+  week,
+  showDetails,
+  setShowDetails,
+  openHeaderClass = 'bg-blue-tint',
+  hoverHeaderClass = 'hover:bg-blue-tint',
+}: WeekProps) {
   const isHoliday = week.meetings.length > 0 && week.meetings.every((meeting) => meeting.holiday);
   const holidayNote = week.meetings[0]?.topic || 'No class';
   const rowClass = 'grid min-h-13 grid-cols-[6.2rem_minmax(0,1fr)_auto] items-center gap-2 px-3 py-2.5 text-left sm:gap-4 sm:px-5';
@@ -37,7 +45,7 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
   return (
     <div
       id={week.id}
-      className={`relative scroll-mt-24 ${showDetails ? 'bg-paper before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-evening' : ''}`}
+      className={`relative scroll-mt-24 ${showDetails ? 'bg-white dark:bg-[#12202e]' : ''}`}
     >
       <h4>
         <button
@@ -46,7 +54,7 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
           aria-expanded={showDetails}
           aria-controls={`${week.id}-panel`}
           onClick={() => setShowDetails(!showDetails)}
-          className={`${rowClass} w-full cursor-pointer hover:bg-blue-tint focus-visible:-outline-offset-4 ${showDetails ? 'bg-blue-tint' : ''}`}
+          className={`${rowClass} w-full cursor-pointer focus-visible:-outline-offset-4 ${showDetails ? openHeaderClass : hoverHeaderClass}`}
         >
           <span className="text-sm font-bold text-bulldog">{week.dateRange}</span>
           <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
@@ -56,7 +64,7 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
                 {dueLabels.map((label, idx) => (
                   <span
                     key={`${label}-${idx}`}
-                    className="inline-flex items-center rounded-full bg-[#fcf0de] px-2.5 py-0.5 text-xs font-bold text-[#805022] dark:bg-[#3a2a18] dark:text-[#f0c48a]"
+                    className="inline-flex items-center rounded-md bg-[#fcf0de] px-3 py-1 text-xs font-bold text-[#805022] dark:bg-[#3a2a18] dark:text-[#f0c48a]"
                   >
                     Due: {label}
                   </span>
@@ -71,7 +79,7 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
           />
         </button>
       </h4>
-      <div id={`${week.id}-panel`} hidden={!showDetails} className="divide-y divide-line px-3 sm:px-5">
+      <div id={`${week.id}-panel`} hidden={!showDetails} className="px-3 sm:px-5">
         {week.meetings.map((meeting, index) => (
           <Meeting
             meeting={meeting}
@@ -80,6 +88,7 @@ export default function Week({ week, showDetails, setShowDetails }: WeekProps) {
             setShowDetails={() => {}}
             collapsible={false}
             enableLocalStorage={true}
+            enableChecklist={false}
             nested
             isLastNested={index === week.meetings.length - 1}
           />

@@ -112,7 +112,7 @@ export default function AssignmentsList({
     
     return (
       <div className="flex items-start gap-2">
-        {showCheckbox && (
+        {showCheckbox && enableChecklist && (
           <input
             type="checkbox"
             aria-label={`Mark assignment "${assignment.titleShort}" as ${isChecked ? 'incomplete' : 'complete'}`}
@@ -136,7 +136,7 @@ export default function AssignmentsList({
   return (
     <div className="mb-4">
       <strong className="text-sm font-bold text-ink">{label}: </strong>
-        <ul className="!mt-2 !list-none !pl-0">
+        <ul className={type === 'due' ? '!mt-2 !list-disc !pl-5' : '!mt-2 !list-none !pl-0'}>
           {assignmentsArray.map((assignment, index) => (
             <li key={index} className="text-sm text-ink">
               {renderAssignment(assignment, index)}

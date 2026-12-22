@@ -7,6 +7,9 @@ import LayoutWrapper from "@/components/LayoutWrapper";
 import ConditionalFooter from "@/components/ConditionalFooter";
 import { getCourseConfig } from "@/lib/config";
 import { getTrailingSlashRedirectScript } from "@/lib/base-path";
+import { getScheduleAssignments } from "@/lib/schedule-assignments";
+import { getTopics } from "@/lib/topics";
+import type { AlertsData, AlertMeeting } from "@/components/AlertsMenu";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -40,11 +43,44 @@ export const metadata: Metadata = {
   description: courseConfig.description,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [topics, assignments] = await Promise.all([
+    getTopics(),
+    getScheduleAssignments(),
+  ]);
+
+  const meetings: AlertMeeting[] = topics.flatMap((topic) =>
+    (topic.weeks ?? []).flatMap((week) =>
+      week.meetings.map((meeting) => {
+        const isThursday = meeting.date.startsWith('Th');
+        const isoDate = isThursday ? week.endDate : week.startDate;
+        const readings = (meeting.readings ?? [])
+          .filter((r) => typeof r.citation === 'string')
+          .map((r) => ({
+            citation: (r.citation as string).replace(/<[^>]*>/g, '').trim(),
+            url: r.url,
+          }));
+        return {
+          weekId: week.id,
+          weekTitle: week.title,
+          weekStartDate: week.startDate,
+          weekEndDate: week.endDate,
+          date: meeting.date,
+          isoDate,
+          topic: meeting.topic,
+          holiday: meeting.holiday,
+          readings,
+        };
+      })
+    )
+  );
+
+  const alertsData: AlertsData = { meetings, assignments };
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -75,7 +111,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.className} ${abril.variable} ${outfit.variable} ${lora.variable} ${montserrat.variable}`}>
-        <Navigation />
+        <Navigation alertsData={alertsData} />
         <LayoutWrapper>
           <main>
             {children}
