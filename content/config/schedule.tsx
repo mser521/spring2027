@@ -380,12 +380,22 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-02-09",
             "date": "Tu, Feb 9",
             "type": "lecture",
-            "topic": "Python fundamentals and computational notebooks",
-            "description": "Introduce variables, numeric and string types, lists, indexing, conditionals, loops and functions through small environmental data examples.",
+            "topic": "Variables, types, operators, functions",
+            "description": "Applied exercise: temperature and unit conversions. Introduce variables, numeric and string types, operators and functions through small environmental data examples, and set up computational notebooks.",
             "readings": [
               {
                 "citation": "Python Tutorial, Ch. 3: An Informal Introduction to Python (selected examples).",
                 "url": "https://docs.python.org/3/tutorial/introduction.html"
+              }
+            ],
+            "activities": [
+              {
+                "title": "01. Variables, Data Types & Conversions (.ipynb)",
+                "url": "/downloads/activities/week05/01_variables_and_types.ipynb"
+              },
+              {
+                "title": "02. Arithmetic Operators & Functions (.ipynb)",
+                "url": "/downloads/activities/week05/02_operators_and_functions.ipynb"
               }
             ]
           },
@@ -393,8 +403,34 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-02-11",
             "date": "Th, Feb 11",
             "type": "lab",
-            "topic": "Lab 5: Python and Jupyter notebooks",
-            "description": "Practice core Python operations, inspect structured data and write a small reproducible notebook with code, output and explanatory Markdown.",
+            "topic": "Lab 5: Lists, conditionals, loops",
+            "description": "Applied exercise: summarizing and filtering monthly climate observations. Practice lists, conditionals and loops on the Maine temperature and precipitation files, and write a small reproducible notebook with code, output and explanatory Markdown.",
+            "activities": [
+              {
+                "title": "03. Lists, Indexing & Slicing (.ipynb)",
+                "url": "/downloads/activities/week05/03_lists_and_slicing.ipynb"
+              },
+              {
+                "title": "04. Comparisons & Conditionals (.ipynb)",
+                "url": "/downloads/activities/week05/04_conditionals.ipynb"
+              },
+              {
+                "title": "05. For Loops, Accumulators & Filtering (.ipynb)",
+                "url": "/downloads/activities/week05/05_loops_and_filtering.ipynb"
+              },
+              {
+                "title": "06. Lab 5 (Graded): Maine Climate CSVs (.ipynb)",
+                "url": "/downloads/activities/week05/06_lab05_maine_climate.ipynb"
+              },
+              {
+                "title": "Dataset: ME_Avg_Temp.csv",
+                "url": "/downloads/activities/week05/ME_Avg_Temp.csv"
+              },
+              {
+                "title": "Dataset: ME_Precipitation.csv",
+                "url": "/downloads/activities/week05/ME_Precipitation.csv"
+              }
+            ],
             "datasets": [
               "ME Avg Temp.csv",
               "ME Precipitation.csv"
@@ -414,8 +450,18 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-02-16",
             "date": "Tu, Feb 16",
             "type": "lecture",
-            "topic": "DataFrames, data quality and transformations",
-            "description": "Introduce pandas, column selection, filtering, derived columns, date parsing, missing values and data types. Distinguish legitimate missing data from errors.",
+            "topic": "Dictionaries, structured records, DataFrames",
+            "description": "Applied exercise: representing and importing tabular data. Introduce dictionaries as structured records, then pandas DataFrames, reading CSV files, column selection, filtering and data types. Make a first interactive chart with Plotly. Distinguish legitimate missing data from errors.",
+            "activities": [
+              {
+                "title": "07. Dictionaries & Structured Records (.ipynb)",
+                "url": "/downloads/activities/week06/07_dictionaries_and_records.ipynb"
+              },
+              {
+                "title": "08. pandas: Loading, Selecting & Filtering Tables (.ipynb)",
+                "url": "/downloads/activities/week06/08_pandas_loading_and_filtering.ipynb"
+              }
+            ],
             "readings": [
               {
                 "citation": "pandas Getting Started Tutorials: What kind of data does pandas handle?; How do I read and write tabular data?; How do I select a subset of a DataFrame?.",
@@ -441,8 +487,26 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-02-18",
             "date": "Th, Feb 18",
             "type": "lab",
-            "topic": "Lab 6: Cleaning and joining Maine climate data",
-            "description": "Skip descriptive metadata rows, parse YYYYMM month codes, handle a missing temperature observation, derive seasonal categories, and join temperature and precipitation by month. Export data for Tableau or Python visualization.",
+            "topic": "Lab 6: pandas, filtering, derived columns, missing values",
+            "description": "Applied exercise: cleaning Maine climate data. Skip descriptive metadata rows, parse YYYYMM month codes, filter rows, derive seasonal categories, and check for missing-value codes such as -99.9. Visualize the cleaned data with Plotly and Seaborn, and document each cleaning decision.",
+            "activities": [
+              {
+                "title": "09. Derived Columns, Missing Values & Plotting (.ipynb)",
+                "url": "/downloads/activities/week06/09_pandas_derived_columns_missing_values.ipynb"
+              },
+              {
+                "title": "10. Lab 6 (Graded): Cleaning & Exploring Maine Climate Data (.ipynb)",
+                "url": "/downloads/activities/week06/10_lab06_maine_climate_cleaning.ipynb"
+              },
+              {
+                "title": "Dataset: ME_Avg_Temp.csv",
+                "url": "/downloads/activities/week06/ME_Avg_Temp.csv"
+              },
+              {
+                "title": "Dataset: ME_Precipitation.csv",
+                "url": "/downloads/activities/week06/ME_Precipitation.csv"
+              }
+            ],
             "datasets": [
               "ME Avg Temp.csv",
               "ME Precipitation.csv"
@@ -462,8 +526,8 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-02-23",
             "date": "Tu, Feb 23",
             "type": "lecture",
-            "topic": "Reshaping, grouping and aggregating data",
-            "description": "Use long versus wide formats, group-by operations and joins to answer different questions. Document transformation decisions; introduce Plotly Express as the primary Python visualization tool.",
+            "topic": "Grouping, aggregation, joining",
+            "description": "Applied exercise: constructing seasonal and annual summaries. Use group-by operations, aggregation functions and joins to combine temperature and precipitation by month and summarize them by season and year. Document transformation decisions.",
             "readings": [
               {
                 "citation": "pandas Getting Started Tutorials: How to reshape the layout of tables; How to calculate summary statistics.",
@@ -479,8 +543,8 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-02-25",
             "date": "Th, Feb 25",
             "type": "lab",
-            "topic": "Lab 7: Wrangling sea level projections",
-            "description": "Import the Future-Total worksheet, reshape year columns into a year field, filter socioeconomic scenarios and quantiles, and visualize trajectories. Preserve units and projection baselines; document each transformation.",
+            "topic": "Lab 7: Reshaping and exporting data",
+            "description": "Applied exercise: preparing sea level projections for visualization. Import the Future-Total worksheet, reshape year columns into a year field, filter socioeconomic scenarios and quantiles, and export a tidy file for Plotly Express or Tableau. Preserve units and projection baselines; document each transformation.",
             "datasets": [
               "ME Sealevel Data.xlsx"
             ]
