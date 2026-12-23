@@ -495,6 +495,30 @@ const modules: ScheduleModule[] = [
                 "url": "/downloads/activities/week06/09_pandas_derived_columns_missing_values.ipynb"
               },
               {
+                "title": "Visualization Examples 01: Amounts (.ipynb)",
+                "url": "/downloads/activities/visualization_examples/01_amounts.ipynb"
+              },
+              {
+                "title": "Visualization Examples 02: Distributions (.ipynb)",
+                "url": "/downloads/activities/visualization_examples/02_distributions.ipynb"
+              },
+              {
+                "title": "Visualization Examples 03: Proportions (.ipynb)",
+                "url": "/downloads/activities/visualization_examples/03_proportions.ipynb"
+              },
+              {
+                "title": "Visualization Examples 04: x-y Relationships (.ipynb)",
+                "url": "/downloads/activities/visualization_examples/04_xy_relationships.ipynb"
+              },
+              {
+                "title": "Visualization Examples 05: Geospatial (.ipynb)",
+                "url": "/downloads/activities/visualization_examples/05_geospatial.ipynb"
+              },
+              {
+                "title": "Visualization Examples 06: Uncertainty (.ipynb)",
+                "url": "/downloads/activities/visualization_examples/06_uncertainty.ipynb"
+              },
+              {
                 "title": "10. Lab 6 (Graded): Cleaning & Exploring Maine Climate Data (.ipynb)",
                 "url": "/downloads/activities/week06/10_lab06_maine_climate_cleaning.ipynb"
               },
