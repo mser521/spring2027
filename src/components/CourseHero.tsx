@@ -1,11 +1,6 @@
-type HeroIcon = 'book' | 'check' | 'layers' | 'calendar';
+import { withBasePath } from '@/lib/base-path';
 
-const artwork: Record<HeroIcon, string> = {
-  book: 'M12 7c-2-2-5-3-9-2v13c4-1 7 0 9 2 2-2 5-3 9-2V5c-4-1-7 0-9 2Zm0 0v13',
-  check: 'M5 4h14v17H5V4Zm4 0V3h6v1m-6 9 2 2 4-4',
-  layers: 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5',
-  calendar: 'M7 3v4m10-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
-};
+type HeroIcon = 'book' | 'check' | 'layers' | 'calendar';
 
 interface CourseHeroProps {
   title: string;
@@ -14,20 +9,31 @@ interface CourseHeroProps {
   icon?: HeroIcon;
 }
 
-export default function CourseHero({ title, description, detail, icon = 'book' }: CourseHeroProps) {
+export default function CourseHero({ title, description, detail }: CourseHeroProps) {
   return (
-    <section className="relative isolate left-1/2 -mt-5 w-screen -translate-x-1/2 overflow-hidden bg-ink py-8 text-white sm:-mt-7 sm:py-11">
-      <svg aria-hidden="true" viewBox="0 0 420 220" fill="none" className="pointer-events-none absolute right-0 bottom-0 hidden h-full w-auto md:block">
-        <circle cx="303" cy="107" r="122" className="fill-bulldog" />
-        <circle cx="303" cy="107" r="148" className="stroke-morning" opacity=".5" />
-        <circle cx="303" cy="107" r="174" className="stroke-morning" opacity=".3" />
-        <rect x="246" y="45" width="127" height="126" rx="20" transform="rotate(12 309 108)" className="fill-evening stroke-morning" />
-        <rect x="231" y="44" width="127" height="126" rx="20" transform="rotate(-8 294 107)" className="fill-blue-tint stroke-daybreak" />
-        <path d={artwork[icon]} transform="translate(262 72) scale(2.666)" className="stroke-bulldog" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <path d="M197 70v18m-9-9h18m194 66v20m-10-10h20" className="stroke-morning" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="md:max-w-[62%]">
+    <section className="relative isolate left-1/2 -mt-5 w-screen -translate-x-1/2 overflow-hidden bg-ink pt-8 pb-12 text-white sm:-mt-7 sm:pt-11 sm:pb-16">
+      <div
+        className="pointer-events-none absolute -bottom-6 right-0 h-20 w-[70%] select-none opacity-45 [mask-image:linear-gradient(to_right,transparent_5%,black_55%)] sm:-bottom-8 sm:h-28"
+        aria-hidden="true"
+      >
+        <img
+          src={withBasePath('/images/footer/mtn-back.svg')}
+          alt=""
+          className="absolute inset-x-0 top-0 h-full w-full object-cover object-top"
+        />
+        <img
+          src={withBasePath('/images/footer/mtn-middle.svg')}
+          alt=""
+          className="absolute inset-x-0 top-0 h-full w-full object-cover object-top"
+        />
+        <img
+          src={withBasePath('/images/footer/mtn-front.svg')}
+          alt=""
+          className="absolute inset-x-0 top-0 h-full w-full object-cover object-top"
+        />
+      </div>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl">
           <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-[42px] lg:text-[48px]">{title}</h1>
           <p className="mt-2 text-base text-blue-tint">{description}</p>
           {detail && <p className="mt-1 text-sm text-daybreak">{detail}</p>}

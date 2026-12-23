@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import CourseHero from '@/components/CourseHero';
 import Week from '@/components/schedule-entry/Week';
 import ScheduleIcon from '@/components/schedule-entry/ScheduleIcons';
 import { formatDate } from '@/lib/utils';
@@ -243,18 +244,11 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
 
   return (
     <div className="schedule-content" suppressHydrationWarning>
-      <section className="relative isolate left-1/2 -mt-5 w-screen -translate-x-1/2 overflow-hidden bg-ink py-8 text-white sm:-mt-7 sm:py-11">
-        <ScheduleArt />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="md:max-w-[60%]">
-            <h1 className="font-display text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-[42px] lg:text-[48px]">
-              Course Schedule
-            </h1>
-            <p className="mt-2 text-base text-blue-tint">Tuesday classes, Thursday labs, and assignment deadlines.</p>
-            <p className="mt-1 text-sm text-daybreak">The schedule may change during the semester.</p>
-          </div>
-        </div>
-      </section>
+      <CourseHero
+        title="Course Schedule"
+        description="Tuesday classes, Thursday labs, and assignment deadlines."
+        detail="The schedule may change during the semester."
+      />
 
       <section aria-label="Course schedule" className="mt-10">
         <p className="!mb-6 max-w-3xl text-sm leading-relaxed text-muted">
