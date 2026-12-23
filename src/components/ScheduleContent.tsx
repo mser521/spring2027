@@ -262,7 +262,7 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
                   <button
                     type="button"
                     onClick={() => goToWeek(featuredWeek)}
-                    className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg bg-[#003da5] px-3 py-2 text-left text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#002855] dark:bg-[#2563eb] dark:hover:bg-[#1d4ed8]"
+                    className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg bg-[#196acc] px-3 py-2 text-left text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1458ad] dark:bg-[#4686d3] dark:hover:bg-[#3775c2]"
                   >
                     <ScheduleIcon name="calendar" size={16} className="shrink-0" />
                     <span className="flex-1">{jumpWeekLabel}</span>
