@@ -81,10 +81,10 @@ function ScheduleArt() {
 
 const MODULE_THEMES = [
   {
-    header: 'bg-[#d9edf7] dark:bg-[#102836]',
-    weekHeader: 'bg-[#ebf5fa] dark:bg-[#163649]',
-    weekHover: 'hover:bg-[#ebf5fa] dark:hover:bg-[#163649]',
-    badge: 'bg-[#0076a5] text-white dark:bg-[#0284c7] dark:text-white',
+    header: 'bg-[#e1ecf9] dark:bg-[#132944]',
+    weekHeader: 'bg-[#f0f5fc] dark:bg-[#193556]',
+    weekHover: 'hover:bg-[#f0f5fc] dark:hover:bg-[#193556]',
+    badge: 'bg-[#196acc] text-white dark:bg-[#4686d3] dark:text-white',
   },
 ] as const;
 
