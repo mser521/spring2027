@@ -59,11 +59,11 @@ After you've doublechecked your file structure, **open your entire `mser521` fol
 
 Once you've done this, click on the icon that looks like a tree branch (left-hand toolbar), and click the blue button that says "Initialize Repository":
 
-<img class="screenshot-lg" src="/fall2025/images/activities/configure-github/ss2.png" />
+<img class="screenshot-lg" src="/spring2027/images/activities/configure-github/ss2.png" />
 
 You have now created a git repository on your computer in the same folder as your `mser521` folder. Now, you will want to "stage" all of your changes. Click the button with the three dots, then select "Changes", and then "Stage All changes":
 
-<img class="screenshot-lg" src="/fall2025/images/activities/configure-github/ss3.png" />
+<img class="screenshot-lg" src="/spring2027/images/activities/configure-github/ss3.png" />
 
 After you "stage" your changes, you will note that the left-hand panel has changed. Specifically:
 
@@ -71,23 +71,23 @@ After you "stage" your changes, you will note that the left-hand panel has chang
 * The panel lists all of the files that are "staged" to be committed, with an "A" next to each file (indicating that you are adding the files for the first time). 
 * To commit these changes, type a message in the text box that says **"My First Commit"** and then click the check button to actually issue the commit:
 
-<img class="screenshot-lg" src="/fall2025/images/activities/configure-github/ss4.png" />
+<img class="screenshot-lg" src="/spring2027/images/activities/configure-github/ss4.png" />
 
 Afterwards, a button will appear that says "Publish Branch." Click this button. It may prompt you to install a GitHub plugin. Please agree that you are OK to install the GitHub plugin.
 
-<img class="screenshot-lg" src="/fall2025/images/activities/configure-github/ss5.png" />
+<img class="screenshot-lg" src="/spring2027/images/activities/configure-github/ss5.png" />
 
 You will now create a new GitHub repository called **`mser521`** (instead of csci185-coursework as pictured in the images below). Please ensure that you create a **PUBLIC** repository:
 
-<img class="screenshot-lg" src="/fall2025/images/activities/configure-github/ss6.png" />
+<img class="screenshot-lg" src="/spring2027/images/activities/configure-github/ss6.png" />
 
 After VS code issues the "create repository" request to GitHub, it will give you a message indicating that your files are being sent up to GitHub. When the file transfer is complete, you will see a blue button that says "Open On GitHub". Click that button. 
 
-<img class="screenshot-lg" src="/fall2025/images/activities/configure-github/ss7.png" />
+<img class="screenshot-lg" src="/spring2027/images/activities/configure-github/ss7.png" />
 
 Clicking the button will open your newly created `mser521` repository and show you all of your files (which are now in the cloud):
 
-<img class="screenshot-lg" src="/fall2025/images/activities/configure-github/ss8.png" />
+<img class="screenshot-lg" src="/spring2027/images/activities/configure-github/ss8.png" />
 
 
 
@@ -102,11 +102,11 @@ GitHub also allows you to host pages. To enable GitHub pages:
 4. Select the "master" branch
 5. Click "Save"
 
-<img class="screenshot-lg" src="/fall2025/images/activities/configure-github/ss9.png" />
+<img class="screenshot-lg" src="/spring2027/images/activities/configure-github/ss9.png" />
 
 This will generate a link to your GitHub site. 
 
-<img class="screenshot-lg" src="/fall2025/images/activities/configure-github/ss10.png" />
+<img class="screenshot-lg" src="/spring2027/images/activities/configure-github/ss10.png" />
 
 > ### A note on GitHub Pages
 > * It make take a few minutes for your webpage to display

@@ -18,7 +18,7 @@ Practice looping over arrays and objects, applying conditionals, and preparing d
 
 ## Setup
 
-<a href="/fall2025/downloads/labs/lab06.zip" class="nu-button">Download Lab 6 <i class="fas fa-download"></i></a> 
+<a href="/spring2027/downloads/labs/lab06.zip" class="nu-button">Download Lab 6 <i class="fas fa-download"></i></a> 
 
 Please download the lab06.zip file, unzip it, and move it into yoru `mser521` folder. Then, complete the 7 exercises below:
 
@@ -125,7 +125,7 @@ const track = {
    - Album name in a `<p>` tag
    - Album cover image using the `<img>` tag
 
-   <img class="border screenshot-xs" src="/fall2025/images/labs/lab06/ex02.png" />
+   <img class="border screenshot-xs" src="/spring2027/images/labs/lab06/ex02.png" />
 
 
 ## Exercise 4: Array of Objects
@@ -158,7 +158,7 @@ const fruits = [
 5. Using a `for...of` loop, print each fruit's color swatch and name to the console
 6. Using a `for...of` loop, display each fruit's emoji, name, and count in a `<div>` tag within the element with `id="container"`
 
-    <img class="border screenshot-xs" src="/fall2025/images/labs/lab06/ex03.png" />
+    <img class="border screenshot-xs" src="/spring2027/images/labs/lab06/ex03.png" />
 
 
 ## Exercise 5: Live Data
@@ -202,7 +202,7 @@ Each user object in the `users` array has the following structure:
 3. Print the city of the user at index 2 (the third user) to the console (access `address.city`)
 4. Using a `for...of` loop, print all user names to the console
 5. Using a `for...of` loop, display each user's name and email in a `<p>` tag within the element with `id="container"`. Format it as: `✉️ [name] - [email]`
-    <img class="border screenshot-xs" src="/fall2025/images/labs/lab06/ex04.png" />
+    <img class="border screenshot-xs" src="/spring2027/images/labs/lab06/ex04.png" />
 
 **Note:** The starter code includes an `async function getUsers()` that fetches the data. Complete the TODOs inside this function. Make sure to select the container element with `document.querySelector('#container')` before using it.
 

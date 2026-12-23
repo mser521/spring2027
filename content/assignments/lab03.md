@@ -11,7 +11,7 @@ draft: 0
 > **Assumptions:** This tutorial assumes that you have:
 >
 > 1. Installed and configured VS Code
-> 2. [Installed and configured GitHub](/fall2025/activities/github)
+> 2. [Installed and configured GitHub](/spring2027/activities/github)
 
 
 ## Part 1. Setting Up Your Development Environment
@@ -20,7 +20,7 @@ draft: 0
 Download and install Visual Studio Code: <a href="https://code.visualstudio.com/" target="_blank">https://code.visualstudio.com/</a>. 
 
 ### 2. Organize your files
-<a href="/fall2025/downloads/labs/lab03.zip" class="nu-button">Download Tutorial Files <i class="fas fa-download"></i></a>
+<a href="/spring2027/downloads/labs/lab03.zip" class="nu-button">Download Tutorial Files <i class="fas fa-download"></i></a>
 
 Download the `lab03.zip` file, unzip it, and move the unzipped `lab03` folder into the `mser521` folder (see diagram below).
 
@@ -73,7 +73,7 @@ You will be ***editing*** your files using VS Code (or another code editor of yo
 #### B. View file in Web Browser 
 Once you’ve taken a look at the code in VS Code, view it in your browser using the Live Server plugin you previously installed. It should look something like this:
 
-<img class="screenshot-xs" src="/fall2025/images/labs/lab01/a.png" />
+<img class="screenshot-xs" src="/spring2027/images/labs/lab01/a.png" />
 
 ## Part 2. Completing the Exercises
 Now that you're set up, please complete the 6 tasks below:
@@ -102,12 +102,12 @@ This "link tag" instructs the browser to style the `index.html` according to the
 
 Test your change by refreshing your web browser. Your page should now look like this:
 
-<img class="screenshot-md" src="/fall2025/images/labs/lab01/b.png" />
+<img class="screenshot-md" src="/spring2027/images/labs/lab01/b.png" />
 
 Next, add this same stylesheet link tag inside of the head tag of the `videos.html` and `music.html` files, and then preview both of these in your web browser. These pages should look like this:
 
-<img class="screenshot-md" src="/fall2025/images/labs/lab01/c.png" />
-<img class="screenshot-md" src="/fall2025/images/labs/lab01/d.png" />
+<img class="screenshot-md" src="/spring2027/images/labs/lab01/c.png" />
+<img class="screenshot-md" src="/spring2027/images/labs/lab01/d.png" />
 
 <span id="step2"></span>
 
@@ -126,7 +126,7 @@ Next, modify the anchor tags within the navigation section (in each of your page
 
 Update all of your anchor tags on all three pages. When you're done, all of the pages should link together as shown below:
 
-<img class="screenshot-sm" src="/fall2025/images/labs/lab01/e.gif" />
+<img class="screenshot-sm" src="/spring2027/images/labs/lab01/e.gif" />
 
 <span id="step3"></span>
 
@@ -140,29 +140,29 @@ Inside the `index.html` file:
 
 When you're done, your page should look like this:
 
-<img class="screenshot-md" src="/fall2025/images/labs/lab01/f.png" />
+<img class="screenshot-md" src="/spring2027/images/labs/lab01/f.png" />
 
 
-> **Hint**: Please see the course resources on [images](/fall2025/resources/html-images/) for more detail (open this link in a new tab so that you can get back to these instructions).
+> **Hint**: Please see the course resources on [images](/spring2027/resources/html-images/) for more detail (open this link in a new tab so that you can get back to these instructions).
 
 <span id="step4"></span>
 
 ### 4. Add two videos to the videos.html file
 Inside the `videos.html` file, add two different YouTube or Vimeo videos inside of the `<section class="video-section"></section>` region of your page. To get the embed code of any YouTube video, (a) navigate to the video, (b) click "share", (c) then click "embed," and (d) then copy the embed code (iframe tag), as pictured below (note the pink squares):
 
-<img class="screenshot-xs" src="/fall2025/images/labs/lab01/g.png" />
+<img class="screenshot-xs" src="/spring2027/images/labs/lab01/g.png" />
 
-<img class="screenshot-xs" src="/fall2025/images/labs/lab01/h.png" />
+<img class="screenshot-xs" src="/spring2027/images/labs/lab01/h.png" />
 
-<img class="screenshot-xs" src="/fall2025/images/labs/lab01/i.png" />
+<img class="screenshot-xs" src="/spring2027/images/labs/lab01/i.png" />
 
 When you're done, your page should look like this (except with *your* videos):
 
-<img class="screenshot-md" src="/fall2025/images/labs/lab01/j.png" />
+<img class="screenshot-md" src="/spring2027/images/labs/lab01/j.png" />
 
 If you want, you can also try embedding one of the Tableau charts that you made -- or one of the maps you've made in your GIS course.
 
-> **More examples**: Please also see the course resources on [media tags](/fall2025/resources/html-media/) (open this link in a new tab so that you can get back to these instructions).
+> **More examples**: Please also see the course resources on [media tags](/spring2027/resources/html-media/) (open this link in a new tab so that you can get back to these instructions).
 
 <span id="step5"></span>
 
@@ -171,7 +171,7 @@ Inside the `music.html` file, add one or more embedded music players inside of t
 
 When you're done, your page should look like this (except with *your* videos):
 
-<img class="screenshot-md" src="/fall2025/images/labs/lab01/k.png" />
+<img class="screenshot-md" src="/spring2027/images/labs/lab01/k.png" />
 
 
 <span id="step6"></span>
@@ -189,9 +189,9 @@ While we have not yet covered CSS, try using Google and various online resources
 > #### CSS Reference
 > Please also see the course resources on CSS (open this link in a new tab so that you can get back to these instructions):
 >
-> * [fonts](/fall2025/resources/css-fonts)
-> * [color](/fall2025/resources/css-color/)
-> * [selectors](/fall2025/resources/css-selectors/)
+> * [fonts](/spring2027/resources/css-fonts)
+> * [color](/spring2027/resources/css-color/)
+> * [selectors](/spring2027/resources/css-selectors/)
 
 <!-- ## Part 3. Publishing to GitHub
 Please [follow these instructions](../activities/github) to publish your tutorial02 to GitHub. -->
@@ -201,7 +201,7 @@ Please [follow these instructions](../activities/github) to publish your tutoria
 The purpose of this lab was to get you familiar with some HTML widgets and conventions. We are now officially done with HTML instruction. What you should be comfortable with after this tutorial:
 
 
-1. Finding online resources (like <a href="https://www.w3schools.com/html/default.asp" target="_blank">W3Schools</a> and the [course HTML reference](/fall2025/resources/html)) that help you learn about and integrate HTML tags.
+1. Finding online resources (like <a href="https://www.w3schools.com/html/default.asp" target="_blank">W3Schools</a> and the [course HTML reference](/spring2027/resources/html)) that help you learn about and integrate HTML tags.
 2. Understanding the rules of various tags, and how to nest them.
 3. Understanding how to link files together using both relative and absolute paths.
 4. Semantic containers

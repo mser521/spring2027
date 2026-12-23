@@ -19,23 +19,56 @@ export default function TableOfContents({ maxLevel = 2 }: TableOfContentsProps) 
   const resolvedMaxLevel = Number(maxLevel) || 2;
 
   useEffect(() => {
-    let intersectionObserver: IntersectionObserver | null = null;
     let lastItemsHash = '';
-    
+    let headingElements: Element[] = [];
+    let rafId: number | null = null;
+
+    const updateActiveHeading = () => {
+      if (headingElements.length === 0) return;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+      if (atBottom) {
+        const lastId = headingElements[headingElements.length - 1].id;
+        if (lastId) setActiveId(lastId);
+        return;
+      }
+
+      const threshold = SCROLL_OFFSET_PX + 32;
+      let currentId = headingElements[0].id;
+      for (const el of headingElements) {
+        const top = el.getBoundingClientRect().top;
+        if (top <= threshold) {
+          currentId = el.id;
+        } else {
+          break;
+        }
+      }
+      if (currentId) setActiveId(currentId);
+    };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateActiveHeading();
+      });
+    };
+
     const performScan = () => {
       const headingSelectors = ['details.mb-4 > summary'];
       for (let i = 2; i <= resolvedMaxLevel; i++) {
         headingSelectors.push(`h${i}`);
       }
       const selector = headingSelectors.join(', ');
-      
+
       // Prefer the article column so the TOC's own title and the page banner
       // are never treated as in-page headings.
       const scrollContainer = document.getElementById('main-content-scroll');
       const contentMain = document.querySelector('[data-content-main]');
       const resourcesLayout = document.querySelector('[data-resources-layout]');
       const searchRoot = contentMain || scrollContainer || resourcesLayout || document;
-      
+
       const headings: Array<{ element: Element; level: number }> = [];
       searchRoot.querySelectorAll(selector).forEach((heading) => {
         if (heading.closest('[data-toc="true"], [data-instructor-notes="true"]')) return;
@@ -47,7 +80,7 @@ export default function TableOfContents({ maxLevel = 2 }: TableOfContentsProps) 
           headings.push({ element: heading, level });
         }
       });
-      
+
       const items: TocItem[] = [];
       const usedIds = new Set<string>();
 
@@ -55,22 +88,22 @@ export default function TableOfContents({ maxLevel = 2 }: TableOfContentsProps) 
         const heading = headingData.element;
         const level = headingData.level;
         let id = heading.id;
-        
+
         if (!id) {
           const baseId = heading.textContent?.toLowerCase()
             .replace(/[^a-z0-9\s]/g, '')
             .replace(/\s+/g, '-') || `heading-${index}`;
-          
+
           id = baseId;
           let counter = 1;
           while (usedIds.has(id)) {
             id = `${baseId}-${counter}`;
             counter++;
           }
-          
+
           heading.id = id;
         }
-        
+
         usedIds.add(id);
 
         if (level <= resolvedMaxLevel) {
@@ -87,6 +120,8 @@ export default function TableOfContents({ maxLevel = 2 }: TableOfContentsProps) 
         }
       });
 
+      headingElements = headings.map((h) => h.element);
+
       // Only update if items actually changed (use hash to avoid expensive JSON.stringify)
       const itemsHash = items.map(item => `${item.id}:${item.text}`).join('|');
       if (itemsHash !== lastItemsHash) {
@@ -94,52 +129,27 @@ export default function TableOfContents({ maxLevel = 2 }: TableOfContentsProps) 
         setTocItems(items);
       }
 
-      // Clean up old observer
-      if (intersectionObserver) {
-        intersectionObserver.disconnect();
-      }
-
-      // Set up new intersection observer
-      // Use scroll container as root if it exists and is scrollable, otherwise use viewport
-      const isContainerScrollable = scrollContainer && 
-        (getComputedStyle(scrollContainer).overflowY === 'auto' || 
-         getComputedStyle(scrollContainer).overflowY === 'scroll') &&
-        scrollContainer.scrollHeight > scrollContainer.clientHeight + 1;
-      
-      intersectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveId(entry.target.id);
-            }
-          });
-        },
-        {
-          root: isContainerScrollable ? scrollContainer : null,
-          // rootMargin top should match SCROLL_OFFSET_PX from utils.ts
-          // This ensures TOC highlighting aligns with anchor scroll position
-          rootMargin: `-${SCROLL_OFFSET_PX}px 0px -80% 0px`,
-          threshold: 0.1
-        }
-      );
-
-      headings.forEach((headingData) => intersectionObserver!.observe(headingData.element));
+      updateActiveHeading();
     };
-    
+
     // Initial scan
     performScan();
-    
+
     // Do an early scan after a short delay to catch quiz that loads quickly
     const earlyScan = setTimeout(performScan, 500);
-    
+
     // Re-scan periodically to catch dynamically added headings (like quiz)
-    // Use a shorter interval for faster detection
     const interval = setInterval(performScan, 1000);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
 
     return () => {
       clearInterval(interval);
       clearTimeout(earlyScan);
-      intersectionObserver?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, [resolvedMaxLevel]);
 
@@ -167,13 +177,15 @@ export default function TableOfContents({ maxLevel = 2 }: TableOfContentsProps) 
             >
               <a
                 href={`#${item.id}`}
+                aria-current={activeId === item.id ? 'location' : undefined}
                 onClick={(e) => {
                   e.preventDefault();
+                  setActiveId(item.id);
                   scrollToAnchor(item.id);
                 }}
                 className={`block py-0.5 px-2 text-sm font-normal transition-colors whitespace-nowrap overflow-hidden !border-0 text-ellipsis toc-link ${
                   activeId === item.id
-                    ? 'toc-active !font-extrabold'
+                    ? 'toc-active'
                     : ''
                 }`}
                 title={item.text}

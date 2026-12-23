@@ -32,14 +32,10 @@ As a group, try to answer the following questions using your spreadsheet:
 1. Compare total coffee sales across the three states for the entire year. Which state sold the most coffee overall?
 1. Compare Espresso vs Latte vs Drip sales in Texas in January. Which was the most popular?
 
-## Pick ONE of the following charts and draw it
+## Pick ONE of the following charts and draw it by hand
 1. Make a chart that shows Espresso, Latte, and Drip sales in Texas in January side by side.
 1. Make a chart that shows how total coffee sales in California changed from January to December.
 1. Make a chart that shows sales of Espresso, Latte, and Drip in Texas from January to March.
 1. Make a chart that compares annual coffee sales for each state. 
 1. Make a chart that shows how coffee consumption varies across the 3 states throughout the year (intentionally vague...open to interpretation).
 
-
-## Gallery of Student Work
-
-<ImageGrid set="vis01" />

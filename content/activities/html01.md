@@ -38,15 +38,15 @@ mser521
 ## 4. Add code to your index.html
 1. Change the title of your webpage
 1. Add a heading and a paragraph element (in the “body” section):
-https://mser521.github.io/fall2025/resources/html-text
+https://mser521.github.io/spring2027/resources/html-text
 1. Add 3 image tags  (in the “body” section):
-https://mser521.github.io/fall2025/resources/html-images
+https://mser521.github.io/spring2027/resources/html-images
 1. Add a list (in the “body” section): 
-https://mser521.github.io/fall2025/resources/html-composite-tags
+https://mser521.github.io/spring2027/resources/html-composite-tags
 
 ## 5. If you have time (Recommended)
 1. Create a second HTML page called page2.html
 1. Add a hyperlink (relative path) that links from index.html to page2.html
 1. Add a hyperlink (relative path) that links from page2.html to index.html
-1. Refer to: https://mser521.github.io/fall2025/resources/html-linking
+1. Refer to: https://mser521.github.io/spring2027/resources/html-linking
 

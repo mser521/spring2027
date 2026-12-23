@@ -6,11 +6,11 @@ type: "activity"
 
 Please download the exercise files (below).
 
-<a href="/fall2025/downloads/activities/intro-css-gallery.zip" class="nu-button">Download Activity Files <i class="fas fa-download"></i></a>
+<a href="/spring2027/downloads/activities/intro-css-gallery.zip" class="nu-button">Download Activity Files <i class="fas fa-download"></i></a>
 
 Then, use the CSS Property Cheatsheet (below) and what you've learned about selectors to make the following drawing:
 
-<img class="large" src="/fall2025/images/activities/photo-gallery/gallery.png" />
+<img class="large" src="/spring2027/images/activities/photo-gallery/gallery.png" />
 
 ## Tips
 

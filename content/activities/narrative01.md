@@ -87,6 +87,6 @@ Write down 2-3 specific techniques you want to try in your final project. Be spe
 
 ## Resources
 
-- [Narrative Visualization Resource Page](/fall2025/resources/narrative-visualization)
+- [Narrative Visualization Resource Page](/spring2027/resources/narrative-visualization)
 - Segel & Heer (2010): <a href="https://idl.cs.washington.edu/files/2010-Narrative-InfoVis.pdf" target="_blank">Narrative visualization: Telling stories with data</a>
 

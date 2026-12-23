@@ -2,6 +2,7 @@ import Link from 'next/link';
 import CourseHero from '@/components/CourseHero';
 import MarkdownContent from '@/components/MarkdownContent';
 import ResourceQuiz from '@/components/ResourceQuiz';
+import TableOfContents from '@/components/TableOfContents';
 import { getCourseConfig } from '@/lib/config';
 import type { QuizData } from '@/lib/markdown';
 import { glanceValue, ParsedSyllabus } from '@/lib/syllabus';
@@ -25,7 +26,6 @@ export default function SyllabusContent({ parsed, quizData }: SyllabusContentPro
   const meetings = glanceValue(parsed.glance, 'Time & Location');
   const credits = glanceValue(parsed.glance, 'Credits');
   const officeHours = glanceValue(parsed.glance, 'Office Hours');
-  const texts = glanceValue(parsed.glance, 'Texts');
   const instructorEmail = instructor ? extractEmail(instructor.text) : undefined;
   const instructorName = instructor?.text.replace(/\s*\(.*\)\s*$/, '').trim();
 
@@ -63,10 +63,10 @@ export default function SyllabusContent({ parsed, quizData }: SyllabusContentPro
             {glanceCards.map((card) => (
               <div key={card.label} className="rounded-xl bg-blue-wash p-3.5">
                 <dt className="text-sm font-bold text-bulldog">{card.label}</dt>
-                <dd className="mt-1 text-sm font-semibold">{card.primary}</dd>
+                <dd className="mt-1 text-sm font-normal">{card.primary}</dd>
                 {card.email ? (
                   <dd>
-                    <a className={`${linkClass} break-all`} href={`mailto:${card.email}`}>{card.email}</a>
+                    <a className={`${linkClass} !min-h-0 break-all font-normal`} href={`mailto:${card.email}`}>{card.email}</a>
                   </dd>
                 ) : card.secondary ? (
                   <dd className="mt-1 text-sm text-muted">{card.secondary}</dd>
@@ -79,29 +79,25 @@ export default function SyllabusContent({ parsed, quizData }: SyllabusContentPro
 
       <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_290px]">
         {parsed.sections.length > 0 && (
-          <nav aria-label="Syllabus sections" className={`${panel} p-4 lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1`}>
-            <h2 className="px-2 font-display text-base font-extrabold">On this page</h2>
-            <ul className="mt-2">
-              {parsed.sections.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`} className="flex min-h-11 items-center rounded-lg px-2.5 text-sm font-bold text-bulldog hover:bg-blue-wash">
-                    {section.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <Link href="/" className={`${linkClass} px-2`}>See weekly topics and readings →</Link>
+          <nav aria-label="On this page" data-toc="true" className="overflow-hidden rounded-2xl border border-line bg-white dark:bg-[#12202e] lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1">
+            <div className="flex items-center gap-2 border-b border-line bg-blue-wash px-4 py-3 dark:bg-[#183047]">
+              <i className="fas fa-list-ul text-xs text-bulldog" aria-hidden="true" />
+              <h2 className="font-display text-sm font-extrabold uppercase tracking-wider text-bulldog">
+                On this page
+              </h2>
+            </div>
+            <div className="p-3">
+              <div className="course-toc">
+                <TableOfContents maxLevel={2} />
+              </div>
+              <div className="mt-3 border-t border-line pt-2">
+                <Link href="/" className={`${linkClass} px-2`}>See weekly topics and readings →</Link>
+              </div>
+            </div>
           </nav>
         )}
 
-        <div className="space-y-4 lg:col-start-1 lg:row-start-1">
-          {texts && (
-            <section className={`${panel} p-5 sm:p-6`}>
-              <h2 className={heading}>Texts</h2>
-              <div className="course-prose mt-3 text-sm leading-relaxed text-muted" dangerouslySetInnerHTML={{ __html: texts.html }} />
-            </section>
-          )}
-
+        <div data-content-main="true" className="space-y-4 lg:col-start-1 lg:row-start-1">
           {parsed.sections.map((section) => (
             <section
               key={section.id}
@@ -111,7 +107,7 @@ export default function SyllabusContent({ parsed, quizData }: SyllabusContentPro
               className={`${panel} scroll-mt-24 p-5 sm:p-6`}
             >
               <h2 id={`${section.id}-heading`} className={heading}>{section.title}</h2>
-              <div className="course-prose mt-3 text-sm leading-relaxed text-muted">
+              <div className="course-prose syllabus-prose mt-3 text-sm leading-relaxed text-muted">
                 <MarkdownContent content={section.html} />
               </div>
             </section>

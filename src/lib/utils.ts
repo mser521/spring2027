@@ -74,7 +74,7 @@ function formatDate(dateString: string): string {
  * - src/app/globals.css: h2 { scroll-margin-top: <value>px; }
  * - src/components/TableOfContents.tsx: rootMargin: '-<value>px 0px -1000% 0px'
  */
-export const SCROLL_OFFSET_PX = 20;
+export const SCROLL_OFFSET_PX = 104;
 
 /**
  * Scrolls to an anchor element within the main content scroll container

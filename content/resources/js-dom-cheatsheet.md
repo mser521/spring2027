@@ -7,7 +7,7 @@ draft: 0
 ---
 
 <p>Here are some examples of different selector methods and approaches to updating the DOM. You can also
-    try practicing with the interactive <a href="/fall2025/downloads/dom-tester/index.html" target="_blank">DOM
+    try practicing with the interactive <a href="/spring2027/downloads/dom-tester/index.html" target="_blank">DOM
         manipulation tool</a>.</p>
 
 ## Selector Methods

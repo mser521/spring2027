@@ -27,21 +27,21 @@ Narrative visualization combines data visualization with storytelling techniques
 - **Body**: Interactive exploration (the glass)
 - **Conclusion**: Return to the main message
 
-<img src="/fall2025/images/activities/narrative-visualization/martini.png" class="screenshot-xs border">
+<img src="/spring2027/images/activities/narrative-visualization/martini.png" class="screenshot-xs border">
 
 ### 2. Interactive Slideshow
 - Linear progression through key points
 - Each "slide" reveals one insight
 - User controls pace (next/previous buttons)
 
-<img src="/fall2025/images/activities/narrative-visualization/interactive-slides.png" class="screenshot-xs border">
+<img src="/spring2027/images/activities/narrative-visualization/interactive-slides.png" class="screenshot-xs border">
 
 ### 3. Drill-Down Story
 - Start with overview
 - Allow users to explore details
 - Return to main narrative
 
-<img src="/fall2025/images/activities/narrative-visualization/drill-down-story.png" class="screenshot-xs border">
+<img src="/spring2027/images/activities/narrative-visualization/drill-down-story.png" class="screenshot-xs border">
 
 ### 4. Annotated Chart
 - Single visualization with rich annotations

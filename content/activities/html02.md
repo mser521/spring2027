@@ -112,7 +112,7 @@ Now you can begin to add links to your different assignments. Some tips:
         ...
     </ol>
     ```
-    You can learn more about lists [here](/fall2025/resources/html-composite-tags)
+    You can learn more about lists [here](/spring2027/resources/html-composite-tags)
 
 ### 5. Add Some Styling
 See if you can jazz up your homepage with some CSS. You don't have to do it all at once...you can make small changes as you go. Feel free to take a look at Sarah's homepage: <a href="https://vanwars.github.io/mser521/" target="_blank">https://vanwars.github.io/mser521/</a>. It's pretty simple, but it can give you some ideas!

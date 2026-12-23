@@ -28,14 +28,23 @@ export default function CourseDetailContent({
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_290px]">
       {showToc && (
-        <nav aria-label="On this page" data-toc="true" className="rounded-2xl border border-line bg-white p-4 dark:bg-[#12202e] lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1">
-          <h2 className="px-2 font-display text-base font-extrabold">On this page</h2>
-          <div className="course-toc mt-2">
-            <TableOfContents maxLevel={tocMaxLevel} />
+        <nav aria-label="On this page" data-toc="true" className="overflow-hidden rounded-2xl border border-line bg-white dark:bg-[#12202e] lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1">
+          <div className="flex items-center gap-2 border-b border-line bg-blue-wash px-4 py-3 dark:bg-[#183047]">
+            <i className="fas fa-list-ul text-xs text-bulldog" aria-hidden="true" />
+            <h2 className="font-display text-sm font-extrabold uppercase tracking-wider text-bulldog">
+              On this page
+            </h2>
           </div>
-          <Link href={backHref} className="mt-2 inline-flex min-h-11 items-center px-2 text-sm font-bold text-bulldog hover:underline">
-            {backLabel}
-          </Link>
+          <div className="p-3">
+            <div className="course-toc">
+              <TableOfContents maxLevel={tocMaxLevel} />
+            </div>
+            <div className="mt-3 border-t border-line pt-2">
+              <Link href={backHref} className="inline-flex min-h-11 items-center px-2 text-sm font-bold text-bulldog hover:underline">
+                {backLabel}
+              </Link>
+            </div>
+          </div>
         </nav>
       )}
 

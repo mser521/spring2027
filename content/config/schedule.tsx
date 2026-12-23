@@ -88,6 +88,11 @@ const modules: ScheduleModule[] = [
             ],
             "activities": [
               {
+                "title": "Week 1 Lecture & Activity Guide: Why Visualize Data?",
+                "url": "/activities/module1-week1/",
+                "draft": 0
+              },
+              {
                 "title": "Syllabus",
                 "url": "/syllabus/",
                 "draft": 0
@@ -158,21 +163,28 @@ const modules: ScheduleModule[] = [
                 "url": "https://ft-interactive.github.io/visual-vocabulary/"
               }
             ],
+            "activities": [
+              {
+                "title": "Week 2 Lecture & Activity Guide: From Data to Visual Representation",
+                "url": "/activities/module1-week2/",
+                "draft": 0
+              }
+            ],
             "milestones": [
               {
                 "status": "assigned",
-                "titleShort": "Visualization Analysis",
-                "title": "Critique one effective and one ineffective visualization",
-                "url": "/assignments/hw02/",
-                "draft": 1
+                "titleShort": "Homework 1",
+                "title": "Visualization Critique",
+                "url": "/assignments/hw01/",
+                "draft": 0
               }
             ],
             "assigned": {
               "status": "assigned",
-              "titleShort": "Visualization Analysis",
-              "title": "Critique one effective and one ineffective visualization",
-              "url": "/assignments/hw02/",
-              "draft": 1
+              "titleShort": "Homework 1",
+              "title": "Visualization Critique",
+              "url": "/assignments/hw01/",
+              "draft": 0
             }
           },
           {
@@ -228,6 +240,11 @@ const modules: ScheduleModule[] = [
             ],
             "activities": [
               {
+                "title": "Week 3 Lecture & Activity Guide: Designing Effective Visualizations",
+                "url": "/activities/module1-week3/",
+                "draft": 0
+              },
+              {
                 "title": "Chart Redesign Activity",
                 "url": "/activities/vis02",
                 "draft": 0
@@ -243,18 +260,18 @@ const modules: ScheduleModule[] = [
             "milestones": [
               {
                 "status": "due",
-                "titleShort": "Visualization Analysis",
-                "title": "Critique one effective and one ineffective visualization",
-                "url": "/assignments/hw02/",
-                "draft": 1
+                "titleShort": "Homework 1",
+                "title": "Visualization Critique",
+                "url": "/assignments/hw01/",
+                "draft": 0
               }
             ],
             "due": {
               "status": "due",
-              "titleShort": "Visualization Analysis",
-              "title": "Critique one effective and one ineffective visualization",
-              "url": "/assignments/hw02/",
-              "draft": 1
+              "titleShort": "Homework 1",
+              "title": "Visualization Critique",
+              "url": "/assignments/hw01/",
+              "draft": 0
             }
           }
         ]
@@ -295,6 +312,11 @@ const modules: ScheduleModule[] = [
             ],
             "activities": [
               {
+                "title": "Week 4 Lecture & Activity Guide: Interactive Visual Exploration",
+                "url": "/activities/module1-week4/",
+                "draft": 0
+              },
+              {
                 "title": "Raw Data Discussion",
                 "url": "/activities/data01",
                 "draft": 0
@@ -322,18 +344,18 @@ const modules: ScheduleModule[] = [
             "milestones": [
               {
                 "status": "assigned",
-                "titleShort": "Visualization Redesign",
-                "title": "Reconstruct or obtain data and design two alternative visualizations",
-                "url": "/assignments/hw03/",
-                "draft": 1
+                "titleShort": "Homework 2",
+                "title": "Visualization Redesign",
+                "url": "/assignments/hw02/",
+                "draft": 0
               }
             ],
             "assigned": {
               "status": "assigned",
-              "titleShort": "Visualization Redesign",
-              "title": "Reconstruct or obtain data and design two alternative visualizations",
-              "url": "/assignments/hw03/",
-              "draft": 1
+              "titleShort": "Homework 2",
+              "title": "Visualization Redesign",
+              "url": "/assignments/hw02/",
+              "draft": 0
             }
           }
         ]
@@ -500,24 +522,32 @@ const modules: ScheduleModule[] = [
             "milestones": [
               {
                 "status": "due",
-                "titleShort": "Visualization Redesign",
-                "title": "Reconstruct or obtain data and design two alternative visualizations",
-                "url": "/assignments/hw03/",
-                "draft": 1
+                "titleShort": "Homework 2",
+                "title": "Visualization Redesign",
+                "url": "/assignments/hw02/",
+                "draft": 0
               },
               {
                 "status": "assigned",
-                "titleShort": "Quantitative Investigation",
-                "title": "Reproducible environmental data analysis notebook",
-                "draft": 1
+                "titleShort": "Homework 3",
+                "title": "Quantitative Investigation",
+                "url": "/assignments/hw03/",
+                "draft": 0
               }
             ],
             "due": {
               "status": "due",
-              "titleShort": "Visualization Redesign",
-              "title": "Reconstruct or obtain data and design two alternative visualizations",
+              "titleShort": "Homework 2",
+              "title": "Visualization Redesign",
+              "url": "/assignments/hw02/",
+              "draft": 0
+            },
+            "assigned": {
+              "status": "assigned",
+              "titleShort": "Homework 3",
+              "title": "Quantitative Investigation",
               "url": "/assignments/hw03/",
-              "draft": 1
+              "draft": 0
             }
           },
           {
@@ -664,17 +694,33 @@ const modules: ScheduleModule[] = [
             "milestones": [
               {
                 "status": "due",
-                "titleShort": "Quantitative Investigation",
-                "title": "Reproducible environmental data analysis notebook",
-                "draft": 1
+                "titleShort": "Homework 3",
+                "title": "Quantitative Investigation",
+                "url": "/assignments/hw03/",
+                "draft": 0
               },
               {
                 "status": "assigned",
-                "titleShort": "Qualitative Investigation",
-                "title": "Thematic analysis and visual narrative",
-                "draft": 1
+                "titleShort": "Homework 4",
+                "title": "Qualitative Investigation",
+                "url": "/assignments/hw04/",
+                "draft": 0
               }
-            ]
+            ],
+            "due": {
+              "status": "due",
+              "titleShort": "Homework 3",
+              "title": "Quantitative Investigation",
+              "url": "/assignments/hw03/",
+              "draft": 0
+            },
+            "assigned": {
+              "status": "assigned",
+              "titleShort": "Homework 4",
+              "title": "Qualitative Investigation",
+              "url": "/assignments/hw04/",
+              "draft": 0
+            }
           },
           {
             "isoDate": "2027-03-25",
@@ -798,24 +844,32 @@ const modules: ScheduleModule[] = [
             "milestones": [
               {
                 "status": "due",
-                "titleShort": "Qualitative Investigation",
-                "title": "Thematic analysis and visual narrative",
-                "draft": 1
+                "titleShort": "Homework 4",
+                "title": "Qualitative Investigation",
+                "url": "/assignments/hw04/",
+                "draft": 0
               },
               {
                 "status": "assigned",
-                "titleShort": "Campaign Analysis",
-                "title": "Analyze an environmental science communication campaign",
-                "url": "/assignments/hw01/",
-                "draft": 1
+                "titleShort": "Homework 5",
+                "title": "Communication Strategy",
+                "url": "/assignments/hw05/",
+                "draft": 0
               }
             ],
+            "due": {
+              "status": "due",
+              "titleShort": "Homework 4",
+              "title": "Qualitative Investigation",
+              "url": "/assignments/hw04/",
+              "draft": 0
+            },
             "assigned": {
               "status": "assigned",
-              "titleShort": "Campaign Analysis",
-              "title": "Analyze an environmental science communication campaign",
-              "url": "/assignments/hw01/",
-              "draft": 1
+              "titleShort": "Homework 5",
+              "title": "Communication Strategy",
+              "url": "/assignments/hw05/",
+              "draft": 0
             }
           },
           {
@@ -867,18 +921,18 @@ const modules: ScheduleModule[] = [
             "milestones": [
               {
                 "status": "due",
-                "titleShort": "Campaign Analysis",
-                "title": "Analyze an environmental science communication campaign",
-                "url": "/assignments/hw01/",
-                "draft": 1
+                "titleShort": "Homework 5",
+                "title": "Communication Strategy",
+                "url": "/assignments/hw05/",
+                "draft": 0
               }
             ],
             "due": {
               "status": "due",
-              "titleShort": "Campaign Analysis",
-              "title": "Analyze an environmental science communication campaign",
-              "url": "/assignments/hw01/",
-              "draft": 1
+              "titleShort": "Homework 5",
+              "title": "Communication Strategy",
+              "url": "/assignments/hw05/",
+              "draft": 0
             }
           },
           {

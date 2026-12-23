@@ -14,7 +14,7 @@ draft: 0
     }
 </style>
 
-<a href="/fall2025/downloads/labs/lab07.zip" class="nu-button">Download Lab 7 <i class="fas fa-download"></i></a> 
+<a href="/spring2027/downloads/labs/lab07.zip" class="nu-button">Download Lab 7 <i class="fas fa-download"></i></a> 
 
 Please download the lab07.zip file, unzip it, and move it into your `mser521` folder. Then, complete the exercises below.
 
@@ -145,7 +145,7 @@ You are welcome to add additional columns, but please don't rename or remove exi
 
 
 > ### Final Project Tips
-> If you want to set up your own "Google Sheets Database" for your project, [here are some instructions](/fall2025/resources/data-spreadsheet-database).
+> If you want to set up your own "Google Sheets Database" for your project, [here are some instructions](/spring2027/resources/data-spreadsheet-database).
 
 ### Modify the query
 

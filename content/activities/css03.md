@@ -8,7 +8,7 @@ type: "activity"
 
 Please download the exercise files (below), and then pick one of the three options to try:
 
-<a href="/fall2025/downloads/activities/css-flourishes-activity.zip" class="nu-button">Download Activity Files <i class="fas fa-download"></i></a>
+<a href="/spring2027/downloads/activities/css-flourishes-activity.zip" class="nu-button">Download Activity Files <i class="fas fa-download"></i></a>
 
 
 ## Pick ONE of the Following Exercises
@@ -30,7 +30,7 @@ Please download the exercise files (below), and then pick one of the three optio
 
 See if you can create an interesting scene that uses background images:
 
-<img class="screenshot-xl border-1" src="/fall2025/images/activities/css-flourishes/background-images.gif" alt="image of the animation" />
+<img class="screenshot-xl border-1" src="/spring2027/images/activities/css-flourishes/background-images.gif" alt="image of the animation" />
 
 ### 1.1. Uncomment the relevant CSS properties
 Open `in-class-exercise` and take a look at the HTML and CSS files to get oriented with them. Then, before making any changes to the code, preview the `index.html` page in your web browser.
@@ -102,7 +102,7 @@ If you have time, also try playing with some of the background filters. Here is 
 ## 2. Experimenting with Transitions<span id="t"></span>
 See if you can explore some interesting transitions:
 
-<img class="screenshot-xl border-1" src="/fall2025/images/activities/css-flourishes/transitions.gif" alt="image of the animation" />
+<img class="screenshot-xl border-1" src="/spring2027/images/activities/css-flourishes/transitions.gif" alt="image of the animation" />
 
 ### 2.1. Uncomment the relevant CSS style blocks
 Inside of the `in-class-exercise` folder, take a look at the HTML and CSS files to get oriented with them. Then, before making any changes to the code, preview the `index.html` page in your web browser.
@@ -178,7 +178,7 @@ Click on some of the "CSS Tricks" links above, and see if you can implement one 
 
 See if you can create a landscape animation:
 
-<img class="screenshot-xl border-1" src="/fall2025/images/activities/css-flourishes/landscape-animation.gif" alt="image of the animation" />
+<img class="screenshot-xl border-1" src="/spring2027/images/activities/css-flourishes/landscape-animation.gif" alt="image of the animation" />
 
 
 ### 3.1. Uncomment the relevant CSS style blocks

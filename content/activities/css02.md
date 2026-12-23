@@ -6,27 +6,27 @@ type: "activity"
 
 Please download the exercise files (below).
 
-<a href="/fall2025/downloads/activities/css-layouts.zip" class="nu-button">Download Activity Files <i class="fas fa-download"></i></a>
+<a href="/spring2027/downloads/activities/css-layouts.zip" class="nu-button">Download Activity Files <i class="fas fa-download"></i></a>
 
 Then, try to complete the following exercises.
 
 ## 1. Media Query Exercise
 Media queries allow you to set CSS style rules based on the type of media and the device dimensions of the viewport. Typically, your stylesheet will need at least a few media query rules so that your website looks good on mobile devices. Example:
 
-<img class="screenshot-sm" src="/fall2025/images/activities/css-layouts/syntax.png" />
+<img class="screenshot-sm" src="/spring2027/images/activities/css-layouts/syntax.png" />
 
 Please open `00-media-query` and take a look at the files. When you're done, please add some CSS rules to create the following screens on Desktop and Mobile:
 
-<img class="screenshot-xl" src="/fall2025/images/activities/css-layouts/mq.png" />
+<img class="screenshot-xl" src="/spring2027/images/activities/css-layouts/mq.png" />
 
 ## 2. CSS Grid Exercise
 CSS Grid allows you to layout your page in terms of columns and rows. Please try creating the following layout
 
 ### Desktop
-<img class="screenshot-xl" src="/fall2025/images/activities/css-layouts/grid-desktop.png" />
+<img class="screenshot-xl" src="/spring2027/images/activities/css-layouts/grid-desktop.png" />
 
 ### Mobile
-<img class="screenshot-xs" src="/fall2025/images/activities/css-layouts/grid-mobile.png" />
+<img class="screenshot-xs" src="/spring2027/images/activities/css-layouts/grid-mobile.png" />
 
 
 ## 3. Flexbox Exercise
@@ -51,7 +51,7 @@ CSS Grid allows you to layout your page in terms of columns and rows. See if you
 When you're done, your page should look like this:
 
 
-<img class="screenshot-xl border border-gray-400 mb-4" src="/fall2025/images/activities/css-layouts/flex.png" />
+<img class="screenshot-xl border border-gray-400 mb-4" src="/spring2027/images/activities/css-layouts/flex.png" />
 
 
 **Bonus**: See if you can center the numbers within each section. Hint: to do this, you'll have to put the section into "flex" mode also and use the same tricks as before.

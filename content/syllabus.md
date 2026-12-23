@@ -10,101 +10,111 @@ date: "2027-01-12"
   <tr><td><strong>Credits</strong></td><td>3 Credit Hours</td></tr>
   <tr><td><strong>Time & Location</strong></td><td>Tu/Th, 3:15-4:55PM in Zeis Hall, Rm. 203</td></tr>
   <tr><td><strong>Office Hours</strong></td><td>Mon, Wed & Fri, 2:30 - 3:30 PM (or by appointment) In Rhoades-Robinson, Rm. 220</td></tr>
-  <tr>
-    <td><strong>Texts</strong></td>
-    <td>
-      Most of the readings are available online with the exception of the Tufte book, which you will need to purchase:
-      <ul>
-          <li>
-              Tufte, E. R. (2001). The visual display of quantitative information (2nd ed.). Graphics Press (order online)
-          </li>
-      </ul>
-    </td>
-  </tr>
 </table>
 
 ## Course Description
 
-This course applies principles from Human-Computer Interaction (HCI) and information visualization to the design of interactive data tools and systems. Through hands-on projects, case studies, and research papers, students will explore the effectiveness of data systems in environmental planning from multiple perspectives. Students will learn how to select between different visual displays of information; assess the usability and effectiveness of data interfaces; communicate data insights through clear, compelling narratives; and understand the possibilities and challenges of using interactive data tools to inform public planning.
+This course explores how data can be used to investigate, understand and communicate environmental resilience issues. Through hands-on labs, case studies, readings and projects, students will develop skills in data visualization, computational data analysis, qualitative research and evidence-based communication.
+
+Students will critically examine how decisions about data collection, analysis and representation shape our understanding of complex problems. Throughout the semester, students will apply these principles to develop effective, accurate and accessible communication products for different audiences.
+
+## Course Materials
+
+There is no required textbook purchase. Primary visualization resources include:
+
+- Wilke, C. O. (2019). *Fundamentals of Data Visualization*.
+- Munzner, T. (2014). *Visualization Analysis and Design* – supplementary lectures and materials.
+
+Additional readings, tutorials and datasets will be provided through the course website.
+
+We will also use Tableau Public, Python, Jupyter notebooks, pandas and Python visualization libraries.
 
 ## Learning Objectives
 
 By the end of the course, students will be able to:
 
-- Analyze, interpret, and communicate with data effectively to different stakeholders / audiences
-- Analyze and critique data sources and underlying assumptions
-- Apply principles of effective visual design and perception to data communication
-- Apply UX/UI principles to evaluate, test, and refine based on user feedback
-- Develop technical fluency with data analysis and visualization tools
-- Understand both the possibilities and limits of using data to represent complex problems
+- Critically evaluate data sources, quality, provenance and underlying assumptions.
+- Select and design visual representations appropriate to different data types, analytical questions and audiences.
+- Use Python to prepare, transform, analyze and visualize data through reproducible workflows.
+- Apply quantitative and qualitative analytical methods to investigate environmental resilience issues.
+- Interpret and communicate analytical findings, including their limitations and uncertainties.
+- Develop audience-appropriate communication strategies and refine communication products through feedback.
 
-## Topics
-- Please see the [course schedule](./)
+## Course Organization
+
+| Module | Weeks |
+| --- | --- |
+| Data Literacy and Visual Exploration | 4 |
+| Data Wrangling with Python | 3 |
+| Applied Quantitative Data Analysis | 2 |
+| Qualitative Data Analysis | 2 |
+| Visual Communication and Storytelling | 3 |
+
+Tuesday classes will typically involve lectures, reading discussions and collaborative activities. Thursday classes will focus on hands-on labs, analytical exercises and design workshops. Please see the [course schedule](./) for the full weekly calendar.
 
 ## Assessment
 
-1. **Participation & Attendance**: 15%
-1. **Labs**: 20%
-1. **Homework**: 25%
-1. **Midterm Exam**: 15%
-1. **Final Project**: 25%
+| Component | Weight |
+| --- | --- |
+| Participation and Attendance | 15% |
+| Labs and Workshops | 25% |
+| Homework | 30% |
+| Final Project | 30% |
 
-### 1. Participation (15%)
-We will use classroom discussion as a form of collaborative sense-making to understand, critique, and interrogate the required course readings. Your timely and engaged attendance at every class is thus very important – both for you and for your classmates. Every student will need to participate in a thoughtful and productive manner in order for these discussions to be effective. Building on and reacting to other participants’ comments is encouraged, and should be done in a respectful tone even if you disagree. In order to participate fully, please do not let your laptop, phone, or other devices distract you or other participants.
+### Participation and Attendance (15%)
 
-You are allowed two absences during the semester, no questions asked. You should reserve these absences for emergency or illness. After two absences, your grade will be impacted.
+Class meetings provide opportunities for collaborative learning, critical discussion, technical practice and peer feedback. Students are expected to attend class, complete assigned readings before class, and contribute thoughtfully to discussions and activities.
 
-### 2. Labs (20%)
-We will have roughly 8 labs that are designed to help you work with the tools, technologies, and techniques that can be used to analyze and create data displays and narratives.
+Students are allowed two absences without penalty, subject to university accommodation policies.
 
-Labs will be graded according to the following scale (from 0-3 points):
+### Labs and Workshops (25%)
 
-| Points | Grade | Description |
-|--|--|--|
-| **0pts** | Not attempted | Assignment not submitted. |
-| **1pt**	 | Check Minus	 | Assignment attempted but less than half of it was completed correctly. |
-| **2pts** | Check	| Most of the assignment was completed; works as expected. |
-| **3pts** | Check Plus	| Assignment completed. Works as expected. |
+Labs and workshops provide structured opportunities to practice the tools, methods and design techniques introduced in class. Most are designed to be substantially completed during class.
 
-Labs are designed to be completed during class. That said, you may have a week to turn them in. **I do not accept late labs**.
+| Points | Criteria |
+| --- | --- |
+| **0** | Not submitted |
+| **1** | Attempted but substantially incomplete |
+| **2** | Mostly complete; demonstrates understanding |
+| **3** | Complete; demonstrates appropriate application of course concepts |
 
-### 3. Homework (25%)
-We will have roughly 4 homework assignments that will ask you to apply the theories and principles learned in class to analyze a series of "real world" contexts and scenarios. 
+### Homework (30%)
 
-### 4. Midterm Exam (15%)
-There will be an in-class midterm exam that will ask you to apply the perspectives and principles from the readings. Doing the readings and engaging in class discussions is the best way to prepare for the midterm.
+Five homework assignments will ask students to apply course concepts to real-world data and communication challenges:
 
-### 5. Final Project (25%)
-This class will also have a final project, to be completed in groups. The project will involve creating a data-intensive information campaign around a topic of your choice. 
+1. Visualization Critique
+2. Visualization Redesign
+3. Quantitative Data Investigation
+4. Qualitative Data Investigation
+5. Communication Strategy
+
+Several assignments will contribute directly to the final project.
+
+### Final Project (30%)
+
+Students will investigate an environmental resilience issue and develop an evidence-based communication product tailored to a specific audience.
+
+The project will integrate quantitative and qualitative evidence, appropriate analytical techniques, effective visual representations and intentional communication strategies. Students will document their analytical process, solicit feedback, revise their communication product and present their findings at the conclusion of the semester.
 
 ## Late Policy
-* No late labs or project deliverables will be accepted.
-* Homework submitted up to 1 week after it is due will be assigned a 20% penalty. Any work received after that will not be accepted. 
 
+- Labs and project deliverables must be submitted by the posted deadlines.
+- Homework submitted within one week of the deadline will receive a 20% penalty.
+- Exceptions may be made for approved accommodations or extenuating circumstances.
 
-## Draft Generative AI Policy
-To be refined in class...
+## Generative AI Policy
 
-### Students shall…
-* Give credit to AI tools whenever used, even if only to generate ideas rather than usable text or code.
-* When using AI tools on assignments, add an appendix showing:
-  1. The entire exchange, highlighting the most relevant sections
-  2. Description of precisely which AI tools were used (e.g. ChatGPT private subscription version, CoPilot, etc.)
-  3. An explanation of how the AI tools were used (e.g. to generate ideas, understand functions or coding ideas, etc.)
-  4. An account of why AI tools were used (e.g. to save time, to to stimulate thinking, to handle mounting stress, to clarify prose, to experiment for fun, etc.).
-* Not use AI tools during in-class examinations unless explicitly permitted and instructed.
-* Use AI tools wisely and intelligently, aiming to deepen understanding of subject matter and to support learning.
+Generative AI tools may be used to support learning, programming, analysis and communication, subject to assignment-specific guidelines.
 
-### I (Sarah) shall…
-* Seek to understand the strengths and weaknesses or AI tools for teaching and learning, to optimize their value for student learning.
-* Impose a significant penalty for:
-  * Using code that you do not understand and/or cannot clearly explain.
-  * Low-energy or unreflective reuse of material generated by AI tools and/or merely reproducing the output from AI tools.
+Students are expected to:
 
-### This policy recognizes that…
-* This policy depends on goodwill, a sense of fairness, and honorable character.
-* This policy takes account of the existence of subscription versions of AI tools, which are not affordable for some students; the policy may need to be revised as the differences between subscription and free versions become better understood.
-* This policy may be revised in light of other policies and novel technological developments in AI tools.
+- Understand and be able to explain all submitted work.
+- Verify AI-generated code, analyses, factual claims and citations.
+- Document substantive uses of AI, identifying the tools used and how they contributed to the work.
+- Protect sensitive, confidential or personally identifiable data when using external AI tools.
+- Use AI to deepen understanding rather than substitute for independent thinking.
+
+No paid AI subscription is required.
 
 ## University Policies & Resources
 

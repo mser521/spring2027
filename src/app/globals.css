@@ -408,9 +408,9 @@ li:has(input[type="checkbox"]) {
   }
 }
 
-/* Match syllabus section headings on activities and labs */
-.activity-content h2:not(blockquote h2),
-.lab-page h2:not(blockquote h2) {
+/* Match syllabus section headings on legacy activities and labs (not numbered cards) */
+.activity-content h2:not(blockquote h2):not(.activity-card h2),
+.lab-page h2:not(blockquote h2):not(.activity-card h2) {
   @apply text-gray-900 dark:text-gray-300 border-gray-900 dark:border-gray-300 border-b-4 pb-2 mb-4;
 }
 
@@ -1983,10 +1983,74 @@ blockquote.practice,
   margin: 0.15rem 0;
 }
 
+.course-page .activity-card .course-prose ol > li {
+  margin: 0.6rem 0;
+  padding-left: 0.25rem;
+}
+
+.course-page .activity-card .course-prose ol > li::marker {
+  color: var(--color-bulldog);
+  font-weight: 700;
+}
+
+.course-page .activity-card blockquote,
+.course-page .activity-card blockquote.info,
+.course-page .activity-card blockquote.reference {
+  margin: 1.25rem 0 !important;
+  padding: 1.1rem 1.4rem !important;
+  border: 0 !important;
+  border-left: 3px solid var(--color-evening) !important;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: var(--color-blue-wash) !important;
+  color: var(--color-muted);
+}
+
+.course-page .activity-card blockquote :is(h2, h3, h4, h5) {
+  margin: 0 0 0.6rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.course-page .activity-card blockquote p {
+  margin: 0.5rem 0;
+}
+
+.course-page .activity-card blockquote > :first-child {
+  margin-top: 0 !important;
+}
+
+.course-page .activity-card blockquote > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.course-page .activity-card blockquote ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.course-page .activity-card blockquote li {
+  margin: 0.4rem 0;
+}
+
+.course-page .activity-card blockquote strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
 .course-page .course-prose a {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.course-page .course-prose img {
+  max-width: 100% !important;
+  height: auto;
 }
 
 .course-page .course-prose table {
@@ -2001,6 +2065,39 @@ blockquote.practice,
   text-align: left;
 }
 
+/* Syllabus tables: horizontal rules only, no vertical lines */
+.course-page .syllabus-prose th,
+.course-page .syllabus-prose td {
+  border-left: 0;
+  border-right: 0;
+}
+
+/* Project milestones: horizontal rules only, no vertical lines */
+.course-page .milestone-card table {
+  border-collapse: collapse;
+}
+
+.course-page .milestone-card th,
+.course-page .milestone-card td {
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.7rem 0.5rem;
+}
+
+.course-page .milestone-card thead th {
+  border-top: 1px solid var(--color-line);
+  font-weight: 700;
+}
+
+.course-page .milestone-card th:first-child,
+.course-page .milestone-card td:first-child {
+  width: 2.5rem;
+  padding-left: 0.25rem;
+  color: var(--color-bulldog);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
 .course-page .course-toc nav > div {
   padding-left: 0;
 }
@@ -2010,16 +2107,22 @@ blockquote.practice,
 }
 
 .course-page .course-toc a {
-  display: flex;
-  min-height: 2.75rem;
-  align-items: center;
-  border-radius: 0.5rem;
-  padding: 0 0.625rem;
-  font-weight: 700;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 0.375rem;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.925rem;
+  font-weight: 500;
 }
 
-.course-page .course-toc a:hover,
+.course-page .course-toc a:hover {
+  color: var(--color-bulldog);
+}
+
 .course-page .course-toc .toc-active {
-  background: var(--color-blue-wash);
+  color: var(--color-bulldog);
+  font-weight: 700;
 }
 
