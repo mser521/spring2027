@@ -22,12 +22,12 @@ Students will critically examine how decisions about data collection, analysis a
 
 There is no required textbook purchase. Primary visualization resources include:
 
-- Wilke, C. O. (2019). *Fundamentals of Data Visualization*.
-- Munzner, T. (2014). *Visualization Analysis and Design* – supplementary lectures and materials.
+- Wilke, C. O. (2019). [*Fundamentals of Data Visualization*](https://clauswilke.com/dataviz/).
+- Munzner, T. (2014). [*Visualization Analysis and Design*](https://www.cs.ubc.ca/~tmm/vadbook/) – supplementary lectures and materials.
 
 Additional readings, tutorials and datasets will be provided through the course website.
 
-We will also use Tableau Public, Python, Jupyter notebooks, pandas and Python visualization libraries.
+We will also use [Tableau Public](https://public.tableau.com/), Python, Jupyter notebooks, pandas and Python visualization libraries.
 
 ## Learning Objectives
 
