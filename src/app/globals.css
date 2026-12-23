@@ -2060,16 +2060,14 @@ blockquote.practice,
 
 .course-page .course-prose th,
 .course-page .course-prose td {
-  border: 1px solid var(--color-line);
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
   padding: 0.5rem 0.65rem;
   text-align: left;
 }
 
-/* Syllabus tables: horizontal rules only, no vertical lines */
-.course-page .syllabus-prose th,
-.course-page .syllabus-prose td {
-  border-left: 0;
-  border-right: 0;
+.course-page .course-prose thead th {
+  border-top: 1px solid var(--color-line);
 }
 
 /* Project milestones: horizontal rules only, no vertical lines */

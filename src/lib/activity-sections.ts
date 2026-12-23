@@ -10,8 +10,17 @@ export interface ParsedActivity {
   sections: ActivitySection[];
 }
 
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/&amp;|&#38;|&#x26;/gi, '&')
+    .replace(/&lt;|&#60;/gi, '<')
+    .replace(/&gt;|&#62;/gi, '>')
+    .replace(/&quot;|&#34;/gi, '"')
+    .replace(/&#39;|&#x27;|&apos;/gi, "'");
+}
+
 function stripTags(html: string): string {
-  return html.replace(/<[^>]*>/g, '').trim();
+  return decodeHtmlEntities(html.replace(/<[^>]*>/g, '')).trim();
 }
 
 function slugify(text: string): string {

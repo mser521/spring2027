@@ -200,9 +200,7 @@ export default function Meeting({
       'inline-flex w-fit items-center gap-1.5 rounded-md px-3 py-1.5 text-sm leading-5 font-bold',
       isHoliday || meeting.type === 'holiday'
         ? 'bg-blue-wash text-muted'
-        : meeting.type === 'lab'
-          ? 'bg-[#e7f1ec] text-evergreen dark:bg-[#1b332c]'
-          : 'bg-blue-tint text-bulldog'
+        : 'bg-blue-tint text-bulldog'
     );
 
     const iconName = isHoliday || meeting.type === 'holiday'

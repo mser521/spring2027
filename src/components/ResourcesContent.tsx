@@ -39,16 +39,16 @@ export default function ResourcesContent({ groups }: { groups: CourseResourceGro
     <>
       <CourseHero
         title="Course Resources"
-        description="Find technical guides, examples, and quick references."
-        detail="Browse by topic or search for the guide you need."
+        description="Find technical resources, examples, and quick references."
+        detail="Browse by topic or search for the resource you need."
         icon="layers"
       />
 
       <section aria-labelledby="resource-library" className="mt-5">
         <div className={`${panel} space-y-3 p-4 sm:p-5`}>
-          <h2 id="resource-library" className={heading}>Guide library</h2>
+          <h2 id="resource-library" className="sr-only">Resource library</h2>
           <label className="block max-w-md text-sm font-bold">
-            Search guides
+            Search resources
             <input
               type="search"
               value={query}
@@ -70,11 +70,11 @@ export default function ResourcesContent({ groups }: { groups: CourseResourceGro
               </button>
             ))}
           </div>
-          <p role="status" className="text-sm text-muted">{count} {count === 1 ? 'guide' : 'guides'}</p>
+          <p role="status" className="text-sm text-muted">{count} {count === 1 ? 'resource' : 'resources'}</p>
         </div>
 
         {count === 0 ? (
-          <p className={`${panel} mt-4 p-5 text-sm text-muted`}>No guides match. Try another search or choose All topics.</p>
+          <p className={`${panel} mt-4 p-5 text-sm text-muted`}>No resources match. Try another search or choose All topics.</p>
         ) : (
           <div className="mt-4 grid items-start gap-4 md:grid-cols-2">
             {filtered.map((group) => (
