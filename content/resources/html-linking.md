@@ -1,4 +1,5 @@
 ---
+hide_from_list: 1
 title: "Linking"
 group: "HTML"
 group_order: 2

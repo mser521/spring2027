@@ -6,7 +6,6 @@ import CourseHero from '@/components/CourseHero';
 import type { CourseResourceGroup } from '@/lib/course-resources';
 
 const panel = 'rounded-2xl border border-line bg-white dark:bg-[#12202e]';
-const heading = 'font-display text-[24px] leading-tight font-extrabold tracking-tight';
 const field = 'min-h-11 w-full rounded-lg border border-field-line bg-white px-3 text-sm text-ink placeholder:text-muted dark:bg-[#12202e]';
 
 function ExternalArrow() {
@@ -53,7 +52,7 @@ export default function ResourcesContent({ groups }: { groups: CourseResourceGro
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Try “grid” or “Tableau”"
+              placeholder="Try “Anaconda” or “Tableau”"
               className={`${field} mt-1 font-normal`}
             />
           </label>
@@ -76,28 +75,42 @@ export default function ResourcesContent({ groups }: { groups: CourseResourceGro
         {count === 0 ? (
           <p className={`${panel} mt-4 p-5 text-sm text-muted`}>No resources match. Try another search or choose All topics.</p>
         ) : (
-          <div className="mt-4 grid items-start gap-4 md:grid-cols-2">
-            {filtered.map((group) => (
-              <article key={group.title} className={`${panel} overflow-hidden`}>
-                <div className="border-b border-line bg-paper px-4 py-4 sm:px-5">
-                  <h3 className="font-display text-lg font-extrabold">{group.title}</h3>
-                  {group.description && <p className="mt-1 text-sm text-muted">{group.description}</p>}
-                </div>
-                <ul className="divide-y divide-line">
-                  {group.items.map((item) => (
-                    <li key={item.id}>
-                      <Link
-                        href={`/resources/${item.id}`}
-                        className="flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-sm font-bold text-bulldog hover:bg-blue-wash focus-visible:-outline-offset-2 sm:px-5"
-                      >
-                        {item.title}
-                        <ExternalArrow />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+          <div
+            className={`mt-4 grid grid-flow-dense gap-4 ${
+              filtered.length === 1
+                ? 'grid-cols-1'
+                : filtered.length >= 4
+                  ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+                  : 'grid-cols-1 md:grid-cols-2'
+            }`}
+          >
+            {filtered.map((group) => {
+              const isTall = filtered.length > 2 && group.items.length >= 4;
+              return (
+                <article
+                  key={group.title}
+                  className={`${panel} flex h-full flex-col overflow-hidden ${isTall ? 'md:row-span-2' : ''}`}
+                >
+                  <div className="border-b border-line bg-paper px-4 py-4 sm:px-5">
+                    <h3 className="font-display text-lg font-extrabold">{group.title}</h3>
+                    {group.description && <p className="mt-1 text-sm text-muted">{group.description}</p>}
+                  </div>
+                  <ul className="divide-y divide-line">
+                    {group.items.map((item) => (
+                      <li key={item.id}>
+                        <Link
+                          href={`/resources/${item.id}`}
+                          className="flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-sm font-bold text-bulldog hover:bg-blue-wash focus-visible:-outline-offset-2 sm:px-5"
+                        >
+                          {item.title}
+                          <ExternalArrow />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
         )}
       </section>

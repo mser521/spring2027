@@ -1,4 +1,5 @@
 ---
+hide_from_list: 1
 title: "Rules of Thumb"
 group: "HTML"
 group_order: 2

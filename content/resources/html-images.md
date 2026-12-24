@@ -1,4 +1,5 @@
 ---
+hide_from_list: 1
 title: "Images"
 group: "HTML"
 group_order: 2

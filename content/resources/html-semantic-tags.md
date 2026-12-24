@@ -1,4 +1,5 @@
 ---
+hide_from_list: 1
 title: "Semantic Tags"
 group: "HTML"
 group_order: 2

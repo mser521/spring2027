@@ -1,4 +1,5 @@
 ---
+hide_from_list: 1
 title: "The Box Model"
 group_order: 3
 group: "CSS"

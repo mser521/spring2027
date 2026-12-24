@@ -1,4 +1,5 @@
 ---
+hide_from_list: 1
 title: "CSS Grid"
 group_order: 3
 group: "CSS"

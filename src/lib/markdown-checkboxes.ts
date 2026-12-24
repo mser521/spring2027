@@ -61,7 +61,7 @@ export function preprocessCheckboxes(markdownContent: string): {
   // Match table rows and process [ ] patterns within cell content
   // Format: | cell1 | [ ] cell2 | cell3 | or | [ ] cell1 | cell2 |
   processedMarkdown = processedMarkdown.replace(
-    /\|([^|]*?)\[ \]([^|]*?)\|/g,
+    /\|([^|\n]*?)\[ \]([^|\n]*?)\|/g,
     (match, before, after) => {
       const content = after.trim();
       const beforeContent = before.trim();

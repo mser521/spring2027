@@ -384,6 +384,14 @@ const modules: ScheduleModule[] = [
             "description": "Applied exercise: temperature and unit conversions. Introduce variables, numeric and string types, operators and functions through small environmental data examples, and set up computational notebooks.",
             "readings": [
               {
+                "citation": "Severance, C. Python for Everybody, Ch. 2: Variables, expressions, and statements.",
+                "url": "https://www.py4e.com/html3/02-variables"
+              },
+              {
+                "citation": "Severance, C. Python for Everybody, Ch. 4: Functions.",
+                "url": "https://www.py4e.com/html3/04-functions"
+              },
+              {
                 "citation": "Python Tutorial, Ch. 3: An Informal Introduction to Python (selected examples).",
                 "url": "https://docs.python.org/3/tutorial/introduction.html"
               }
@@ -405,6 +413,20 @@ const modules: ScheduleModule[] = [
             "type": "lab",
             "topic": "Lab 5: Lists, conditionals, loops",
             "description": "Applied exercise: summarizing and filtering monthly climate observations. Practice lists, conditionals and loops on the Maine temperature and precipitation files, and write a small reproducible notebook with code, output and explanatory Markdown.",
+            "readings": [
+              {
+                "citation": "Severance, C. Python for Everybody, Ch. 8: Lists.",
+                "url": "https://www.py4e.com/html3/08-lists"
+              },
+              {
+                "citation": "Severance, C. Python for Everybody, Ch. 3: Conditional execution.",
+                "url": "https://www.py4e.com/html3/03-conditional"
+              },
+              {
+                "citation": "Severance, C. Python for Everybody, Ch. 5: Iteration.",
+                "url": "https://www.py4e.com/html3/05-iterations"
+              }
+            ],
             "activities": [
               {
                 "title": "03. Lists, Indexing & Slicing (.ipynb)",
@@ -463,6 +485,10 @@ const modules: ScheduleModule[] = [
               }
             ],
             "readings": [
+              {
+                "citation": "Severance, C. Python for Everybody, Ch. 9: Dictionaries.",
+                "url": "https://www.py4e.com/html3/09-dictionaries"
+              },
               {
                 "citation": "pandas Getting Started Tutorials: What kind of data does pandas handle?; How do I read and write tabular data?; How do I select a subset of a DataFrame?.",
                 "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
@@ -554,13 +580,35 @@ const modules: ScheduleModule[] = [
             "description": "Applied exercise: constructing seasonal and annual summaries. Use group-by operations, aggregation functions and joins to combine temperature and precipitation by month and summarize them by season and year. Document transformation decisions.",
             "readings": [
               {
-                "citation": "pandas Getting Started Tutorials: How to reshape the layout of tables; How to calculate summary statistics.",
+                "citation": "pandas Getting Started Tutorials: How to calculate summary statistics; How to combine data from multiple tables.",
                 "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
               },
               {
                 "citation": "Plotly Express in Python (overview and chart examples).",
                 "url": "https://plotly.com/python/plotly-express/"
               }
+            ],
+            "activities": [
+              {
+                "title": "11. Grouping & Aggregation (.ipynb)",
+                "url": "/downloads/activities/week07/11_pandas_groupby_and_aggregation.ipynb"
+              },
+              {
+                "title": "12. Joining & Combining Tables (.ipynb)",
+                "url": "/downloads/activities/week07/12_pandas_joining_tables.ipynb"
+              },
+              {
+                "title": "Dataset: ME_Avg_Temp.csv",
+                "url": "/downloads/activities/week07/ME_Avg_Temp.csv"
+              },
+              {
+                "title": "Dataset: ME_Precipitation.csv",
+                "url": "/downloads/activities/week07/ME_Precipitation.csv"
+              }
+            ],
+            "datasets": [
+              "ME Avg Temp.csv",
+              "ME Precipitation.csv"
             ]
           },
           {
@@ -568,7 +616,39 @@ const modules: ScheduleModule[] = [
             "date": "Th, Feb 25",
             "type": "lab",
             "topic": "Lab 7: Reshaping and exporting data",
-            "description": "Applied exercise: preparing sea level projections for visualization. Import the Future-Total worksheet, reshape year columns into a year field, filter socioeconomic scenarios and quantiles, and export a tidy file for Plotly Express or Tableau. Preserve units and projection baselines; document each transformation.",
+            "description": "Applied exercise: preparing sea level projections for visualization. Import NOAA's 2022 sea level rise scenarios for three Maine tide gauges from the Future-Total worksheet, reshape year columns into a year field, filter scenarios and percentiles, align the observed tide gauge record to the same baseline, and export a tidy file for Plotly Express or Tableau. Preserve units and projection baselines; document each transformation.",
+            "readings": [
+              {
+                "citation": "pandas Getting Started Tutorials: How to reshape the layout of tables.",
+                "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/07_reshape_table_layout.html"
+              },
+              {
+                "citation": "Wickham, H. (2014). Tidy Data. Journal of Statistical Software, 59(10).",
+                "url": "https://www.jstatsoft.org/article/view/v059i10"
+              },
+              {
+                "citation": "NOAA (2022). Application Guide for the 2022 Sea Level Rise Technical Report (Sections 1-3).",
+                "url": "https://cdn.oceanservice.noaa.gov/oceanserviceprod/hazards/sealevelrise/noaa-nos-techrpt02-global-regional-SLR-scenarios-US-application-guide.pdf"
+              }
+            ],
+            "activities": [
+              {
+                "title": "13. Reading Excel & Reshaping Tables (.ipynb)",
+                "url": "/downloads/activities/week07/13_pandas_excel_and_reshaping.ipynb"
+              },
+              {
+                "title": "14. Lab 7 (Graded): Maine Sea Level Reshaping (.ipynb)",
+                "url": "/downloads/activities/week07/14_lab07_maine_sealevel_reshaping.ipynb"
+              },
+              {
+                "title": "Dataset: ME_Sealevel_Data.xlsx",
+                "url": "/downloads/activities/week07/ME_Sealevel_Data.xlsx"
+              },
+              {
+                "title": "Dataset: ME_Avg_Temp.csv",
+                "url": "/downloads/activities/week07/ME_Avg_Temp.csv"
+              }
+            ],
             "datasets": [
               "ME Sealevel Data.xlsx"
             ]

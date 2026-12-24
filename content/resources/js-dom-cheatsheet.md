@@ -1,4 +1,5 @@
 ---
+hide_from_list: 1
 title: "DOM Cheatsheet"
 group_order: 5
 group: "JavaScript"
