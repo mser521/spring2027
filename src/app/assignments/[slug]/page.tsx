@@ -34,7 +34,14 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
     const { introHtml, sections } = parseActivitySections(postData.content);
     const showToc = postData.toc !== false;
     const eyebrow = assignmentLabel(postData);
-    const meta = postData.due_date ? <>Due {formatDate(postData.due_date)} at 11:59pm</> : postData.excerpt;
+    const inClassDate = postData.type === 'lab' ? postData.assigned_date || postData.date : undefined;
+    const due = postData.due_date ? <>Due {formatDate(postData.due_date)} at 11:59pm</> : null;
+    const meta = inClassDate ? (
+      <>
+        <span className="font-semibold text-ink">In class {formatDate(inClassDate)}</span>
+        {due && <> · {due}</>}
+      </>
+    ) : due || postData.excerpt;
     const pageClass = `assignment-page${isTutorial02 ? ' assignment-page-tutorial02' : ''}${postData.type === 'lab' ? ' lab-page' : ''}`;
 
     return (

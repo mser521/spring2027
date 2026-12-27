@@ -4,7 +4,7 @@ num: "1"
 date: "2027-01-14"
 assigned_date: "2027-01-14"
 type: "lab"
-due_date: "2027-01-21"
+due_date: "2027-01-20"
 draft: 0
 ---
 
@@ -14,7 +14,7 @@ This lab is also a rehearsal for [Homework 1: Visualization Critique](/assignmen
 
 {% no-number %}
 ## Before Class
-Read the two assigned readings: Druckman et al. (2025), selected sections, and Wilke, Ch. 1. Come ready to say what science communication is for, beyond correcting a lack of information.
+Do the two assigned readings: Druckman et al. (2025), selected sections, and Munzner, Ch. 1 (*Why Visualize?*) video. Come ready to say what science communication is for, beyond correcting a lack of information.
 
 ## The Critique Rubric
 Use these six questions for every chart. You do not need to answer every question in detail, but every chart needs at least one specific observation in each row.

@@ -8,7 +8,7 @@ draft: 0
 
 **Theory:** Science communication as more than providing information. Public understanding, informed decisions, democratic participation, dialogue, and the uses of visualization for exploration and explanation. The course's main idea: a chart is an argument made for an audience. 
  
-**Readings:** None due on the first day. Druckman et al. (2025) and Wilke, Ch. 1 are due Thursday for the critique studio.
+**Readings:** None due on the first day. Druckman et al. (2025) and Munzner, Ch. 1 (*Why Visualize?*) video are due Thursday for the critique studio.
 
 ## Course Questions
 
@@ -64,5 +64,5 @@ Collect answers on the board under three headings: the data, the design, and the
 Reading prompts to open Thursday's studio (about 5 minutes):
 
 - According to Druckman and colleagues, what is science communication for, beyond correcting a lack of information?
-- What makes a visualization useful, according to Wilke?
+- Munzner says most possible visualizations are ineffective. Why is the space of choices so large?
 - Can an accurate visualization still fail to help a particular audience decide or act?

@@ -1,0 +1,9 @@
+model_year,standard_mpg,graphic_line_length_in,value_source,notes
+1978,18,0.6,labeled,"The annotation says this line is 0.6 inches long"
+1979,19,,labeled,
+1980,20,,labeled,
+1981,22,,labeled,
+1982,24,,labeled,
+1983,26,,labeled,
+1984,27,,labeled,
+1985,27.5,5.3,labeled,"Printed as 27 1/2. The annotation says this line is 5.3 inches long"

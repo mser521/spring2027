@@ -4,7 +4,7 @@ num: "3"
 date: "2027-01-28"
 assigned_date: "2027-01-28"
 type: "lab"
-due_date: "2027-02-04"
+due_date: "2027-02-03"
 draft: 0
 ---
 

@@ -56,16 +56,20 @@ Tuesday classes will typically involve lectures, reading discussions and collabo
 
 | Component | Weight |
 | --- | --- |
-| Participation and Attendance | 15% |
+| Participation | 15% |
 | Labs and Workshops | 25% |
 | Homework | 30% |
 | Final Project | 30% |
 
-### Participation and Attendance (15%)
+### Attendance
 
-Class meetings provide opportunities for collaborative learning, critical discussion, technical practice and peer feedback. Students are expected to attend class, complete assigned readings before class, and contribute thoughtfully to discussions and activities.
+Regular attendance is a required part of the course. You may miss up to 3 class meetings without a grade penalty. You do not need to provide documentation or an explanation for these absences; they are intended to provide flexibility for illness, emergencies, appointments, and other circumstances that may arise during the semester.
 
-Students are allowed two absences without penalty, subject to university accommodation policies.
+Beginning with the fourth absence, each additional missed class meeting will lower your final course grade by one half-letter grade.
+
+### Participation (15%)
+
+Class meetings provide opportunities for collaborative learning, critical discussion, technical practice and peer feedback. Students are expected to complete assigned readings before class and contribute thoughtfully to discussions and activities.
 
 ### Labs and Workshops (25%)
 

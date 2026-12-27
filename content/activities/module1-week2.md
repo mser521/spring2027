@@ -7,7 +7,7 @@ draft: 0
 **Tuesday format:** ~30 min lecture · 20 min reading discussion · 40 min applied activity · 10 min debrief
 
 **Theory:** Munzner's What–Why–How framework. Analytical tasks are distinct from broader communication goals. Audience, stakeholders, and decision context shape which encodings are useful.  
-**Readings:** Munzner, Ch. 2 (*What: Data Abstraction*) and Ch. 3 (*Why: Task Abstraction*) videos; Wilke, Ch. 2 (*Visualizing Data: Mapping Data onto Aesthetics*).
+**Readings:** Munzner, Ch. 2 (*What: Data Abstraction*) and Ch. 3 (*Why: Task Abstraction*) videos; Wilke, Ch. 1 (*Introduction*) and Ch. 2 (*Visualizing Data: Mapping Data onto Aesthetics*).
 
 ## Course Questions
 

@@ -1,6 +1,5 @@
 // MSER 521: Visualizing and Communicating Data — Spring 2027
 // Edit weeks and meetings below. Legacy module.meetings is derived at export.
-// Proposed assignment dates and resources needing revision are draft milestones.
 
 type ScheduleActivity = {
   title: string;
@@ -32,7 +31,6 @@ type ScheduleMeeting = {
   readings?: ScheduleReading[];
   optionalReadings?: ScheduleReading[];
   datasets?: string[];
-  milestones?: ScheduleAssignment[];
   holiday?: boolean;
   assigned?: ScheduleAssignment;
   due?: ScheduleAssignment;
@@ -98,12 +96,12 @@ const modules: ScheduleModule[] = [
             "description": "No software. In small groups, critique published charts with a shared rubric: audience, message, data, encoding, honesty and what is left out. At least one chart is about license plate readers. This studio models Homework 1.",
             "readings": [
               {
-                "citation": "Druckman, J. N., Ellenbogen, K. M., Scheufele, D. A., & Yanovitzky, I. (2025). An Agenda for Science Communication Research and Practice. PNAS, 122(27), e2400932122. Selected sections on the purposes and challenges of science communication.",
+                "citation": "Druckman, J. N., Ellenbogen, K. M., Scheufele, D. A., & Yanovitzky, I. (2025). An Agenda for Science Communication Research and Practice. PNAS, 122(27), e2400932122.",
                 "url": "https://www.pnas.org/doi/epdf/10.1073/pnas.2400932122"
               },
               {
-                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 1: Introduction.",
-                "url": "https://clauswilke.com/dataviz/introduction.html"
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 1: Why Visualize? (video, 15:39).",
+                "url": "https://youtu.be/1GhZisgc6DI"
               }
             ],
             "optionalReadings": [
@@ -122,23 +120,7 @@ const modules: ScheduleModule[] = [
                 "url": "/assignments/lab01/",
                 "draft": 0
               }
-            ],
-            "milestones": [
-              {
-                "status": "assigned",
-                "titleShort": "Homework 1",
-                "title": "Visualization Critique",
-                "url": "/assignments/hw01/",
-                "draft": 0
-              }
-            ],
-            "assigned": {
-              "status": "assigned",
-              "titleShort": "Lab 1",
-              "title": "Critiquing Charts in the Wild",
-              "url": "/assignments/lab01/",
-              "draft": 0
-            }
+            ]
           }
         ]
       },
@@ -164,6 +146,10 @@ const modules: ScheduleModule[] = [
               {
                 "citation": "Munzner, T. Visualization Analysis and Design, Ch. 3: Why: Task Abstraction (video, 14:21).",
                 "url": "https://www.youtube.com/watch?v=pHljd-cgICY"
+              },
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 1: Introduction.",
+                "url": "https://clauswilke.com/dataviz/introduction.html"
               },
               {
                 "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 2: Visualizing Data: Mapping Data onto Aesthetics.",
@@ -203,21 +189,7 @@ const modules: ScheduleModule[] = [
             "datasets": [
               "UNC Flock extract (printed)",
               "NC data center extract (printed)"
-            ],
-            "assigned": {
-              "status": "assigned",
-              "titleShort": "Lab 2",
-              "title": "Drawing Data by Hand",
-              "url": "/assignments/lab02/",
-              "draft": 0
-            },
-            "due": {
-              "status": "due",
-              "titleShort": "Lab 1",
-              "title": "Critiquing Charts in the Wild",
-              "url": "/assignments/lab01/",
-              "draft": 0
-            }
+            ]
           }
         ]
       },
@@ -269,14 +241,7 @@ const modules: ScheduleModule[] = [
                 "url": "/activities/module1-week3/",
                 "draft": 0
               }
-            ],
-            "due": {
-              "status": "due",
-              "titleShort": "Lab 2",
-              "title": "Drawing Data by Hand",
-              "url": "/assignments/lab02/",
-              "draft": 0
-            }
+            ]
           },
           {
             "isoDate": "2027-01-28",
@@ -295,30 +260,7 @@ const modules: ScheduleModule[] = [
               "Superstore Sales",
               "unc-flock-queries-by-agency-month.csv",
               "unc-flock-networks.csv"
-            ],
-            "assigned": {
-              "status": "assigned",
-              "titleShort": "Lab 3",
-              "title": "Introduction to Tableau",
-              "url": "/assignments/lab03/",
-              "draft": 0
-            },
-            "milestones": [
-              {
-                "status": "due",
-                "titleShort": "Homework 1",
-                "title": "Visualization Critique",
-                "url": "/assignments/hw01/",
-                "draft": 0
-              }
-            ],
-            "due": {
-              "status": "due",
-              "titleShort": "Homework 1",
-              "title": "Visualization Critique",
-              "url": "/assignments/hw01/",
-              "draft": 0
-            }
+            ]
           }
         ]
       },
@@ -374,14 +316,7 @@ const modules: ScheduleModule[] = [
             ],
             "datasets": [
               "UNC Flock data README"
-            ],
-            "due": {
-              "status": "due",
-              "titleShort": "Lab 3",
-              "title": "Introduction to Tableau",
-              "url": "/assignments/lab03/",
-              "draft": 0
-            }
+            ]
           },
           {
             "isoDate": "2027-02-04",
@@ -399,15 +334,6 @@ const modules: ScheduleModule[] = [
             "datasets": [
               "Tufte chart CSVs",
               "NC data center sites"
-            ],
-            "milestones": [
-              {
-                "status": "assigned",
-                "titleShort": "Homework 2",
-                "title": "Visualization Redesign",
-                "url": "/assignments/hw02/",
-                "draft": 0
-              }
             ],
             "assigned": {
               "status": "assigned",
@@ -750,29 +676,6 @@ const modules: ScheduleModule[] = [
                 "url": "https://plotly.com/python/"
               }
             ],
-            "milestones": [
-              {
-                "status": "due",
-                "titleShort": "Homework 2",
-                "title": "Visualization Redesign",
-                "url": "/assignments/hw02/",
-                "draft": 0
-              },
-              {
-                "status": "assigned",
-                "titleShort": "Homework 3",
-                "title": "Quantitative Investigation",
-                "url": "/assignments/hw03/",
-                "draft": 0
-              }
-            ],
-            "due": {
-              "status": "due",
-              "titleShort": "Homework 2",
-              "title": "Visualization Redesign",
-              "url": "/assignments/hw02/",
-              "draft": 0
-            },
             "assigned": {
               "status": "assigned",
               "titleShort": "Homework 3",
@@ -845,15 +748,6 @@ const modules: ScheduleModule[] = [
                 "url": "https://clauswilke.com/dataviz/visualizing-uncertainty.html"
               }
             ],
-            "milestones": [
-              {
-                "status": "assigned",
-                "titleShort": "Final Project",
-                "title": "Audience-specific communication product integrating quantitative and qualitative evidence",
-                "url": "/assignments/project/",
-                "draft": 1
-              }
-            ],
             "assigned": {
               "status": "assigned",
               "titleShort": "Final Project",
@@ -872,14 +766,6 @@ const modules: ScheduleModule[] = [
               "ME Avg Temp.csv",
               "ME Precipitation.csv",
               "ME Sealevel Data.xlsx"
-            ],
-            "milestones": [
-              {
-                "status": "assigned",
-                "titleShort": "Project Proposal",
-                "title": "Question, audience, purpose and preliminary data sources",
-                "draft": 1
-              }
             ]
           }
         ]
@@ -922,29 +808,6 @@ const modules: ScheduleModule[] = [
                 "url": "https://www.researchgate.net/profile/Kathryn-Lanouette/publication/337550012_Scripts_and_Counterscripts_in_Community-Based_Data_Science_Participatory_Digital_Mapping_and_the_Pursuit_of_a_Third_Space/links/5de1bc73299bf10bc3314696/Scripts-and-Counterscripts-in-Community-Based-Data-Science-Participatory-Digital-Mapping-and-the-Pursuit-of-a-Third-Space.pdf"
               }
             ],
-            "milestones": [
-              {
-                "status": "due",
-                "titleShort": "Homework 3",
-                "title": "Quantitative Investigation",
-                "url": "/assignments/hw03/",
-                "draft": 0
-              },
-              {
-                "status": "assigned",
-                "titleShort": "Homework 4",
-                "title": "Qualitative Investigation",
-                "url": "/assignments/hw04/",
-                "draft": 0
-              }
-            ],
-            "due": {
-              "status": "due",
-              "titleShort": "Homework 3",
-              "title": "Quantitative Investigation",
-              "url": "/assignments/hw03/",
-              "draft": 0
-            },
             "assigned": {
               "status": "assigned",
               "titleShort": "Homework 4",
@@ -991,14 +854,6 @@ const modules: ScheduleModule[] = [
               {
                 "citation": "Gill, S. L. (2024). About Research – Qualitative Data Collection: Photo Elicitation. Journal of Human Lactation, 40(4).",
                 "url": "https://doi.org/10.1177/08903344241273863"
-              }
-            ],
-            "milestones": [
-              {
-                "status": "due",
-                "titleShort": "Project Proposal",
-                "title": "Question, audience, purpose and preliminary data sources",
-                "draft": 1
               }
             ]
           },
@@ -1072,29 +927,6 @@ const modules: ScheduleModule[] = [
                 "draft": 0
               }
             ],
-            "milestones": [
-              {
-                "status": "due",
-                "titleShort": "Homework 4",
-                "title": "Qualitative Investigation",
-                "url": "/assignments/hw04/",
-                "draft": 0
-              },
-              {
-                "status": "assigned",
-                "titleShort": "Homework 5",
-                "title": "Communication Strategy",
-                "url": "/assignments/hw05/",
-                "draft": 0
-              }
-            ],
-            "due": {
-              "status": "due",
-              "titleShort": "Homework 4",
-              "title": "Qualitative Investigation",
-              "url": "/assignments/hw04/",
-              "draft": 0
-            },
             "assigned": {
               "status": "assigned",
               "titleShort": "Homework 5",
@@ -1148,23 +980,7 @@ const modules: ScheduleModule[] = [
                 "url": "/resources/narrative-visualization",
                 "draft": 0
               }
-            ],
-            "milestones": [
-              {
-                "status": "due",
-                "titleShort": "Homework 5",
-                "title": "Communication Strategy",
-                "url": "/assignments/hw05/",
-                "draft": 0
-              }
-            ],
-            "due": {
-              "status": "due",
-              "titleShort": "Homework 5",
-              "title": "Communication Strategy",
-              "url": "/assignments/hw05/",
-              "draft": 0
-            }
+            ]
           },
           {
             "isoDate": "2027-04-15",
@@ -1226,15 +1042,6 @@ const modules: ScheduleModule[] = [
             "type": "presentation",
             "topic": "Final Project Presentations",
             "description": "Present an audience-specific, evidence-based communication product integrating quantitative and qualitative evidence. Explain key findings, design choices and limitations.",
-            "milestones": [
-              {
-                "status": "due",
-                "titleShort": "Final Project",
-                "title": "Audience-specific communication product integrating quantitative and qualitative evidence",
-                "url": "/assignments/project/",
-                "draft": 1
-              }
-            ],
             "due": {
               "status": "due",
               "titleShort": "Final Project",

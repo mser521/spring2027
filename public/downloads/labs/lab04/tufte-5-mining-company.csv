@@ -1,0 +1,16 @@
+year,measure,value_usd,value_source,notes
+1970,Operating revenues,3549385,labeled,
+1971,Operating revenues,4520362,labeled,
+1972,Operating revenues,4916444,labeled,
+1973,Operating revenues,6814503,labeled,
+1974,Operating revenues,7382599,labeled,
+1970,Net income (loss),-11014,labeled,"Printed as $(11,014), a loss, but drawn as a tall positive bar"
+1971,Net income (loss),397747,labeled,
+1972,Net income (loss),521943,labeled,
+1973,Net income (loss),1647001,labeled,
+1974,Net income (loss),1435102,labeled,
+1970,Exploration & development expenditures,351341,labeled,
+1971,Exploration & development expenditures,85149,labeled,
+1972,Exploration & development expenditures,75243,labeled,
+1973,Exploration & development expenditures,329421,labeled,
+1974,Exploration & development expenditures,1226007,labeled,

@@ -4,7 +4,7 @@ num: "2"
 date: "2027-01-21"
 assigned_date: "2027-01-21"
 type: "lab"
-due_date: "2027-01-26"
+due_date: "2027-01-27"
 draft: 0
 ---
 
@@ -20,9 +20,9 @@ You have not had the visual integrity lecture yet. That is intentional. Make the
 | Extract | What is on it | Your two audiences |
 | --- | --- | --- |
 | **UNC Flock searches** | Monthly searches of one UNC campus camera network, plus the 10 agencies that searched it most | The **campus newspaper**, and the **Board of Trustees** |
-| **NC data centers** | 10-15 North Carolina data center sites, with county, status (operating, under construction, or announced), announced investment, and reported power in megawatts | A **county commission** deciding whether to offer a tax incentive, and **residents** who live near a proposed site |
+| **NC data centers** | 15 North Carolina data center sites, with county, status (operating, under construction, announced, or withdrawn), announced investment, and reported power in megawatts | A **county commission** deciding whether to offer a tax incentive, and **residents** who live near a proposed site |
 
-The Flock extract comes from <a href="/downloads/data/unc-flock/unc-flock-queries-by-agency-month.csv" download>`unc-flock-queries-by-agency-month.csv`</a>, the table you abstracted on Tuesday.
+The Flock extract comes from <a href="/downloads/data/unc-flock/unc-flock-queries-by-agency-month.csv" download>`unc-flock-queries-by-agency-month.csv`</a>, the table you abstracted on Tuesday. The data center extract comes from <a href="/downloads/data/nc-data-centers/nc-data-center-sites.csv" download>`nc-data-center-sites.csv`</a>. If you miss class, print the [Flock extract](/downloads/labs/lab02/flock-extract-uncp.pdf) or the [data center extract](/downloads/labs/lab02/nc-data-centers-extract.pdf).
 
 ## Read Your Extract (about 10 minutes)
 Before drawing, write answers to these on the back of your extract:
@@ -63,7 +63,7 @@ Where the partner's message differs from your headline, write one sentence on wh
 
 {% no-number %}
 ## What to Turn In
-Photograph your three annotated sketches and your partner's notes, and submit them in Canvas by the start of class on Tuesday, January 26. **Bring the paper sketches to class on Tuesday.** We will use them in the lecture.
+Photograph your three annotated sketches and your partner's notes, and submit them in Canvas by 11:59 p.m. on Wednesday, January 27. **Bring the paper sketches to class on Tuesday, January 26.** We will use them in the lecture.
 
 {% no-number %}
 ## Evaluation Criteria

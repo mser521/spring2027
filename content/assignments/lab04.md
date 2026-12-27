@@ -4,8 +4,8 @@ num: "4"
 date: "2027-02-04"
 assigned_date: "2027-02-04"
 type: "lab"
-due_date: "2027-02-11"
-draft: 1
+due_date: "2027-02-10"
+draft: 0
 ---
 
 This lab has two parts. In Part 1, you correct a chart against a list of known problems, so there is a right answer. In Part 2, you start from a flawed chart, fix it, and then discover that a correct chart still requires choices. Different audiences need different charts, and more than one of them can be honest.
@@ -14,10 +14,11 @@ This lab has two parts. In Part 1, you correct a chart against a list of known p
 ## Materials
 The instructor will post these before class:
 
-* Five small CSV files, one for each Tufte chart below, with values transcribed from the original graphics. Values read off an image rather than from a source table are marked `estimated`.
-* A Tableau workbook with a deliberately flawed chart of North Carolina data center sites.
-* The NC data center site table used by that chart.
-* Audience cards, handed out in class.
+* Five small CSV files, one for each Tufte chart below, with values transcribed from the original graphics. Values read off an image rather than from a source table are marked `estimated`: <a href="/downloads/labs/lab04/tufte-1-facebook-likes.csv" download>option 1</a>, <a href="/downloads/labs/lab04/tufte-2-opec-yearly-quarterly.csv" download>option 2</a>, <a href="/downloads/labs/lab04/tufte-3-oil-barrels.csv" download>option 3</a>, <a href="/downloads/labs/lab04/tufte-4-fuel-economy.csv" download>option 4</a>, <a href="/downloads/labs/lab04/tufte-5-mining-company.csv" download>option 5</a>.
+* The [problem checklist](/downloads/labs/lab04/tufte-problem-checklist.pdf) for Part 1.
+* A Tableau workbook with a deliberately flawed chart of North Carolina data center sites ([image of the flawed chart](/downloads/labs/lab04/flawed-data-center-chart.png)).
+* The NC data center site table used by that chart: <a href="/downloads/data/nc-data-centers/nc-data-center-sites.csv" download>`nc-data-center-sites.csv`</a>, with county figures in <a href="/downloads/data/nc-data-centers/nc-county-context.csv" download>`nc-county-context.csv`</a>. Read the [README](/downloads/data/nc-data-centers/README.md) before you chart a column.
+* [Audience cards](/downloads/labs/lab04/audience-cards.pdf), handed out in class, and the [rationale template](/downloads/labs/lab04/rationale-template.pdf).
 
 {% no-number %}
 ## Part 1. Fix a Tufte Chart (about 35 minutes)
@@ -55,8 +56,8 @@ Pick one chart. Load its CSV into Tableau and rebuild the chart so that it fixes
 Open the flawed data center workbook. The chart has built-in mistakes, including:
 
 * Megawatt figures that measure different things (utility service capacity, IT load, and backup generators) on one axis as if they were comparable.
-* Operating, under-construction, and merely announced sites added into one total.
-* Alphabetical sorting, rainbow color, and a "6 GW" headline with no comparison.
+* Operating, under-construction, announced, and even withdrawn sites added into one total.
+* Alphabetical sorting, rainbow color, and a "4.4 GW" headline with no comparison.
 
 ## Fix the Chart
 Make a corrected version on a new sheet. Fix every mistake you can find, not only the three above. Keep a short list of what you changed.

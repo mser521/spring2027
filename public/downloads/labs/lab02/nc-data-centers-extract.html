@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Lab 2 data center extract</title><style>
+@page { size: letter; margin: 0.5in; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; color: #111; font-size: 10.5pt; line-height: 1.35; margin: 0; }
+h1 { font-size: 17pt; margin: 0 0 2pt; }
+h2 { font-size: 12pt; margin: 12pt 0 4pt; }
+.sub { color: #444; margin: 0 0 8pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; }
+th, td { border: 1px solid #999; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #e6e6e6; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.compact { font-size: 9pt; }
+table.compact th, table.compact td { padding: 2pt 4pt; }
+.notes { border-top: 2px solid #111; margin-top: 10pt; padding-top: 4pt; font-size: 9pt; }
+.notes li { margin-bottom: 2pt; }
+.write { border: 1px solid #999; min-height: 0.9in; margin: 3pt 0 8pt; }
+.write.tall { min-height: 1.6in; }
+.label { font-weight: bold; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25in; }
+.card { border: 2px dashed #555; padding: 0.2in; min-height: 4.6in; page-break-inside: avoid; }
+.card h2 { margin-top: 0; font-size: 15pt; }
+.card .role { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: #555; }
+.small { font-size: 9pt; color: #444; }
+</style></head><body>
+<h1>North Carolina data center sites</h1>
+<p class="sub">15 sites with public figures, as of December 2026. Lab 2 data extract.</p>
+<table class="compact"><colgroup><col style="width:27%"><col style="width:17%"><col style="width:11%"><col style="width:12%">
+<col style="width:11%"><col style="width:8%"><col style="width:14%"></colgroup>
+<tr><th>Site</th><th>Company</th><th>County</th><th>Status</th><th class="num">Announced investment</th>
+<th class="num">Reported MW</th><th>What the MW measures</th></tr><tr><td>Google Lenoir</td><td>Google</td><td>Caldwell</td><td>Operating</td><td class='num'>$600M</td><td class='num'></td><td></td></tr><tr><td>Apple Maiden</td><td>Apple</td><td>Catawba</td><td>Operating</td><td class='num'>$1.0B</td><td class='num'></td><td></td></tr><tr><td>WhiteFiber NC-1 (Madison)</td><td>WhiteFiber</td><td>Rockingham</td><td>Operating</td><td class='num'></td><td class='num'>40</td><td>IT load</td></tr><tr><td>Meta Forest City</td><td>Meta</td><td>Rutherford</td><td>Operating</td><td class='num'>$450M</td><td class='num'></td><td></td></tr><tr><td>Microsoft Catawba County campus</td><td>Microsoft</td><td>Catawba</td><td>Under construction</td><td class='num'>$1.0B</td><td class='num'></td><td></td></tr><tr><td>Duke University GPU Center</td><td>Duke University</td><td>Durham</td><td>Under construction</td><td class='num'>$23M</td><td class='num'>1.5</td><td>not stated</td></tr><tr><td>Digital Realty Charlotte (Moores Chapel Rd)</td><td>Digital Realty</td><td>Mecklenburg</td><td>Under construction</td><td class='num'></td><td class='num'>400</td><td>IT load</td></tr><tr><td>Amazon Richmond County campus</td><td>Amazon Web Services</td><td>Richmond</td><td>Under construction</td><td class='num'>$10.0B</td><td class='num'>1,600</td><td>backup generators</td></tr><tr><td>Eco TIP West (Moncure megasite)</td><td>Eco TIP West</td><td>Chatham</td><td>Announced</td><td class='num'></td><td class='num'>750</td><td>not stated</td></tr><tr><td>CyrusOne Lower Moncure Road, Phase 1</td><td>CyrusOne</td><td>Lee</td><td>Announced</td><td class='num'>$900M</td><td class='num'>90</td><td>IT load</td></tr><tr><td>Project Delta (Walnut Cove)</td><td>Engineered Land Solutions</td><td>Stokes</td><td>Announced</td><td class='num'></td><td class='num'></td><td></td></tr><tr><td>WhiteFiber NC-2/NC-3 (Yadkinville)</td><td>WhiteFiber</td><td>Yadkin</td><td>Announced</td><td class='num'></td><td class='num'>60</td><td>utility service</td></tr><tr><td>Kingsboro NetZero campus</td><td>Energy Storage Solutions</td><td>Edgecombe</td><td>Withdrawn</td><td class='num'>$19.2B</td><td class='num'>900</td><td>not stated</td></tr><tr><td>Tarboro Anaconda Road</td><td>Energy Storage Solutions</td><td>Edgecombe</td><td>Withdrawn</td><td class='num'>$6.4B</td><td class='num'>300</td><td>not stated</td></tr><tr><td>New Hill Digital Campus</td><td>Natelli Investments</td><td>Wake</td><td>Withdrawn</td><td class='num'></td><td class='num'>250</td><td>not stated</td></tr></table>
+<div class="notes"><b>Notes</b><ul>
+<li><b>One row</b> is one data center campus or announced project. This is not every data center in North Carolina. Public trackers count anywhere from 40 to 106 sites, depending on what they count as a site.</li>
+<li><b>Megawatts measure different things.</b> "Utility service" is the power the utility agreed to supply, "IT load" is the power the computers use, and "backup generators" is emergency capacity. These are not comparable on one scale. A blank means no figure was published.</li>
+<li><b>Status matters.</b> Announced projects may change size, move, or never be built, and withdrawn projects are cancelled. Adding them to operating sites counts plans as if they were facts.</li>
+<li><b>Investment</b> is the headline figure from the announcement, usually spread over many years. It is not what has been spent so far.</li>
+<li>Most sites do not disclose water use, so it is not on this sheet.</li>
+<li>Source: county records, state filings, company announcements, and news reports. Full table with sources: nc-data-center-sites.csv.</li>
+</ul></div>
+</body></html>

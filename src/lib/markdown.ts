@@ -139,6 +139,9 @@ export interface PostData {
   quicklink?: number;
   featured_quicklink?: number;
   featured_quicklink_order?: number;
+  quick_link?: number;
+  quick_link_title?: string;
+  quick_link_order?: number;
   quizzes?: string[];
   no_render?: number;
   hide_from_list?: number;

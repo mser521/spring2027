@@ -195,7 +195,11 @@ async function enrichTopicsWithMarkdown(baseTopics: BaseTopicsArray): Promise<To
     // Exclude if excluded is truthy (handles boolean true, number 1, etc.)
     return !a.excluded;
   });
-  const assignmentsWithAssignedDate = allAssignments.filter(a => a.assigned_date && a.hide_from_list !== 1);
+  // Only homework and projects get an "Assigned" entry; labs already appear as the meeting's activity.
+  const isAssignable = (type?: string) => type === 'homework' || !!type?.includes('project');
+  const assignmentsWithAssignedDate = allAssignments.filter(
+    a => a.assigned_date && a.hide_from_list !== 1 && isAssignable(a.type)
+  );
   const assignmentsWithDueDate = allAssignments.filter(a => a.due_date && a.hide_from_list !== 1);
   const quizzesWithDates = allQuizzes.filter(q => q.start_date);
   const examsWithDates = allExams.filter(e => e.due_date);

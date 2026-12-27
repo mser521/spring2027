@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Lab 2 Flock extract</title><style>
+@page { size: letter; margin: 0.5in; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; color: #111; font-size: 10.5pt; line-height: 1.35; margin: 0; }
+h1 { font-size: 17pt; margin: 0 0 2pt; }
+h2 { font-size: 12pt; margin: 12pt 0 4pt; }
+.sub { color: #444; margin: 0 0 8pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; }
+th, td { border: 1px solid #999; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #e6e6e6; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.compact { font-size: 9pt; }
+table.compact th, table.compact td { padding: 2pt 4pt; }
+.notes { border-top: 2px solid #111; margin-top: 10pt; padding-top: 4pt; font-size: 9pt; }
+.notes li { margin-bottom: 2pt; }
+.write { border: 1px solid #999; min-height: 0.9in; margin: 3pt 0 8pt; }
+.write.tall { min-height: 1.6in; }
+.label { font-weight: bold; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25in; }
+.card { border: 2px dashed #555; padding: 0.2in; min-height: 4.6in; page-break-inside: avoid; }
+.card h2 { margin-top: 0; font-size: 15pt; }
+.card .role { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: #555; }
+.small { font-size: 9pt; color: #444; }
+</style></head><body>
+<h1>Flock license plate reader searches: UNC Pembroke</h1>
+<p class="sub">Searches of the UNC Pembroke camera network by police agencies, by month.
+Audit window: 2026-04-24 to 2026-07-24. Lab 2 data extract.</p>
+
+<h2>Searches of the network, all agencies, by month</h2>
+<table><tr><th>Month</th><th class="num">Searches</th><th>Partial month?</th></tr><tr><td>2026-04*</td><td class='num'>110,255</td><td>yes</td></tr><tr><td>2026-05</td><td class='num'>515,090</td><td>no</td></tr><tr><td>2026-06</td><td class='num'>512,655</td><td>no</td></tr><tr><td>2026-07*</td><td class='num'>391,812</td><td>yes</td></tr></table>
+
+<h2>The 10 agencies that searched this network most</h2>
+<table><tr><th>Searching agency</th><th class='num'>2026-04*</th><th class='num'>2026-05</th><th class='num'>2026-06</th><th class='num'>2026-07*</th><th class="num">Total</th></tr><tr><td>Houston TX PD</td><td class='num'>13,415</td><td class='num'>67,542</td><td class='num'>73,070</td><td class='num'>56,135</td><td class='num'><b>210,162</b></td></tr><tr><td>Texas Department of Public Safety</td><td class='num'>2,349</td><td class='num'>12,949</td><td class='num'>15,082</td><td class='num'>11,557</td><td class='num'><b>41,937</b></td></tr><tr><td>Dallas TX PD</td><td class='num'>1,382</td><td class='num'>7,623</td><td class='num'>6,752</td><td class='num'>4,791</td><td class='num'><b>20,548</b></td></tr><tr><td>Coweta County GA SO</td><td class='num'>1,155</td><td class='num'>6,265</td><td class='num'>6,887</td><td class='num'>4,917</td><td class='num'><b>19,224</b></td></tr><tr><td>Hillsborough County FL SO</td><td class='num'>1,031</td><td class='num'>4,650</td><td class='num'>4,292</td><td class='num'>3,757</td><td class='num'><b>13,730</b></td></tr><tr><td>North Carolina State Bureau of Investigation (NCSBI)</td><td class='num'>639</td><td class='num'>4,851</td><td class='num'>4,412</td><td class='num'>3,050</td><td class='num'><b>12,952</b></td></tr><tr><td>Fort Worth TX PD</td><td class='num'>841</td><td class='num'>4,662</td><td class='num'>4,085</td><td class='num'>3,027</td><td class='num'><b>12,615</b></td></tr><tr><td>Kansas Highway Patrol</td><td class='num'>938</td><td class='num'>4,789</td><td class='num'>3,587</td><td class='num'>2,493</td><td class='num'><b>11,807</b></td></tr><tr><td>Bay County FL SO</td><td class='num'>662</td><td class='num'>3,230</td><td class='num'>4,375</td><td class='num'>3,457</td><td class='num'><b>11,724</b></td></tr><tr><td>Lake County IN SO</td><td class='num'>835</td><td class='num'>2,733</td><td class='num'>3,782</td><td class='num'>3,465</td><td class='num'><b>10,815</b></td></tr></table>
+
+<div class="notes"><b>Notes</b><ul>
+<li><b>One row of the source table</b> is one agency's searches of this campus network in one month. A search is a query by an officer, not a camera read, and searches cannot be linked to individual cameras.</li>
+<li><b>* Partial month.</b> The released records start on 2026-04-24 and end on 2026-07-24, so starred months cover only part of the month. A low number in a starred month is not a decline.</li>
+<li><b>Audit windows differ by campus.</b> Each UNC campus released a different date range, so do not compare or add campus totals without accounting for the window.</li>
+<li>In the full window, 3,480 different agencies ran 1,529,812 searches of this network. The 10 agencies above are a small slice.</li>
+<li>Source: Flock Safety network audit records released by UNC Pembroke, archived at https://archive.org/details/deflockilm-unc-pembroke-alpr-2026. Course file: unc-flock-queries-by-agency-month.csv.</li>
+</ul></div>
+</body></html>

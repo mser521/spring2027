@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Lab 4 problem checklist</title><style>
+@page { size: letter; margin: 0.5in; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; color: #111; font-size: 10.5pt; line-height: 1.35; margin: 0; }
+h1 { font-size: 17pt; margin: 0 0 2pt; }
+h2 { font-size: 12pt; margin: 12pt 0 4pt; }
+.sub { color: #444; margin: 0 0 8pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; }
+th, td { border: 1px solid #999; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #e6e6e6; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.compact { font-size: 9pt; }
+table.compact th, table.compact td { padding: 2pt 4pt; }
+.notes { border-top: 2px solid #111; margin-top: 10pt; padding-top: 4pt; font-size: 9pt; }
+.notes li { margin-bottom: 2pt; }
+.write { border: 1px solid #999; min-height: 0.9in; margin: 3pt 0 8pt; }
+.write.tall { min-height: 1.6in; }
+.label { font-weight: bold; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25in; }
+.card { border: 2px dashed #555; padding: 0.2in; min-height: 4.6in; page-break-inside: avoid; }
+.card h2 { margin-top: 0; font-size: 15pt; }
+.card .role { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: #555; }
+.small { font-size: 9pt; color: #444; }
+</style></head><body>
+<h1>Lab 4, Part 1: Problem checklist</h1>
+<p class="sub">Chart option: ______ &nbsp;&nbsp; Name(s): ______________________________________</p>
+<table>
+<tr><th style="width:18%">Problem</th><th style="width:30%">What it looks like</th><th style="width:22%">How to check your fix</th><th style="width:8%">Applies?</th><th>Your sentence: "The original ...; my version ..."</th></tr>
+<tr><td class="label">Lie factor</td><td>The size of the effect in the graphic does not match the size of the effect in the data.</td><td>(effect in graphic) / (effect in data) should be close to 1.</td><td></td><td></td></tr>
+<tr><td class="label">Truncated or broken scale</td><td>A bar's baseline is not zero, or the axis is cut.</td><td>Bars start at zero. A non-zero axis uses points or lines and is labeled.</td><td></td><td></td></tr>
+<tr><td class="label">Inconsistent intervals</td><td>Time steps change size partway along the axis.</td><td>Equal time spans take equal space, or the change is clearly marked.</td><td></td><td></td></tr>
+<tr><td class="label">Area or 3D encoding</td><td>Values are shown by area, volume, or depth.</td><td>Values are shown by position or length on a common scale.</td><td></td><td></td></tr>
+<tr><td class="label">Chartjunk</td><td>Decoration that carries no data: pictures, heavy gridlines, textures.</td><td>Every ink element is data, a label, or a needed reference.</td><td></td><td></td></tr>
+</table>
+<h2>Lie factor worksheet (if it applies)</h2>
+<p>Effect in the data = (second value - first value) / first value = ____________</p>
+<p>Effect in the graphic = (second length or area - first) / first = ____________</p>
+<p>Lie factor = effect in graphic / effect in data = ____________</p>
+<p class="small">Tufte's example: the fuel economy standard rises 53% (18 to 27.5 mpg), but the line representing it grows 783% (0.6 to 5.3 inches). Lie factor = 783 / 53, about 14.8.</p>
+<h2>Values marked "estimated"</h2>
+<p class="small">Some CSV values were read off the image because the chart does not print them. They are marked <b>estimated</b> in the <code>value_source</code> column. Say so in your caption if your chart depends on them.</p>
+</body></html>
