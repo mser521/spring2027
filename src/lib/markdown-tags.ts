@@ -5,6 +5,7 @@
  *   - {% collapsible %} / {% collapsible closed %}
  *   - {% expand-all %} / {% expand-all closed %}
  *   - {% no-copy %}
+ *   - {% readings YYYY-MM-DD %} (expanded in markdown-readings.ts into the MeetingReadings component)
  *   - {: .class #id } (Kramdown-style inline attribute lists)
  *
  * Frontmatter can also enable auto-collapsible headings:

@@ -22,7 +22,7 @@
 /* Dark mode variables */
 .dark {
   --primary: #b8e6fe;
-  --link: #0081B8;
+  --link: #5cc0ec;
   --accent: #b8e6fe;
   --background: #0a0a0a;
   --foreground: #ededed;
@@ -1908,19 +1908,19 @@ blockquote.practice,
   font-family: var(--font-lora), Georgia, serif;
 }
 
-.schedule-content a,
-.dark .schedule-content a,
+.schedule-content .schedule-link,
+.schedule-content .schedule-link:hover,
 .schedule-content a.schedule-reading-link,
+.schedule-content a.schedule-reading-link:hover,
+.dark .schedule-content .schedule-link,
+.dark .schedule-content .schedule-link:hover,
 .dark .schedule-content a.schedule-reading-link,
-.course-page a,
-.dark .course-page a {
-  color: var(--color-bulldog);
+.dark .schedule-content a.schedule-reading-link:hover {
+  color: var(--link);
 }
 
-.schedule-content a:hover,
-.dark .schedule-content a:hover,
-.schedule-content a.schedule-reading-link:hover,
-.dark .schedule-content a.schedule-reading-link:hover,
+.course-page a,
+.dark .course-page a,
 .course-page a:hover,
 .dark .course-page a:hover {
   color: var(--color-bulldog);
@@ -2043,6 +2043,7 @@ blockquote.practice,
 }
 
 .course-page .course-prose a {
+  color: var(--link);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;

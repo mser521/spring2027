@@ -5,6 +5,7 @@ due_date: "2027-03-30"
 num: "5"
 type: "lab"
 draft: 0
+hide_from_list: 1
 ---
 
 <style>

@@ -1,18 +1,18 @@
 ---
-title: "Communicating Environmental Evidence"
+title: "Communicating Evidence for Public Decisions"
 date: "2027-03-16"
 due_date: "2027-04-29"
 type: "final project"
 draft: 0
 ---
 
-For your final project, you will **develop an evidence-based communication product that helps a specific audience understand or make decisions about an environmental resilience issue**.
+For your final project, you will **develop an evidence-based communication product that helps a specific audience understand or make decisions about a local or policy issue**. Environmental resilience issues are a good fit, but they are not required.
 
 Rather than treating the final project as a separate burst of work at the end of the semester, the course is designed so that your Module 3, Module 4, and Module 5 homework assignments feed directly into this project—building your quantitative analysis, qualitative evidence, and communication strategy step by step.
 
 ## Possible Topics
 
-Choose an environmental resilience issue with accessible quantitative data and meaningful human or community context, such as:
+Choose a local or policy issue with accessible quantitative data and meaningful human or community context, such as:
 
 - Flooding and stormwater resilience
 - Wildfire preparedness and smoke exposure
@@ -20,6 +20,8 @@ Choose an environmental resilience issue with accessible quantitative data and m
 - Water quality, drought, or watershed health
 - Food insecurity and local food systems
 - Disaster recovery and community infrastructure
+- Surveillance technology and public records, such as license plate readers
+- Energy demand, data centers, and utility costs
 
 ## Deliverables
 
@@ -34,7 +36,7 @@ Your final submission brings together four integrated components:
 
 | # | Milestone | How It Connects |
 | --- | --- | --- |
-| 1 | **Explore potential questions and data sources** | Practice critiquing visual evidence ([HW 1](/assignments/hw01/)) and start noting environmental topics and datasets that interest you. |
+| 1 | **Explore potential questions and data sources** | Practice critiquing visual evidence ([HW 1](/assignments/hw01/)) and start noting topics and datasets that interest you. |
 | 2 | **Define the project and prepare the data** | Build reproducible Python wrangling skills ([HW 2](/assignments/hw02/)) and identify the core dataset(s) for your topic. |
 | 3 | **Conduct quantitative investigations** | Complete [HW 3: Quantitative Investigation](/assignments/hw03/) on your chosen topic and submit a brief project scope check-in. |
 | 4 | **Incorporate qualitative evidence** | Complete [HW 4: Qualitative Investigation](/assignments/hw04/) to gather, code, and visualize community or documentary context. |
@@ -45,4 +47,5 @@ Your final submission brings together four integrated components:
 - **Analytical rigor and reproducibility:** Transparent data provenance, sound quantitative methods, and honest treatment of uncertainty and limitations.
 - **Mixed-methods integration:** Meaningful synthesis of quantitative patterns with qualitative community or policy context.
 - **Audience-centered design:** Format, narrative flow, visual hierarchy, and accessibility choices clearly tailored to the target audience.
+- **Course questions:** The project states its purpose and audience, explains what assumptions shape the evidence, shows what the representations reveal or obscure, and is honest about what the communication can and cannot accomplish.
 - **Clarity and polish:** Well-crafted visualizations, clear writing, complete citations, and an engaging final presentation.

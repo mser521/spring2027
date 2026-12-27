@@ -1,0 +1,9 @@
+unc_network,campus,window_start,window_end,search_count,distinct_searching_agencies,source_url,notes
+UNCA,UNC Asheville,2026-03-01,2026-05-31,1280229,3472,https://archive.org/details/deflockilm-unc-asheville-alpr-2026,March-May Network Audit workbooks.
+APP,App State,2026-03-01,2026-05-31,1511722,3487,https://archive.org/details/deflockilm-appstate-alpr-2026,March-May Network Audit workbooks.
+NCAT,NC A&T,2026-03-01,2026-05-31,1390776,3487,https://archive.org/details/deflockilm-nc-at-alpr-2026,March-May Network Audit CSVs. Some search IDs repeat with the same agency and time; course rows keep the released row count.
+UNCC,UNC Charlotte,2026-03-01,2026-05-31,3322560,3805,https://archive.org/details/deflockilm-unc-charlotte-alpr-2026,"Complete half-month CSVs from September 4, 2026. The April 15-30 file stops at 1,048,575 rows and includes 452,574 blank rows, which were dropped. Search IDs are redacted."
+UNCP,UNC Pembroke,2026-04-24,2026-07-24,1529812,3480,https://archive.org/details/deflockilm-unc-pembroke-alpr-2026,"Four audit CSVs. 41 repeated search IDs with the same agency and time were dropped. Released files contain 1,529,853 rows."
+UNCCH,UNC-Chapel Hill,2026-08-25,2026-09-24,206411,2450,https://archive.org/details/deflockilm-uncch-alpr-2026,30-day Network Audit workbook.
+WSSU,Winston-Salem State,2026-05-30,2026-08-28,1430185,3457,https://archive.org/details/deflockilm-wssu-alpr-2026,"Native May CSV, June-July workbook, and July-August CSV. Some search IDs repeat with the same agency and time; course rows keep the released row count."
+WCU,Western Carolina,2026-04-01,2026-07-31,15,1,https://archive.org/details/deflockilm-wcu-alpr-2026,Three Network Audit CSVs covering April through July 2026.

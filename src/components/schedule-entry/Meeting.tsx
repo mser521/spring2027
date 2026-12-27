@@ -9,7 +9,7 @@ import { MeetingData, Assignment } from './types';
 import ActivitiesList from './ActivitiesList';
 import QuizzesList from './QuizzesList';
 import ScheduleIcon from './ScheduleIcons';
-import ReadingsList from './ReadingsList';
+import MeetingReadings from './MeetingReadings';
 import AssignmentsList from './AssignmentsList';
 
 // Re-export MeetingData for backwards compatibility
@@ -97,10 +97,6 @@ export default function Meeting({
     : meeting.date.startsWith('Tu')
       ? 'Tuesday'
       : meeting.date;
-
-  const readingDueLabel = meeting.date
-    .replace(/^Tu,/, 'Tue,')
-    .replace(/^Th,/, 'Thu,');
 
   // Use checklist hook only if enabled
   const checklist = useMeetingChecklist(meeting, meetingKey, {
@@ -291,7 +287,7 @@ export default function Meeting({
                     ) : (
                       <Link 
                         href={tutorialInfo.url || '#'} 
-                        className="transition-all duration-300 ease-in-out text-bulldog hover:underline"
+                        className="transition-all duration-300 ease-in-out schedule-link hover:underline"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {tutorialInfo.text}
@@ -324,26 +320,14 @@ export default function Meeting({
                         enableChecklist={enableChecklist}
                       />
                     )}
-                    {hasReadings && (
-                      <ReadingsList
-                        readings={meeting.readings || []}
-                        isOptional={false}
-                        title={`Required reading (complete before ${readingDueLabel})`}
-                        meetingKey={meetingKey}
-                        checklist={checklist}
-                        enableChecklist={enableChecklist}
-                      />
-                    )}
-                    {hasOptionalReadings && (
-                      <ReadingsList
-                        readings={meeting.optionalReadings || []}
-                        isOptional={true}
-                        title={`Optional reading (for ${readingDueLabel})`}
-                        meetingKey={meetingKey}
-                        checklist={checklist}
-                        enableChecklist={enableChecklist}
-                      />
-                    )}
+                    <MeetingReadings
+                      date={meeting.date}
+                      readings={meeting.readings}
+                      optionalReadings={meeting.optionalReadings}
+                      meetingKey={meetingKey}
+                      checklist={checklist}
+                      enableChecklist={enableChecklist}
+                    />
                     {meeting.assigned && !isTutorialOnlyMeeting && (
                       <AssignmentsList
                         assignments={meeting.assigned}

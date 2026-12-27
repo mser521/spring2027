@@ -14,9 +14,9 @@ date: "2027-01-12"
 
 ## Course Description
 
-This course explores how data can be used to investigate, understand and communicate environmental resilience issues. Through hands-on labs, case studies, readings and projects, students will develop skills in data visualization, computational data analysis, qualitative research and evidence-based communication.
+This course explores how data can be used to investigate, understand and communicate public issues. We will emphasize data that informs policy and local decision-making, including data about environmental resilience, public safety and surveillance, and energy and infrastructure. Through hands-on labs, case studies, readings and projects, students will develop skills in data visualization, computational data analysis, qualitative research and evidence-based communication.
 
-Students will critically examine how decisions about data collection, analysis and representation shape our understanding of complex problems. Throughout the semester, students will apply these principles to develop effective, accurate and accessible communication products for different audiences.
+Students will critically examine how decisions about data collection, analysis and representation shape our understanding of complex problems. Throughout the semester, students will return to five questions: why these data are collected and communicated; who needs the information; what assumptions shape the evidence; what a representation reveals or obscures; and what the communication can accomplish, including its limitations.
 
 ## Course Materials
 
@@ -36,7 +36,7 @@ By the end of the course, students will be able to:
 - Critically evaluate data sources, quality, provenance and underlying assumptions.
 - Select and design visual representations appropriate to different data types, analytical questions and audiences.
 - Use Python to prepare, transform, analyze and visualize data through reproducible workflows.
-- Apply quantitative and qualitative analytical methods to investigate environmental resilience issues.
+- Apply quantitative and qualitative analytical methods to investigate data-informed public issues, such as environmental resilience.
 - Interpret and communicate analytical findings, including their limitations and uncertainties.
 - Develop audience-appropriate communication strategies and refine communication products through feedback.
 
@@ -44,11 +44,11 @@ By the end of the course, students will be able to:
 
 | Module | Weeks |
 | --- | --- |
-| Data Literacy and Visual Exploration | 4 |
-| Data Wrangling with Python | 3 |
-| Applied Quantitative Data Analysis | 2 |
-| Qualitative Data Analysis | 2 |
-| Visual Communication and Storytelling | 3 |
+| [Science, Data Literacy and Visual Exploration](/#module-1) | 4 |
+| [Data Wrangling with Python](/#module-2) | 3 |
+| [Applied Quantitative Data Analysis](/#module-3) | 2 |
+| [Qualitative Data Analysis](/#module-4) | 2 |
+| [Visual Communication and Storytelling](/#module-5) | 3 |
 
 Tuesday classes will typically involve lectures, reading discussions and collaborative activities. Thursday classes will focus on hands-on labs, analytical exercises and design workshops. Please see the [course schedule](./) for the full weekly calendar.
 
@@ -92,7 +92,7 @@ Several assignments will contribute directly to the final project.
 
 ### Final Project (30%)
 
-Students will investigate an environmental resilience issue and develop an evidence-based communication product tailored to a specific audience.
+Students will investigate a local or policy issue using data, such as an environmental resilience issue, and develop an evidence-based communication product tailored to a specific audience.
 
 The project will integrate quantitative and qualitative evidence, appropriate analytical techniques, effective visual representations and intentional communication strategies. Students will document their analytical process, solicit feedback, revise their communication product and present their findings at the conclusion of the semester.
 

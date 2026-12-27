@@ -88,6 +88,48 @@ const MODULE_THEMES = [
   },
 ] as const;
 
+/**
+ * Scroll to an element and keep it aligned while the page settles: hydration
+ * re-expands saved weeks and web fonts load after the browser's native anchor
+ * jump, which pushes the target down. Stops once the target holds still, after
+ * a timeout, or as soon as the user scrolls.
+ */
+function scrollToWhenSettled(id: string) {
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+  };
+  const userEvents = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const;
+  userEvents.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+  const cleanup = () => userEvents.forEach((type) => window.removeEventListener(type, stop));
+
+  let fontsReady = !document.fonts;
+  document.fonts?.ready.then(() => {
+    fontsReady = true;
+  });
+
+  const startedAt = performance.now();
+  let lastTop = Number.NaN;
+  let stableFrames = 0;
+
+  const tick = () => {
+    const target = document.getElementById(id);
+    if (stopped || !target) return cleanup();
+    const top = target.getBoundingClientRect().top + window.scrollY;
+    if (top !== lastTop) {
+      target.scrollIntoView({ block: 'start' });
+      lastTop = top;
+      stableFrames = 0;
+    } else {
+      stableFrames += 1;
+    }
+    const settled = fontsReady && stableFrames >= 15;
+    if (settled || performance.now() - startedAt > 3000) return cleanup();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 export default function ScheduleContent({ topics, assignments }: ScheduleContentProps) {
   const [weekStates, setWeekStates] = useState<Record<string, boolean>>({});
 
@@ -214,17 +256,16 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
     if (!isHoliday) {
       setWeekState(weekKeyFor(week), true);
     }
-    requestAnimationFrame(() => {
-      document.getElementById(week.id)?.scrollIntoView({ block: 'start' });
-    });
+    scrollToWhenSettled(week.id);
   };
 
   useEffect(() => {
     const openFromHash = () => {
-      const hash = window.location.hash.slice(1);
+      const hash = decodeURIComponent(window.location.hash.slice(1));
       if (!hash) return;
       const match = allWeeks.find(({ week }) => week.id === hash);
       if (match) goToWeek(match.week);
+      else scrollToWhenSettled(hash);
     };
     const handleOpenWeek = (event: Event) => {
       const weekId = (event as CustomEvent<string>).detail;
@@ -262,52 +303,51 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
                   <button
                     type="button"
                     onClick={() => goToWeek(featuredWeek)}
-                    className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg bg-[#196acc] px-3 py-2 text-left text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1458ad] dark:bg-[#4686d3] dark:hover:bg-[#3775c2]"
+                    className="flex min-h-13 w-full cursor-pointer items-center gap-3 rounded-[0.5rem] bg-[#002855] px-4 py-3 text-left text-[15px] font-bold text-white shadow-sm transition-colors hover:bg-[#003d7a] dark:bg-[#8fb4ea] dark:text-[#0d1620] dark:hover:bg-[#a9c6ef]"
                   >
-                    <ScheduleIcon name="calendar" size={16} className="shrink-0" />
+                    <ScheduleIcon name="calendar" size={18} className="shrink-0" />
                     <span className="flex-1">{jumpWeekLabel}</span>
-                    {featuredWeek.dateRange && (
-                      <span className="rounded-md bg-white/15 px-2 py-0.5 text-xs font-bold text-white">
-                        {featuredWeek.dateRange}
-                      </span>
-                    )}
+                    <ScheduleIcon name="arrowDown" size={16} className="shrink-0" />
                   </button>
+                  {featuredWeek.dateRange && (
+                    <div className="mt-2 text-center text-[15px] text-muted">{featuredWeek.dateRange}</div>
+                  )}
                 </li>
               )}
-              {topics.map((topic, index) => {
-                const theme = MODULE_THEMES[index % MODULE_THEMES.length];
-                return (
+              {topics.map((topic, index) => (
                 <li key={topic.id}>
                   <a
                     href={`#module-${topic.id}`}
-                    className={`flex min-h-11 items-center gap-2.5 rounded-lg px-2 text-sm font-bold hover:bg-blue-tint ${
-                      featuredModuleIndex === index ? 'bg-blue-wash text-bulldog' : 'text-muted'
+                    className={`flex min-h-12 items-center gap-3 px-2 py-1.5 text-[15px] font-bold leading-snug text-bulldog transition-colors hover:bg-blue-wash ${
+                      featuredModuleIndex === index ? 'bg-blue-wash' : ''
                     }`}
                   >
-                    <span className={`rounded-md px-2 py-1 text-xs font-bold ${theme.badge}`}>
+                    <span className="inline-flex h-8 w-9 shrink-0 items-center justify-center bg-[#e1ecf9] text-xs font-bold tabular-nums text-[#3a4a5a] dark:bg-[#132944] dark:text-[#b7c4d1]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     {topic.short || topic.title}
                   </a>
                 </li>
-                );
-              })}
+              ))}
             </ul>
             <div className="mt-3 border-t border-line pt-3">
               <button
                 type="button"
                 onClick={handleToggleAll}
-                className="flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 text-sm font-bold text-bulldog transition-colors hover:bg-blue-tint dark:bg-[#12202e]"
+                className="flex min-h-12 w-full cursor-pointer items-center justify-start gap-2.5 border border-line bg-white px-2.5 text-left text-[15px] font-bold text-bulldog transition-colors hover:bg-blue-wash dark:bg-[#12202e]"
               >
-                <span className="relative flex h-4 w-4 flex-col items-center justify-center">
-                  <i
-                    aria-hidden="true"
-                    className={`fa-solid text-[0.7rem] leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-down' : 'fa-chevron-up'}`}
-                  />
-                  <i
-                    aria-hidden="true"
-                    className={`fa-solid -mt-0.5 text-[0.7rem] leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-up' : 'fa-chevron-down'}`}
-                  />
+                <span
+                  aria-hidden="true"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-white dark:bg-[#12202e]"
+                >
+                  <span className="relative flex h-4 w-4 flex-col items-center justify-center">
+                    <i
+                      className={`fa-solid text-[0.7rem] leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-down' : 'fa-chevron-up'}`}
+                    />
+                    <i
+                      className={`fa-solid -mt-0.5 text-[0.7rem] leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-up' : 'fa-chevron-down'}`}
+                    />
+                  </span>
                 </span>
                 {isExpandedAll ? 'Collapse all weeks' : 'Expand all weeks'}
               </button>

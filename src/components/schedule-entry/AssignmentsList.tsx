@@ -84,7 +84,7 @@ export default function AssignmentsList({
         displayText = (
           <Link 
             href={assignment.url || '#'} 
-            className="text-sm font-semibold text-bulldog hover:underline" 
+            className="text-sm font-semibold schedule-link hover:underline" 
             onClick={(e) => e.stopPropagation()}
           >
             {tutorialLabel}: {assignment.title}
@@ -100,7 +100,7 @@ export default function AssignmentsList({
           <>
             <Link 
               href={assignment.url || '#'} 
-              className="text-sm font-semibold text-bulldog hover:underline" 
+              className="text-sm font-semibold schedule-link hover:underline" 
               onClick={(e) => e.stopPropagation()}
             >
               {assignment.titleShort}

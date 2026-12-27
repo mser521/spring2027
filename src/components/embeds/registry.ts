@@ -4,6 +4,7 @@ import MergeCommitDiagram from '@/components/git-diagrams/MergeCommitDiagram';
 import RebaseDiagram from '@/components/git-diagrams/RebaseDiagram';
 import QuizButtons from './QuizButtons';
 import FullStackFlowDiagram from '@/components/full-stack/FullStackFlowDiagram';
+import MeetingReadings from '@/components/schedule-entry/MeetingReadings';
 
 /**
  * React components that markdown can embed with a placeholder element:
@@ -17,4 +18,5 @@ export const EMBED_COMPONENTS: Record<string, ComponentType<any>> = {
   RebaseDiagram,
   QuizButtons,
   FullStackFlowDiagram,
+  MeetingReadings,
 };

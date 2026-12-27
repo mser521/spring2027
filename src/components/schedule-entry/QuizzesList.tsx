@@ -98,7 +98,7 @@ function QuizItem({
                 e.stopPropagation();
                 onOpen(quiz.slug);
               }}
-              className={`text-left text-sm font-semibold text-bulldog hover:underline ${isChecked ? '!line-through opacity-60' : ''}`}
+              className={`text-left text-sm font-semibold schedule-link hover:underline ${isChecked ? '!line-through opacity-60' : ''}`}
             >
               {quiz.title}
             </button>
@@ -162,7 +162,7 @@ export default function QuizzesList({
                 href={quiz.url} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="text-sm font-semibold text-bulldog hover:underline"
+                className="text-sm font-semibold schedule-link hover:underline"
                 onClick={(e) => e.stopPropagation()}
               >
                 {quiz.quizName}
@@ -170,7 +170,7 @@ export default function QuizzesList({
             ) : (
               <Link 
                 href={quiz.url} 
-                className="text-sm font-semibold text-bulldog hover:underline"
+                className="text-sm font-semibold schedule-link hover:underline"
                 onClick={(e) => e.stopPropagation()}
               >
                 {quiz.quizName}

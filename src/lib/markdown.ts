@@ -9,6 +9,7 @@ import smartypants from 'remark-smartypants';
 import { preprocessCheckboxes, postprocessCheckboxes } from './markdown-checkboxes';
 import { preprocessMarkdownTags, parseCollapsibleHeadingsOption, injectAutoCollapsibleMarkers } from './markdown-tags';
 import { prefixRootRelativeUrls } from './base-path';
+import { expandReadingsTags } from './markdown-readings';
 
 const postsDirectory = path.join(process.cwd(), 'content');
 const quizzesDirectory = path.join(process.cwd(), 'content', 'quizzes');
@@ -185,6 +186,8 @@ export async function getPostData(id: string, subdirectory?: string): Promise<Po
   // Jekyll/Kramdown accepted pipe rows without one; insert the delimiter when missing.
   // Also, if a table starts with a delimiter and no header, add an empty header row.
   let markdownContent = ensureGfmTables(matterResult.content);
+
+  markdownContent = expandReadingsTags(markdownContent);
 
   // Pre-process custom markdown tags (e.g. {% no-copy %}, {% collapsible %})
   // This rewrites them into HTML comments that the HTML post-processors understand

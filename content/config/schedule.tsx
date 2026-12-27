@@ -5,6 +5,7 @@
 type ScheduleActivity = {
   title: string;
   url?: string;
+  colabUrl?: string;
   draft?: number;
 };
 
@@ -58,14 +59,14 @@ type ScheduleModule = {
 const modules: ScheduleModule[] = [
   {
     "id": 1,
-    "title": "Data Literacy and Visual Exploration",
-    "short": "Data literacy",
-    "description": "Understand how data structures, analytical questions and visual encodings shape what we can see, interpret and communicate.",
+    "title": "Science, Data Literacy and Visual Exploration",
+    "short": "Science & data literacy",
+    "description": "Connect scientific knowledge, public communication, data literacy and visual reasoning. Examine why evidence is collected and shared, who it is for, and how representations shape interpretation and decisions.",
     "weeks": [
       {
         "id": "week-01",
         "number": 1,
-        "title": "Why Visualize Data?",
+        "title": "Why Communicate Science and Data?",
         "dateRange": "Jan 12–14",
         "startDate": "2027-01-12",
         "endDate": "2027-01-14",
@@ -74,21 +75,11 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-01-12",
             "date": "Tu, Jan 12",
             "type": "lecture",
-            "topic": "Course introduction and the purposes of visualization",
-            "description": "Distinguish visual exploration from explanation. Consider what environmental data visualizations can reveal, conceal and communicate.",
-            "readings": [
-              {
-                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 1: Introduction.",
-                "url": "https://clauswilke.com/dataviz/introduction.html"
-              },
-              {
-                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 5: Directory of Visualizations (browse as a reference).",
-                "url": "https://clauswilke.com/dataviz/directory-of-visualizations.html"
-              }
-            ],
+            "topic": "Why communicate science and data",
+            "description": "Introductions and the syllabus. A warm-up shows one low-stakes dataset framed two ways and asks what changed and who chose it. The course's main idea: a chart is an argument made for an audience. No reading is due.",
             "activities": [
               {
-                "title": "Week 1 Lecture & Activity Guide: Why Visualize Data?",
+                "title": "Week 1 Lecture & Activity Guide: Why Communicate Science and Data?",
                 "url": "/activities/module1-week1/",
                 "draft": 0
               },
@@ -96,11 +87,6 @@ const modules: ScheduleModule[] = [
                 "title": "Syllabus",
                 "url": "/syllabus/",
                 "draft": 0
-              },
-              {
-                "title": "AI Policy Activity",
-                "url": "/activities/ai-policy/",
-                "draft": 1
               }
             ]
           },
@@ -108,24 +94,51 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-01-14",
             "date": "Th, Jan 14",
             "type": "lab",
-            "topic": "Lab 1: Introduction to Tableau",
-            "description": "Sketch alternative representations by hand, then use Tableau to explore a prepared climate dataset. Build basic bar, line and scatter charts; discuss what each makes visible.",
-            "activities": [
+            "topic": "Lab 1: Critiquing charts in the wild",
+            "description": "No software. In small groups, critique published charts with a shared rubric: audience, message, data, encoding, honesty and what is left out. At least one chart is about license plate readers. This studio models Homework 1.",
+            "readings": [
               {
-                "title": "Hand-Drawn Charts Activity",
-                "url": "/activities/vis01",
-                "draft": 0
+                "citation": "Druckman, J. N., Ellenbogen, K. M., Scheufele, D. A., & Yanovitzky, I. (2025). An Agenda for Science Communication Research and Practice. PNAS, 122(27), e2400932122. Selected sections on the purposes and challenges of science communication.",
+                "url": "https://www.pnas.org/doi/epdf/10.1073/pnas.2400932122"
               },
               {
-                "title": "Existing Tableau tutorial (adapt for climate data)",
-                "url": "/assignments/lab02/",
-                "draft": 1
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 1: Introduction.",
+                "url": "https://clauswilke.com/dataviz/introduction.html"
               }
             ],
-            "datasets": [
-              "ME Avg Temp.csv",
-              "ME Precipitation.csv"
-            ]
+            "optionalReadings": [
+              {
+                "citation": "Thomas, G., & Durant, J. (1987). Why Should We Promote the Public Understanding of Science?",
+                "url": "https://ocw.mit.edu/courses/sts-014-principles-and-practice-of-science-communication-spring-2006/9a2dfa5e9d69b2c0bd06b38606827f1c_durant_promote.pdf"
+              },
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 5: Directory of Visualizations (chart reference).",
+                "url": "https://clauswilke.com/dataviz/directory-of-visualizations.html"
+              }
+            ],
+            "activities": [
+              {
+                "title": "Lab 1: Critiquing Charts in the Wild",
+                "url": "/assignments/lab01/",
+                "draft": 0
+              }
+            ],
+            "milestones": [
+              {
+                "status": "assigned",
+                "titleShort": "Homework 1",
+                "title": "Visualization Critique",
+                "url": "/assignments/hw01/",
+                "draft": 0
+              }
+            ],
+            "assigned": {
+              "status": "assigned",
+              "titleShort": "Lab 1",
+              "title": "Critiquing Charts in the Wild",
+              "url": "/assignments/lab01/",
+              "draft": 0
+            }
           }
         ]
       },
@@ -141,8 +154,8 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-01-19",
             "date": "Tu, Jan 19",
             "type": "lecture",
-            "topic": "What–Why–How: data, tasks and visual representations",
-            "description": "Introduce data abstraction, variable types, schemas and analytical tasks. Connect the structure of a dataset and the question being asked to possible visual encodings.",
+            "topic": "What–Why–How: data, tasks, audiences and visual representations",
+            "description": "Introduce data abstraction, variable types, schemas and analytical tasks. Distinguish analytical tasks from broader communication goals. In pairs, abstract an excerpt of the UNC Flock monthly search table: what one row stands for, what each column is, and which questions the table can and cannot answer.",
             "readings": [
               {
                 "citation": "Munzner, T. Visualization Analysis and Design, Ch. 2: What: Data Abstraction (video, 27:34).",
@@ -170,40 +183,48 @@ const modules: ScheduleModule[] = [
                 "draft": 0
               }
             ],
-            "milestones": [
-              {
-                "status": "assigned",
-                "titleShort": "Homework 1",
-                "title": "Visualization Critique",
-                "url": "/assignments/hw01/",
-                "draft": 0
-              }
-            ],
-            "assigned": {
-              "status": "assigned",
-              "titleShort": "Homework 1",
-              "title": "Visualization Critique",
-              "url": "/assignments/hw01/",
-              "draft": 0
-            }
+            "datasets": [
+              "unc-flock-queries-by-agency-month.csv (printed excerpt)"
+            ]
           },
           {
             "isoDate": "2027-01-21",
             "date": "Th, Jan 21",
             "type": "lab",
-            "topic": "Lab 2: Visual exploration and chart selection",
-            "description": "Use prepared Portland, Maine temperature and precipitation data to answer questions about variation, seasonality and relationships. Compare chart types, filters and visual encodings.",
+            "topic": "Lab 2: Drawing data by hand",
+            "description": "Paper and markers only. Choose a printed extract of the UNC Flock search data or the NC data center data. Sketch three different charts for two audiences, and annotate what each sketch emphasizes and what it hides. Tuesday's lecture uses these sketches as cases.",
+            "activities": [
+              {
+                "title": "Lab 2: Drawing Data by Hand",
+                "url": "/assignments/lab02/",
+                "draft": 0
+              }
+            ],
             "datasets": [
-              "ME Avg Temp.csv",
-              "ME Precipitation.csv"
-            ]
+              "UNC Flock extract (printed)",
+              "NC data center extract (printed)"
+            ],
+            "assigned": {
+              "status": "assigned",
+              "titleShort": "Lab 2",
+              "title": "Drawing Data by Hand",
+              "url": "/assignments/lab02/",
+              "draft": 0
+            },
+            "due": {
+              "status": "due",
+              "titleShort": "Lab 1",
+              "title": "Critiquing Charts in the Wild",
+              "url": "/assignments/lab01/",
+              "draft": 0
+            }
           }
         ]
       },
       {
         "id": "week-03",
         "number": 3,
-        "title": "Designing Effective Visualizations",
+        "title": "Visual Integrity, Trust and Persuasion",
         "dateRange": "Jan 26–28",
         "startDate": "2027-01-26",
         "endDate": "2027-01-28",
@@ -212,27 +233,31 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-01-26",
             "date": "Tu, Jan 26",
             "type": "lecture",
-            "topic": "Visual encoding, perception and graphical integrity",
-            "description": "Examine position, length, area, color, scale and accessibility. Evaluate whether visual choices support accurate interpretation.",
+            "topic": "Visual integrity, trust and persuasion",
+            "description": "Examine marks, channels, perception, scales, color and accessibility. Consider framing, trust, persuasion and politicization, including how an accurate chart can still mislead. Use Thursday's hand-drawn sketches as cases, and Tufte's classic examples to name the integrity failures: lie factor, broken scales, uneven intervals and area or 3D encoding.",
             "readings": [
+              {
+                "citation": "Lupia, A. (2013). Communicating Science in Politicized Environments. PNAS, 110(Suppl. 3), 14048–14054. Selected sections on trust, attention and persuasion.",
+                "url": "https://doi.org/10.1073/pnas.1212726110"
+              },
               {
                 "citation": "Munzner, T. Visualization Analysis and Design, Ch. 5: Marks & Channels I (video, 12:36).",
                 "url": "https://www.youtube.com/watch?v=xplSAMwlTmY"
               },
               {
-                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 5: Marks & Channels II (video, 16:53).",
-                "url": "https://www.youtube.com/watch?v=xP1J_FKx9JM"
-              },
-              {
                 "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 3: Coordinate Systems and Axes.",
                 "url": "https://clauswilke.com/dataviz/coordinate-systems-axes.html"
-              },
-              {
-                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 4: Color Scales.",
-                "url": "https://clauswilke.com/dataviz/color-basics.html"
               }
             ],
             "optionalReadings": [
+              {
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 5: Marks & Channels II (video, 16:53; technical reference).",
+                "url": "https://www.youtube.com/watch?v=xP1J_FKx9JM"
+              },
+              {
+                "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 4: Color Scales (technical reference).",
+                "url": "https://clauswilke.com/dataviz/color-basics.html"
+              },
               {
                 "citation": "Healey, C. G. Perception in Visualization.",
                 "url": "https://www.csc2.ncsu.edu/faculty/healey/PP/"
@@ -240,23 +265,44 @@ const modules: ScheduleModule[] = [
             ],
             "activities": [
               {
-                "title": "Week 3 Lecture & Activity Guide: Designing Effective Visualizations",
+                "title": "Week 3 Lecture & Activity Guide: Visual Integrity, Trust and Persuasion",
                 "url": "/activities/module1-week3/",
                 "draft": 0
-              },
-              {
-                "title": "Chart Redesign Activity",
-                "url": "/activities/vis02",
-                "draft": 0
               }
-            ]
+            ],
+            "due": {
+              "status": "due",
+              "titleShort": "Lab 2",
+              "title": "Drawing Data by Hand",
+              "url": "/assignments/lab02/",
+              "draft": 0
+            }
           },
           {
             "isoDate": "2027-01-28",
             "date": "Th, Jan 28",
             "type": "lab",
-            "topic": "Lab 3: Chart critique and redesign",
-            "description": "Critique public-facing environmental visualizations. Redesign the same evidence using different encodings, scales, annotations and color choices; compare interpretive trade-offs.",
+            "topic": "Lab 3: Introduction to Tableau",
+            "description": "First half: core Tableau moves with the Superstore sample data, including connecting data, dimensions and measures, bar and line charts, sorting, filtering and color. Second half, \"You try with Flock\": repeat the same moves on the UNC Flock monthly search table and rebuild one chart idea from your sketches.",
+            "activities": [
+              {
+                "title": "Lab 3: Introduction to Tableau",
+                "url": "/assignments/lab03/",
+                "draft": 0
+              }
+            ],
+            "datasets": [
+              "Superstore Sales",
+              "unc-flock-queries-by-agency-month.csv",
+              "unc-flock-networks.csv"
+            ],
+            "assigned": {
+              "status": "assigned",
+              "titleShort": "Lab 3",
+              "title": "Introduction to Tableau",
+              "url": "/assignments/lab03/",
+              "draft": 0
+            },
             "milestones": [
               {
                 "status": "due",
@@ -279,7 +325,7 @@ const modules: ScheduleModule[] = [
       {
         "id": "week-04",
         "number": 4,
-        "title": "Interactive Visual Exploration",
+        "title": "Critical Data Studies",
         "dateRange": "Feb 2–4",
         "startDate": "2027-02-02",
         "endDate": "2027-02-04",
@@ -288,17 +334,9 @@ const modules: ScheduleModule[] = [
             "isoDate": "2027-02-02",
             "date": "Tu, Feb 2",
             "type": "lecture",
-            "topic": "Interactivity, aggregation and data granularity",
-            "description": "Investigate how filtering, grouping and aggregation affect an analytical result. Discuss how data collection, classification, provenance and granularity constrain visualization.",
+            "topic": "Critical data studies: what counts as data",
+            "description": "Open with a Homework 1 share-out. Then ask what counts as data, who decided the categories, and what is missing. Use the UNC Flock data notes as the case: audit windows that differ by campus, a file cut off at Excel's row limit, redacted search IDs, crowd-sourced camera locations, and searches that cannot be linked to cameras.",
             "readings": [
-              {
-                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 11: Interactive Views (video, 25:39).",
-                "url": "https://www.youtube.com/watch?v=dHSYXZMY96s"
-              },
-              {
-                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 13: Reduce: Aggregation & Filtering (video, 24:40).",
-                "url": "https://www.youtube.com/watch?v=3KjGpVo6JDU"
-              },
               {
                 "citation": "Gitelman, L., & Jackson, V. (2013). Introduction: Raw Data Is an Oxymoron. MIT Press.",
                 "url": "https://dsl.lsu.edu/nehtextualdata/wp-content/uploads/2017/11/RawData.pdf"
@@ -306,13 +344,25 @@ const modules: ScheduleModule[] = [
             ],
             "optionalReadings": [
               {
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 11: Interactive Views (video, 25:39; technical reference).",
+                "url": "https://www.youtube.com/watch?v=dHSYXZMY96s"
+              },
+              {
+                "citation": "Munzner, T. Visualization Analysis and Design, Ch. 13: Reduce: Aggregation & Filtering (video, 24:40; technical reference).",
+                "url": "https://www.youtube.com/watch?v=3KjGpVo6JDU"
+              },
+              {
+                "citation": "D'Ignazio, C., & Klein, L. (2020). Data Feminism, Ch. 6: The Numbers Don't Speak for Themselves (short selected excerpt; optional bridge).",
+                "url": "https://direct.mit.edu/books/book/4660/chapter/213291/The-Numbers-Don-t-Speak-for-Themselves"
+              },
+              {
                 "citation": "Kitchin, R. (2014). The Data Revolution, Ch. 1: Conceptualising Data.",
                 "url": "https://drive.google.com/file/d/1WkUeYB0mpsoURsy3B8RIYXzG5kqNl1Z2/view?usp=sharing"
               }
             ],
             "activities": [
               {
-                "title": "Week 4 Lecture & Activity Guide: Interactive Visual Exploration",
+                "title": "Week 4 Lecture & Activity Guide: Critical Data Studies",
                 "url": "/activities/module1-week4/",
                 "draft": 0
               },
@@ -321,25 +371,34 @@ const modules: ScheduleModule[] = [
                 "url": "/activities/data01",
                 "draft": 0
               }
-            ]
+            ],
+            "datasets": [
+              "UNC Flock data README"
+            ],
+            "due": {
+              "status": "due",
+              "titleShort": "Lab 3",
+              "title": "Introduction to Tableau",
+              "url": "/assignments/lab03/",
+              "draft": 0
+            }
           },
           {
             "isoDate": "2027-02-04",
             "date": "Th, Feb 4",
             "type": "lab",
-            "topic": "Lab 4: Tableau dashboards and data organization",
-            "description": "Construct an interactive dashboard with a meaningful analytical question. Inspect the original climate CSV files and sea level workbook; document obstacles to making desired charts (metadata, date formats, missing values, multiple tables, wide-format years).",
+            "topic": "Lab 4: Fix it, then frame it",
+            "description": "Part 1: rebuild one of Tufte's classic flawed charts in Tableau and fix each named problem. Part 2: fix a deliberately flawed chart of NC data center growth, then reframe it for an assigned audience. Write a short design rationale, and finish with a gallery walk grouped by audience.",
             "activities": [
               {
-                "title": "Existing Data Organization lab (adapt for this dataset)",
-                "url": "/assignments/lab01/",
+                "title": "Lab 4: Fix It, Then Frame It",
+                "url": "/assignments/lab04/",
                 "draft": 1
               }
             ],
             "datasets": [
-              "ME Avg Temp.csv",
-              "ME Precipitation.csv",
-              "ME Sealevel Data.xlsx"
+              "Tufte chart CSVs",
+              "NC data center sites"
             ],
             "milestones": [
               {
@@ -381,7 +440,7 @@ const modules: ScheduleModule[] = [
             "date": "Tu, Feb 9",
             "type": "lecture",
             "topic": "Variables, types, operators, functions",
-            "description": "Applied exercise: temperature and unit conversions. Introduce variables, numeric and string types, operators and functions through small environmental data examples, and set up computational notebooks.",
+            "description": "Applied exercise: temperature and unit conversions. Introduce variables, numeric and string types, operators and functions through small environmental data examples, and set up computational notebooks. Ask what a unit conversion reveals or obscures for a reader.",
             "readings": [
               {
                 "citation": "Severance, C. Python for Everybody, Ch. 2: Variables, expressions, and statements.",
@@ -577,7 +636,7 @@ const modules: ScheduleModule[] = [
             "date": "Tu, Feb 23",
             "type": "lecture",
             "topic": "Grouping, aggregation, joining",
-            "description": "Applied exercise: constructing seasonal and annual summaries. Use group-by operations, aggregation functions and joins to combine temperature and precipitation by month and summarize them by season and year. Document transformation decisions.",
+            "description": "Applied exercise: constructing seasonal and annual summaries. Use group-by operations, aggregation functions and joins to combine temperature and precipitation by month and summarize them by season and year. Document transformation decisions and what each summary emphasizes or leaves out.",
             "readings": [
               {
                 "citation": "pandas Getting Started Tutorials: How to calculate summary statistics; How to combine data from multiple tables.",
@@ -590,12 +649,14 @@ const modules: ScheduleModule[] = [
             ],
             "activities": [
               {
-                "title": "11. Grouping & Aggregation (.ipynb)",
-                "url": "/downloads/activities/week07/11_pandas_groupby_and_aggregation.ipynb"
+                "title": "11. Grouping & Aggregation",
+                "url": "/downloads/activities/week07/11_pandas_groupby_and_aggregation.ipynb",
+                "colabUrl": "https://colab.research.google.com/github/mser521/spring2027/blob/main/public/downloads/activities/week07/11_pandas_groupby_and_aggregation.ipynb"
               },
               {
-                "title": "12. Joining & Combining Tables (.ipynb)",
-                "url": "/downloads/activities/week07/12_pandas_joining_tables.ipynb"
+                "title": "12. Joining & Combining Tables",
+                "url": "/downloads/activities/week07/12_pandas_joining_tables.ipynb",
+                "colabUrl": "https://colab.research.google.com/github/mser521/spring2027/blob/main/public/downloads/activities/week07/12_pandas_joining_tables.ipynb"
               },
               {
                 "title": "Dataset: ME_Avg_Temp.csv",
@@ -633,12 +694,14 @@ const modules: ScheduleModule[] = [
             ],
             "activities": [
               {
-                "title": "13. Reading Excel & Reshaping Tables (.ipynb)",
-                "url": "/downloads/activities/week07/13_pandas_excel_and_reshaping.ipynb"
+                "title": "13. Reading Excel & Reshaping Tables",
+                "url": "/downloads/activities/week07/13_pandas_excel_and_reshaping.ipynb",
+                "colabUrl": "https://colab.research.google.com/github/mser521/spring2027/blob/main/public/downloads/activities/week07/13_pandas_excel_and_reshaping.ipynb"
               },
               {
-                "title": "14. Lab 7 (Graded): Maine Sea Level Reshaping (.ipynb)",
-                "url": "/downloads/activities/week07/14_lab07_maine_sealevel_reshaping.ipynb"
+                "title": "14. Lab 7 (Graded): Maine Sea Level Reshaping",
+                "url": "/downloads/activities/week07/14_lab07_maine_sealevel_reshaping.ipynb",
+                "colabUrl": "https://colab.research.google.com/github/mser521/spring2027/blob/main/public/downloads/activities/week07/14_lab07_maine_sealevel_reshaping.ipynb"
               },
               {
                 "title": "Dataset: ME_Sealevel_Data.xlsx",
@@ -676,7 +739,7 @@ const modules: ScheduleModule[] = [
             "date": "Tu, Mar 2",
             "type": "lecture",
             "topic": "Exploratory data analysis and meaningful comparisons",
-            "description": "Review distributions, variability, outliers and group comparisons. Discuss rates, normalization, sample sizes and uncertainty when comparing environmental indicators.",
+            "description": "Review distributions, variability, outliers and group comparisons. Discuss rates, normalization, sample sizes and uncertainty when comparing environmental indicators. Ask who needs the comparison and what a rate or average can and cannot support.",
             "readings": [
               {
                 "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 5: Directory of Visualizations (focus on distributions and proportions).",
@@ -771,7 +834,7 @@ const modules: ScheduleModule[] = [
             "date": "Tu, Mar 16",
             "type": "lecture",
             "topic": "Temporal trends, statistical relationships and communicating uncertainty",
-            "description": "Review correlation versus causation, regression interpretation, observational trends and scenario-based projections. Distinguish uncertainty intervals from model scenarios and observed data from projections.",
+            "description": "Review correlation versus causation, regression interpretation, observational trends and scenario-based projections. Distinguish uncertainty intervals from model scenarios and observed data from projections. Ask what assumptions shape the evidence and what a projection can accomplish for a decision-maker.",
             "readings": [
               {
                 "citation": "Wilke, C. O. (2019). Fundamentals of Data Visualization. Ch. 12: Visualizing Associations Among Two or More Quantitative Variables.",
@@ -842,7 +905,7 @@ const modules: ScheduleModule[] = [
             "date": "Tu, Mar 23",
             "type": "lecture",
             "topic": "Qualitative evidence, coding and thematic analysis",
-            "description": "Distinguish qualitative data from quantitative indicators; practice moving from excerpts to descriptive codes and defensible themes. Discuss context, ethics, reflexivity and the limits of generalization.",
+            "description": "Distinguish qualitative data from quantitative indicators; practice moving from excerpts to descriptive codes and defensible themes. Discuss context, ethics, reflexivity and the limits of generalization. Ask whose perspectives the evidence includes and what a theme reveals or obscures.",
             "readings": [
               {
                 "citation": "Braun, V., & Clarke, V. Thematic Analysis: Online Resources (selected process and coding examples).",
@@ -919,7 +982,7 @@ const modules: ScheduleModule[] = [
             "date": "Tu, Mar 30",
             "type": "lecture",
             "topic": "Photography, representation and mixed-methods evidence",
-            "description": "Analyze what photographs, captions and contextual information reveal and omit. Examine the ethics of representing people and places, and consider how multiple forms of evidence interact.",
+            "description": "Analyze what photographs, captions and contextual information reveal and omit. Examine the ethics of representing people and places, and consider how multiple forms of evidence interact. Return to the course questions about audience, evidence and the limits of a representation.",
             "readings": [
               {
                 "citation": "D'Ignazio, C., & Klein, L. (2020). Data Feminism, Ch. 6: The Numbers Don't Speak for Themselves.",
@@ -976,14 +1039,14 @@ const modules: ScheduleModule[] = [
             "date": "Tu, Apr 6",
             "type": "lecture",
             "topic": "Communicating science: audience, trust, framing and purpose",
-            "description": "Examine communication in politicized environments, audience knowledge, values, trust and goals. Compare informing, engaging and persuading; distinguish ethical framing from misleading claims.",
+            "description": "Revisit Druckman and colleagues (Week 1) and Lupia (Week 3) as foundations for an applied communication strategy. Examine audience knowledge, values, trust and goals. Compare informing, engaging and persuading; distinguish ethical framing from misleading claims.",
             "readings": [
               {
-                "citation": "Druckman, J. N., Ellenbogen, K. M., Scheufele, D. A., & Yanovitzky, I. (2025). An Agenda for Science Communication Research and Practice. PNAS, 122(27), e2400932122.",
+                "citation": "Druckman, J. N., Ellenbogen, K. M., Scheufele, D. A., & Yanovitzky, I. (2025). An Agenda for Science Communication Research and Practice. PNAS, 122(27), e2400932122. Revisit selected sections for project communication strategy.",
                 "url": "https://www.pnas.org/doi/epdf/10.1073/pnas.2400932122"
               },
               {
-                "citation": "Lupia, A. (2013). Communicating Science in Politicized Environments. PNAS, 110(Suppl. 3), 14048–14054.",
+                "citation": "Lupia, A. (2013). Communicating Science in Politicized Environments. PNAS, 110(Suppl. 3), 14048–14054. Revisit selected sections on trust and persuasion.",
                 "url": "https://doi.org/10.1073/pnas.1212726110"
               }
             ],
@@ -1062,7 +1125,7 @@ const modules: ScheduleModule[] = [
             "date": "Tu, Apr 13",
             "type": "lecture",
             "topic": "Narrative visualization, visual hierarchy and presentation design",
-            "description": "Translate analytical findings into a focused narrative. Use visual hierarchy, annotations, accessible design, slide structure and consistent graphical choices to guide attention and communicate evidence.",
+            "description": "Translate analytical findings into a focused narrative. Use visual hierarchy, annotations, accessible design, slide structure and consistent graphical choices to guide attention and communicate evidence. Ask what the narrative emphasizes, what it leaves out, and what it can accomplish for the audience.",
             "readings": [
               {
                 "citation": "Norman, D. A. (1994). Things That Make Us Smart. Ch. 3: The Power of Representation.",
@@ -1133,7 +1196,7 @@ const modules: ScheduleModule[] = [
             "date": "Th, Apr 22",
             "type": "lab",
             "topic": "Workshop: Presentation rehearsal and peer feedback",
-            "description": "Examine communication as dialogue. Rehearse final presentations, solicit audience feedback on clarity, credibility and design, and revise the communication product.",
+            "description": "Examine communication as dialogue. Rehearse final presentations, solicit audience feedback on clarity, credibility and design, and revise the communication product. Ask what the presentation can accomplish and what remains outside its reach.",
             "readings": [
               {
                 "citation": "Reincke, C. M., Bredenoord, A. L., & van Mil, M. H. (2020). From Deficit to Dialogue in Science Communication. EMBO Reports, 21(9), e51278.",

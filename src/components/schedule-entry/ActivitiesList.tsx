@@ -52,8 +52,29 @@ export default function ActivitiesList({
               {(() => {
                 const isExternalLink = activity.url?.startsWith('https');
                 const url = activity.url || '#';
-                const linkClass = `text-sm font-semibold text-bulldog underline underline-offset-2 ${isChecked ? '!line-through opacity-60' : ''}`;
-                
+                const linkClass = `text-sm font-semibold schedule-link underline underline-offset-2 ${isChecked ? '!line-through opacity-60' : ''}`;
+
+                if (activity.colabUrl) {
+                  return (
+                    <span className={`text-sm text-ink ${isChecked ? 'line-through opacity-60' : ''}`}>
+                      <span className="font-semibold">{activity.title}:</span>{' '}
+                      <Link href={url} download className={linkClass} onClick={(e) => e.stopPropagation()}>
+                        download
+                      </Link>
+                      <span className="mx-1.5 text-muted">|</span>
+                      <a
+                        href={activity.colabUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={linkClass}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        open in Colab
+                      </a>
+                    </span>
+                  );
+                }
+
                 if (isExternalLink) {
                   return <Link href={url} target="_blank" className={linkClass} onClick={(e) => e.stopPropagation()}>{activity.title}</Link>;
                 }

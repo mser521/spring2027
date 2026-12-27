@@ -6,8 +6,8 @@ due_date: "2027-02-09"
 draft: 0
 ---
 
-## Pick one of the three charts and redesign it
-Just use pen-and-paper:
+## Pick one of the charts and redesign it
+Just use pen-and-paper. For the chart you choose, note both the **visual choices** (scale, baseline, color, labels) and the **rhetorical choices** (title, comparison, omitted context, and the conclusion a reader might draw). Then redesign it so the evidence stays accurate and the intended audience can see what is being claimed.
 
 
 ### Option 1

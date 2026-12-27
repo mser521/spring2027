@@ -14,6 +14,7 @@ export interface ScheduleQuiz {
 export interface Activity {
   title: string;
   url?: string;
+  colabUrl?: string;
   draft?: number;
   excluded?: number;
 }

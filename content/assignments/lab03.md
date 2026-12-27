@@ -1,210 +1,127 @@
 ---
-title: "Intro to HTML & CSS"
+title: "Introduction to Tableau"
 num: "3"
-date: "2027-02-23"
+date: "2027-01-28"
+assigned_date: "2027-01-28"
 type: "lab"
-due_date: "2027-03-02"
+due_date: "2027-02-04"
 draft: 0
 ---
 
+This lab has two halves. In the first half, you learn the core Tableau moves with the Superstore sample data, which comes with Tableau and has beginner tutorials built around it. In the second half, you repeat the same moves on real data: the UNC Flock search table you abstracted in Week 2 and sketched in Lab 2. At the end, compare the tool with paper.
 
-> **Assumptions:** This tutorial assumes that you have:
->
-> 1. Installed and configured VS Code
-> 2. [Installed and configured GitHub](/spring2027/activities/github)
+{% no-number %}
+## Reference Materials
+* The first half follows this video: <a href="https://www.youtube.com/watch?v=Br7oyg9-jbM" target="_blank">Tutorial: Tableau Public for ULTRA Beginners</a>. If you get stuck, go back to the video.
+* <a href="https://public.tableau.com/app/learn/sample-data" target="_blank">Tableau Public sample datasets</a>. Use **Superstore Sales**.
+* [Tableau Public Cheat Sheet](/resources/data-tableau).
+* The UNC Flock data folder and its [README](/downloads/data/unc-flock/README.md).
 
+{% no-number %}
+## Before You Begin
+Register for a Tableau Public account and install the desktop software. The cheat sheet has the setup steps. Make a `lab03` folder for today's files.
 
-## Part 1. Setting Up Your Development Environment
+{% no-number %}
+## Part 1. Superstore (about 45 minutes)
 
-### 1. Install Visual Studio Code (if you haven't already)
-Download and install Visual Studio Code: <a href="https://code.visualstudio.com/" target="_blank">https://code.visualstudio.com/</a>. 
+The charts do not have to look exactly like the screenshots.
 
-### 2. Organize your files
-<a href="/spring2027/downloads/labs/lab03.zip" class="nu-button">Download Tutorial Files <i class="fas fa-download"></i></a>
+## Load Your Data
+Download **Superstore Sales** from the <a href="https://public.tableau.com/app/learn/sample-data" target="_blank">Tableau Public sample data page</a>. The file is named `sample_-_superstore.xls`. Save it in your `lab03` folder, then load it into Tableau.
 
-Download the `lab03.zip` file, unzip it, and move the unzipped `lab03` folder into the `mser521` folder (see diagram below).
+<img class="screenshot" src="/images/assignments/lab01/upload-data.png" />
 
+Drag the **Orders** sheet into the main panel:
 
-```bash
-mser521
-    ├── intro-html
-    ├── lab02
-    └── lab03
-        ...
+<img class="screenshot" src="/images/assignments/lab01/orders-sheet.png" />
+
+Then click the **Sheet 1** tab at the bottom.
+
+## Make a Bar Chart: Sales by Region
+The fields on the left are divided into dimensions and measures. Tableau places dimensions on top and measures below.
+
+**Dimensions** are categories, such as Region, Product, or Order Date. They group the rows.
+
+**Measures** are numeric fields, such as Sales, Profit, or Quantity. Tableau adds or averages them.
+
+<img class="screenshot" src="/images/assignments/lab01/variables.png" />
+
+Double-click **Sales** and **Region**. Tableau should create a bar chart:
+
+<img class="screenshot" src="/images/assignments/lab01/bar1.png" />
+
+Sort the bars from largest to smallest with the sort button in the toolbar. Then open **Show Me** in the upper right, try another chart type, and return to the bar chart.
+
+## Make a Line Chart of Monthly Sales by Region in 2015
+On a new sheet, make a line chart of monthly sales, with one line or panel for each region. Filter the sheet to 2015.
+
+<img class="screenshot !max-w-4xl" src="/images/assignments/lab01/challenge1.png" />
+
+## Make a Map of Total Profit by State in 2015
+On a new sheet, make a map of profit by state for 2015. Look at the color legend. Tableau chose a diverging palette because profit can be negative. Would a sequential palette tell a different story?
+
+<img class="screenshot !max-w-4xl" src="/images/assignments/lab01/challenge2.png" />
+
+{% no-number %}
+## Optional: Treemap, Dual Axis, and Dashboard
+If you finish early, try the remaining tutorial charts: a treemap of returns by region and state (relate the Returns sheet to Orders), a dual-axis chart of profit and sales by week (video **10:40** to **12:33**), and a dashboard with a working filter.
+
+<img class="screenshot !max-w-4xl" src="/images/assignments/lab01/dashboard.png" />
+
+{% no-number %}
+## Part 2. You Try with Flock (about 45 minutes)
+
+Download these two files into your `lab03` folder:
+
+* <a href="/downloads/data/unc-flock/unc-flock-queries-by-agency-month.csv" download>`unc-flock-queries-by-agency-month.csv`</a>: searches by agency, campus network, and month.
+* <a href="/downloads/data/unc-flock/unc-flock-networks.csv" download>`unc-flock-networks.csv`</a>: one row per campus network, with its audit window and total searches.
+
+Before you chart anything, remember three things from Week 2:
+
+1. One row of the monthly table is one agency's searches of one campus network in one month. It is not one search, and it is not one camera.
+2. Each campus released a different time window. **Do not add campus totals together** into one statewide number.
+3. Some months are partial. The `month_is_partial` column says which.
+
+## Flock: Who Searched One Campus Most?
+Load `unc-flock-queries-by-agency-month.csv`. Filter `unc_network` to one campus. Make a horizontal bar chart of total `searches` by `searching_agency`, sorted from largest to smallest. Keep only the top 15 agencies: drag `searching_agency` to Filters, open the **Top** tab, and choose the top 15 by sum of searches.
+
+Give the sheet a title that states what the chart shows, not just the field names.
+
+## Flock: How Did Searches Change by Month?
+On a new sheet, make a line chart of total `searches` by `year_month` for the same campus. `year_month` is written as text like `2026-03`. That format sorts correctly, so it is fine to leave it as text.
+
+Drag `month_is_partial` to **Color** or **Shape** so a reader can see which points are incomplete months. If your campus has a partial month, add an annotation that explains it: right-click the point and choose **Annotate**.
+
+## Flock: Rebuild One of Your Sketches
+Pick one chart idea from your Week 2 question list or your Lab 2 sketches. Rebuild it in Tableau with the Flock files. If you sketched the data center extract in Lab 2, choose a Flock idea from Week 2 instead.
+
+It is fine if Tableau cannot do exactly what you drew. Get as close as you can, and note what you had to give up.
+
+{% no-number %}
+## Challenge: Compare Campuses Fairly
+Load `unc-flock-networks.csv`. A bar chart of `search_count` by campus is misleading, because the audit windows have different lengths. Create a calculated field for searches per day:
+
+```
+[search_count] / (DATEDIFF('day', [window_start], [window_end]) + 1)
 ```
 
-### 3. Take a look at your lab03 files
-You will be ***editing*** your files using VS Code (or another code editor of your choice), and ***viewing*** your rendered files in your web browser.
+Make one chart of total searches and one of searches per day. Does the ranking of campuses change? How does the gap between UNC-Chapel Hill, which released only 30 days, and the other campuses change?
 
-#### A. View file in Visual Studio Code
-1. Open VS Code (your code editor).
-2. Add **your entire mser521 folder** to VS Code by 
-   * clicking `File >> Add Folder to Workspace...`  
-   * and then navigating to your mser521 folder (wherever you saved it)
-3. Open your index.html file inside of the `lab03` folder and take a look at it. You should see a very simple HTML file that looks like this:
+## Reflection
+On a new sheet or in a text box, write two sentences:
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-   <head>
-        <!-- stylesheets and metadata go here -->
-       <title>Home</title>       
-       <!-- <link rel="stylesheet" href="style.css"> -->
-   </head>
-   <body>
-       <!-- HTML content tags go here -->
-        <nav class="navbar">
-            <strong>Home</strong>
-            <a href="#">Music</a>
-            <a href="#">Videos</a>
-        </nav>
-        <main>
-            <h1>Home</h1>
-            <p>Here is some text for the homepage.</p>
+* One thing Tableau made easier than paper.
+* One thing Tableau made harder than paper, or did not let you do.
 
-            <section class="photo-section">
-                <!-- photos go here-->
-            </section>
-        </main>
-   </body>
-</html>
-```
+{% no-number %}
+## What to Turn In
+Publish your workbook to Tableau Public and submit the link in Canvas. The workbook should include the three Superstore sheets, the three Flock sheets, and your reflection.
 
-#### B. View file in Web Browser 
-Once you’ve taken a look at the code in VS Code, view it in your browser using the Live Server plugin you previously installed. It should look something like this:
-
-<img class="screenshot-xs" src="/spring2027/images/labs/lab01/a.png" />
-
-## Part 2. Completing the Exercises
-Now that you're set up, please complete the 6 tasks below:
-
-> 1. [Connect your stylesheet to your HTML files](#step1)
-> 1. [Link your HTML files together](#step2)
-> 1. [Add some images to index.html](#step3)
-> 1. [Add some embedded videos to videos.html](#step4) 
-> 1. [Add a music player to music.html](#step5)
-> 1. [Attempt the optional enhancements (if time)](#step6)
-            
-
-
-### 1. Connect your style.css stylesheet <span id="step1"></span>
-Open your `index.html` file. Within the `<head></head>` section, uncomment the following line by removing the `<!--` on one side and the `-->` on the other:
-
-```html
-<!-- <link rel="stylesheet" href="style.css"> -->
-```
-
-This "link tag" instructs the browser to style the `index.html` according to the rules specified in the `styles.css` stylesheet. When you're done, it your code should look like this:
-
-```html
-<link rel="stylesheet" href="style.css">
-```
-
-Test your change by refreshing your web browser. Your page should now look like this:
-
-<img class="screenshot-md" src="/spring2027/images/labs/lab01/b.png" />
-
-Next, add this same stylesheet link tag inside of the head tag of the `videos.html` and `music.html` files, and then preview both of these in your web browser. These pages should look like this:
-
-<img class="screenshot-md" src="/spring2027/images/labs/lab01/c.png" />
-<img class="screenshot-md" src="/spring2027/images/labs/lab01/d.png" />
-
-<span id="step2"></span>
-
-### 2. Link your pages to one another in the navigation section 
-Next, modify the anchor tags within the navigation section (in each of your pages) so that your pages link to one another. To do this, you will modify the value that corresponds to the `href` ***attribute*** so that it points to the file you want to open when your user clicks the link. In other words, you will replace the `#` with a ***relative path*** to the relevant HTML file.
-
-```html
-<nav class="navbar">
-    <strong>Home</strong>
-    <a href="#">Music</a>
-    <a href="#">Videos</a>
-</nav>
-```
-
-> **Hint**: Please review the <a href="https://www.w3schools.com/html/html_filepaths.asp" target="_blank">W3Schools reference</a> on "HTML File Paths," if you are not sure what a relative path is (open this link in a new tab so that you can get back to these instructions).
-
-Update all of your anchor tags on all three pages. When you're done, all of the pages should link together as shown below:
-
-<img class="screenshot-sm" src="/spring2027/images/labs/lab01/e.gif" />
-
-<span id="step3"></span>
-
-### 3. Add some images to the index.html file
-Inside the `index.html` file:
-
-1. Add three image tags inside of the `<section class="photo-section"></section>` region of your page.
-2. Each image should reference one of the flower images inside of the `images` folder.
-3. Make sure that you use **relative** paths to each of your images.
-4. Feel free to save other images into your `images` folder and use those if you want.
-
-When you're done, your page should look like this:
-
-<img class="screenshot-md" src="/spring2027/images/labs/lab01/f.png" />
-
-
-> **Hint**: Please see the course resources on [images](/spring2027/resources/html-images/) for more detail (open this link in a new tab so that you can get back to these instructions).
-
-<span id="step4"></span>
-
-### 4. Add two videos to the videos.html file
-Inside the `videos.html` file, add two different YouTube or Vimeo videos inside of the `<section class="video-section"></section>` region of your page. To get the embed code of any YouTube video, (a) navigate to the video, (b) click "share", (c) then click "embed," and (d) then copy the embed code (iframe tag), as pictured below (note the pink squares):
-
-<img class="screenshot-xs" src="/spring2027/images/labs/lab01/g.png" />
-
-<img class="screenshot-xs" src="/spring2027/images/labs/lab01/h.png" />
-
-<img class="screenshot-xs" src="/spring2027/images/labs/lab01/i.png" />
-
-When you're done, your page should look like this (except with *your* videos):
-
-<img class="screenshot-md" src="/spring2027/images/labs/lab01/j.png" />
-
-If you want, you can also try embedding one of the Tableau charts that you made -- or one of the maps you've made in your GIS course.
-
-> **More examples**: Please also see the course resources on [media tags](/spring2027/resources/html-media/) (open this link in a new tab so that you can get back to these instructions).
-
-<span id="step5"></span>
-
-### 5. Add a Spotify player to music.html
-Inside the `music.html` file, add one or more embedded music players inside of the `<section class="music-section"></section>` region of your page. There are instructions on how to get the embed code of a Spotify artist profile, album, song, playlist, or podcast on Spotify's <a href="https://artists.spotify.com/en/help/article/embedded-players" target="_blank">documentation page</a>. 
-
-When you're done, your page should look like this (except with *your* videos):
-
-<img class="screenshot-md" src="/spring2027/images/labs/lab01/k.png" />
-
-
-<span id="step6"></span>
-
-### 6. Optional Enhancements
-While we have not yet covered CSS, try using Google and various online resources to see how you might edit the `style.css` file to achieve the following:
-
-* Change the fonts and/or text color of the h1 tag
-* Resize the images
-* Style your iframe to have the the same dimensions as your image
-* Change the background color of you web page
-* Give your hyperlinks a hover effect
-
-
-> #### CSS Reference
-> Please also see the course resources on CSS (open this link in a new tab so that you can get back to these instructions):
->
-> * [fonts](/spring2027/resources/css-fonts)
-> * [color](/spring2027/resources/css-color/)
-> * [selectors](/spring2027/resources/css-selectors/)
-
-<!-- ## Part 3. Publishing to GitHub
-Please [follow these instructions](../activities/github) to publish your tutorial02 to GitHub. -->
-
-
-## How to think about this exercise (meta-comment)
-The purpose of this lab was to get you familiar with some HTML widgets and conventions. We are now officially done with HTML instruction. What you should be comfortable with after this tutorial:
-
-
-1. Finding online resources (like <a href="https://www.w3schools.com/html/default.asp" target="_blank">W3Schools</a> and the [course HTML reference](/spring2027/resources/html)) that help you learn about and integrate HTML tags.
-2. Understanding the rules of various tags, and how to nest them.
-3. Understanding how to link files together using both relative and absolute paths.
-4. Semantic containers
-
-## What to turn in
-Please commit and push all of your edits to GitHub. Then, paste a link to your GitHub Repository (code files) and to your GitHub pages (website) in the Moodle submission.
+{% no-number %}
+## Evaluation Criteria
+- The Superstore bar, line, and map sheets are present, and the 2015 sheets are filtered to that year.
+- The Flock bar chart is filtered to one campus, sorted, limited to the top 15, and has a descriptive title.
+- The Flock line chart shows which months are partial.
+- The rebuilt sketch is present, along with a note on what changed from paper.
+- The reflection names one thing the tool made easier and one thing it made harder.
+- The published link opens the workbook.

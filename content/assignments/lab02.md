@@ -1,97 +1,74 @@
 ---
-title: "Intro to Tableau Public"
+title: "Drawing Data by Hand"
 num: "2"
-date: "2027-02-16"
+date: "2027-01-21"
+assigned_date: "2027-01-21"
 type: "lab"
-due_date: "2027-02-23"
+due_date: "2027-01-26"
 draft: 0
 ---
 
-{% no-number %}
-## Reference Materials for Today's Lab
-* Today's tutorial is based on this video: <a href="https://www.youtube.com/watch?v=Br7oyg9-jbM" target="_blank">Tutorial: Tableau Public for ULTRA Beginners</a>. If you get stuck on anything, feel free to go back and watch the video.
-* <a href="https://public.tableau.com/app/learn/sample-data" target="_blank">Sample Datasets</a> (we will be working with the "Superstore" dataset)
-* [Tableau Public Cheat Sheet](/spring2027/resources/data-tableau) (Course Website)
+Today you draw charts with paper and markers. Software makes some charts easy and others nearly impossible, and it is easy to end up making whatever the defaults suggest. On paper you can draw anything: a map, a timeline, a grid of icons, an annotated table, or a chart type that does not have a name. The goal is to make choices on purpose, for a specific audience, and to notice what each choice emphasizes and hides.
 
+You have not had the visual integrity lecture yet. That is intentional. Make the choices you think are best. On Tuesday we will use your sketches as cases and name the choices you made.
 
 {% no-number %}
-## Your Tasks for Lab 2
-For Lab 2, you are going to make a "Superstore Sales" dashboard as a means to explore the various features of Tableau Public. 
+## Materials
+* Blank paper (at least four sheets), markers or colored pencils, and a ruler if you want one.
+* One printed data extract, handed out in class. Choose one:
 
-Before you begin, register for a Tableau Public account and download and install the Desktop software (see the [Tableau Public Cheat Sheet](/spring2027/resources/data-tableau)). Then, complete the following 7 tasks:
+| Extract | What is on it | Your two audiences |
+| --- | --- | --- |
+| **UNC Flock searches** | Monthly searches of one UNC campus camera network, plus the 10 agencies that searched it most | The **campus newspaper**, and the **Board of Trustees** |
+| **NC data centers** | 10-15 North Carolina data center sites, with county, status (operating, under construction, or announced), announced investment, and reported power in megawatts | A **county commission** deciding whether to offer a tax incentive, and **residents** who live near a proposed site |
 
+The Flock extract comes from <a href="/downloads/data/unc-flock/unc-flock-queries-by-agency-month.csv" download>`unc-flock-queries-by-agency-month.csv`</a>, the table you abstracted on Tuesday.
 
-## Load Your Data <a id="1-load-your-data"></a>
-Let's download the **"Superstore Sales"** dataset <a href="https://public.tableau.com/app/learn/sample-data" target="_blank">here</a>. Once downloaded, save the **`sample_-_superstore.xls`** file within your `mser521` folder in a folder called `lab02`. Your directory structure should look something like this:
+## Read Your Extract (about 10 minutes)
+Before drawing, write answers to these on the back of your extract:
 
-```sh
-mser521
-├── intro-html
-├── lab01
-└── lab02
-    └── sample_-_superstore.xls
-```
+1. What does one row stand for?
+2. What is one thing this extract cannot tell you?
+3. Read the notes printed at the bottom of the extract. Which note would change how a careful reader interprets the numbers? For Flock, think about partial months and audit windows. For data centers, think about what "reported megawatts" measures and whether a site has been built.
 
-Then, load this dataset into Tableau:
-<img class="screenshot" src="/spring2027/images/assignments/lab02/upload-data.png" />
+## Name Your Audiences' Questions (about 10 minutes)
+For each of your two audiences, write:
 
-Once loaded, drag the "orders" sheet into the main panel to display the data:
-<img class="screenshot" src="/spring2027/images/assignments/lab02/orders-sheet.png" />
+* One sentence on what they care about or are deciding.
+* The one question they would most want this data to answer.
 
-Once the data has been loaded, click on the "Sheet 1" tab at the bottom (highlighted in orange in the screenshot above).
+The two questions should be different. If they are the same, push harder on what each audience actually needs.
 
-## Make a Bar Chart: Sales by Region <a id="2-make-a-bar-chart-sales-by-region"></a>
-In sheet one, there should be a list of variables that you can use to create your charts. These variables are divided into *dimensions* and *measures*. Tableau automatically positions *dimensions* on the top and *measures* on the bottom.
+## Sketch Three Charts (about 40 minutes)
+Draw three different charts from the same extract. Rules:
 
-**Dimensions** = categories, qualitative fields (e.g., Country, Product, Year).
-* Typically discrete values.
-* Used to group the data into categories.
+* At least one chart is for each audience.
+* The three charts must differ in what they compare, not only in chart type. For example, ranking agencies, change over time, and local versus out-of-state are three different comparisons. A bar chart and a pie chart of the same totals are not.
+* At least one chart should be something you could not easily make in a spreadsheet: a map, an annotated timeline, a unit chart where each icon is a fixed amount, a small multiple, or your own invention.
+* Write a headline for each chart, a full sentence that states the message.
+* Label your axes and units. Rough drawing is fine. Unlabeled drawing is not.
 
-**Measures** = numeric fields (e.g., Sales, Profit, Temperature).
-* Typically continuous values.
-* Used for calculations, aggregations (SUM, AVG).
+## Annotate Each Sketch (about 15 minutes)
+Next to each chart, write:
 
+* **Audience:** who it is for.
+* **Emphasizes:** what the chart makes easy to see.
+* **Hides:** what the chart makes hard to see, or leaves out entirely.
+* **Arguable choice:** one decision someone could reasonably object to, such as where the axis starts, which agencies or sites you kept, whether you counted announced projects, or what unit you used.
 
+## Partner Swap (about 15 minutes)
+Trade sketches with someone who used the other extract if possible. Cover the headlines. For each chart, your partner writes the message they take away in one sentence. Then uncover the headline and compare.
 
-<img class="screenshot" src="/spring2027/images/assignments/lab02/variables.png" />
-
-Double-click on the **Sales** measure and **Region** dimension. It should automatically create a bar chart for you:
-
-<img class="screenshot" src="/spring2027/images/assignments/lab02/bar1.png" />
-
-Tableau has a set of "smart defaults" for displaying various measure / dimension combinations. That said, you can click on the "Show Me" button on the upper right-hand corner of your screen and try out some of the other charts (pie chart, stacked bar chart, treemap, etc.)
-
-## Make a Line Chart of Total Monthly Sales by Region in 2015 <a id="3-make-a-line-chart-of-total-monthly-sales-by-region-in-2015"></a>
-In a new sheet, see if you can make the following line chart, showing monthly sales grouped by region (small multiples). Filter the data so that it is only showing sales data for 2015.
-
-<img class="screenshot !max-w-4xl" src="/spring2027/images/assignments/lab02/challenge1.png" />
-
-## Make a Map of Total Profits by State in 2015 <a id="4-make-a-map-of-total-profits-by-state-in-2015"></a>
-In a new sheet, see if you can make the following map, showing profit by state for the year 2015:
-
-<img class="screenshot !max-w-4xl" src="/spring2027/images/assignments/lab02/challenge2.png" />
-
-## Make a Tree Map of Total Returns by Region by State in 2015 <a id="5-make-a-tree-map-of-total-returns-by-region-by-state-in-2015"></a>
-In a new sheet, see if you can make the following visualization, showing returns by region and by state for the year 2015:
-
-<img class="screenshot !max-w-4xl" src="/spring2027/images/assignments/lab02/challenge3.png" />
-
-## Make a "Dual Axis" Chart Showing Profit and Sales in 2015<a id="6-make-a-dual-axis-chart-showing-profit-and-sales-in-2015-for-q1-and-q2"></a>
-You may want to watch the tutorial video for this one. It's from timestamp **10:40-12:33**:
-
-<img class="screenshot !max-w-4xl" src="/spring2027/images/assignments/lab02/challenge4.png" />
-
-**Hint**: Visualize the timeseries data by week (continuous) rather than by day.
-
-## Make a Dashboard <a id="7-make-a-dashboard"></a>
-Try making a dashboard that looks something like this (and see if you can get the filter to work):
-
-<img class="screenshot !max-w-4xl" src="/spring2027/images/assignments/lab02/dashboard.png" />
-
-Here's a link to the <a href="https://public.tableau.com/views/Lab02_17584896653390/SuperstoreDataAnalysis?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank">Dashboard</a> that I made.
-
-It doesn't have to look exactly like the one pictured in the screenshot. Just do your best! When you're done, make sure you publish it to Tableau Public. The video tutorial goes over how to do this.
+Where the partner's message differs from your headline, write one sentence on why. Is it the chart, the headline, or the audience?
 
 {% no-number %}
 ## What to Turn In
-When you're done, please turn in a link to your Tableau Public Dashboard on the Moodle.
+Photograph your three annotated sketches and your partner's notes, and submit them in Canvas by the start of class on Tuesday, January 26. **Bring the paper sketches to class on Tuesday.** We will use them in the lecture.
+
+{% no-number %}
+## Evaluation Criteria
+- Three sketches from the same extract, each with a headline, labels, and units.
+- The sketches cover both audiences and make three different comparisons.
+- At least one sketch goes beyond standard spreadsheet charts.
+- Each sketch is annotated with audience, what it emphasizes, what it hides, and one arguable choice.
+- Partner notes are included, with one sentence on any mismatch.

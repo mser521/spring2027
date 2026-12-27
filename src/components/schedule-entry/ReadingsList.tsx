@@ -58,7 +58,7 @@ export default function ReadingsList({
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noopener noreferrer' : undefined}
                 aria-label={`Open ${citationLabel}`}
-                className="schedule-reading-link ml-1 inline whitespace-nowrap text-sm font-normal text-bulldog underline underline-offset-2 hover:text-ink"
+                className="schedule-reading-link ml-1 inline whitespace-nowrap text-sm font-normal underline underline-offset-2 hover:text-ink"
                 onClick={(e) => e.stopPropagation()}
               >
                 Open

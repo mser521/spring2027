@@ -47,3 +47,6 @@ solutions
 slides
 cs110-fall2021
 student-feedback
+
+# large datasets (host elsewhere, e.g. GitHub Release assets)
+public/downloads/data/**/*.csv.gz

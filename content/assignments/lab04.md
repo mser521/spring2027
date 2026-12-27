@@ -1,125 +1,102 @@
 ---
-title: "CSS Lab"
-date: "2027-03-02"
-due_date: "2027-03-23"
+title: "Fix It, Then Frame It"
 num: "4"
+date: "2027-02-04"
+assigned_date: "2027-02-04"
 type: "lab"
-draft: 0
-
+due_date: "2027-02-11"
+draft: 1
 ---
 
+This lab has two parts. In Part 1, you correct a chart against a list of known problems, so there is a right answer. In Part 2, you start from a flawed chart, fix it, and then discover that a correct chart still requires choices. Different audiences need different charts, and more than one of them can be honest.
 
-## Overview
-This lab can be completed individually or in pairs. Working in pairs does not mean "splitting up the work" so that each person does half of the tasks. Rather, both parties should complete the tasks and help one another as questions arise. We will use class time on Tuesday to work on the lab, but you are encouraged to start it before class.
+{% no-number %}
+## Materials
+The instructor will post these before class:
 
-> ### References
-> CSS is best understood through practice, and by consulting online resources as needed. Here are a curated list of resources that should help you complete your tasks:
-> 
-> #### Common CSS Properties and Techniques
-> * <a href="../resources/css">CSS Rules of Thumb</a> 
-> * <a href="../resources/css-selectors">Selectors</a>
->     * [CSS Diner](https://flukeout.github.io/)
-> * <a href="../resources/css-color/">Color</a>
-> * [CSS Units](../resources/css-units/)
-> * <a href="../resources/css-fonts">Text &amp; Fonts</a>
-> * <a href="../resources/css-box-model">The Box Model</a>
-> * <a href="../resources/css-grid">CSS Grid</a>  
-> * <a href="../resources/css-flexbox">Flexbox</a>  
-> * <a href="../resources/css-media-queries">Media Queries</a>    
->
-> #### CSS Grid
-> * <a href="https://cssgridgarden.com/" target="_blank">CSS Grid Garden</a> <br>Please try to complete at least the first 10 levels 
-> 
-> #### Flex
-> 
-> * <a href="https://flexboxfroggy.com/" target="_blank">Flexbox Froggy</a>.<br>Please try to complete at least the first 10 levels  
+* Five small CSV files, one for each Tufte chart below, with values transcribed from the original graphics. Values read off an image rather than from a source table are marked `estimated`.
+* A Tableau workbook with a deliberately flawed chart of North Carolina data center sites.
+* The NC data center site table used by that chart.
+* Audience cards, handed out in class.
 
+{% no-number %}
+## Part 1. Fix a Tufte Chart (about 35 minutes)
 
+You saw these five charts in the Week 3 lecture. Each one has at least one well-known problem.
 
-## Your Tasks
-<a href="/spring2027/downloads/labs/lab04.zip" class="nu-button">Download Lab Files <i class="fas fa-download"></i></a>
+| Option | Chart |
+| --- | --- |
+| 1 | Facebook likes for UK party leaders, with a broken bar |
+| 2 | OPEC oil prices, mixing yearly and quarterly intervals |
+| 3 | "In the Barrel": oil prices drawn as 3D barrels |
+| 4 | Fuel economy standards, 1978-1985 (Tufte's lie factor example) |
+| 5 | A mining company's revenues and income drawn with photographs |
 
-Download the `lab04.zip` file, unzip it and move the unzipped `lab04` folder into the `mser521` folder (see diagram below).
+<img class="w-full max-w-[600px]" src="/images/activities/chart-redesign/option4.png" alt="Fuel economy standards chart, option 4" />
 
-```
-mser521
-    ├── intro-html
-    ├── lab02
-    ├── lab03
-    └── lab04
-        ...
-```
+The other four images are on the [Chart Redesign Activity](/activities/vis02) page.
 
-### Task 1: CSS Selectors
-Complete the first 14 steps of <a href="https://flukeout.github.io/" target="_blank">CSS Diner</a>. When you're done, take a screenshot showing you completed all of the levels. Your screenshot should have a green checkmark next to each level (like the one below but with checkmarks).
+## Rebuild and Correct
+Pick one chart. Load its CSV into Tableau and rebuild the chart so that it fixes every problem on the checklist below that applies to it.
 
-<img class="screenshot-sm" src="/spring2027/images/labs/lab04/exercise01.png" />
+| Problem | What it looks like | How to check your fix |
+| --- | --- | --- |
+| **Lie factor** | The size of the effect in the graphic does not match the size of the effect in the data. | Tufte's lie factor is (size of effect in graphic) / (size of effect in data). Yours should be close to 1. |
+| **Truncated or broken scale** | A bar's baseline is not zero, or the axis is cut. | Bars start at zero. If you use a non-zero axis, the mark is a point or line, not a bar, and the axis is labeled. |
+| **Inconsistent intervals** | Time steps change size partway along the axis. | Equal time spans take equal space, or the change is clearly marked. |
+| **Area or 3D encoding** | Values are shown by area, volume, or depth, so readers misjudge them. | Values are shown by position or length on a common scale. |
+| **Chartjunk** | Decoration that carries no data, such as pictures, heavy gridlines, or textures. | Every ink element is data, a label, or a needed reference. |
 
-### Task 2: Box Model Properties
-Open `02-box-model` and modify the CSS so that the card looks like the screenshot shown below. You should only need to use [Box Model](../resources/css-box-model) CSS properties.
+**Deliverable for Part 1:** one corrected Tableau sheet, plus one sentence for each problem you fixed: "The original [problem]; my version [fix]."
 
-<img class="screenshot-sm" src="/spring2027/images/labs/lab04/exercise02.png" />
+{% no-number %}
+## Part 2. Frame the Data Center Data (about 45 minutes)
 
-### Task 3: Use an external stylesheet
-Open `03-fonts` and use CSS to style the `h1` and `h2` tags using a Google font (example shown below). If you need help...
-* Check out <a href="https://www.youtube.com/watch?v=E7QPO8P8nls" target="_blank">this video</a>
-* You can also Google "How to use a Google Font in CSS" 
+Open the flawed data center workbook. The chart has built-in mistakes, including:
 
-<img class="screenshot-xxs" src="/spring2027/images/labs/lab04/exercise03.png" />
+* Megawatt figures that measure different things (utility service capacity, IT load, and backup generators) on one axis as if they were comparable.
+* Operating, under-construction, and merely announced sites added into one total.
+* Alphabetical sorting, rainbow color, and a "6 GW" headline with no comparison.
 
-### Task 4: Center-align elements within a container
+## Fix the Chart
+Make a corrected version on a new sheet. Fix every mistake you can find, not only the three above. Keep a short list of what you changed.
 
-Open `04-flex` and create the layout shown below by editing the CSS file. You should not need to edit the HTML. Some hints:
-* Put each of the containers into "flex" mode and give them a height of 100vh (vh stands for viewport height)
-* To get the children of the container to stack vertically, experiment with the "flex-direction" property
-* To align the items horizontally and vertically, experiment with the "justify-content" and "align-center" properties
+## Frame It for Your Audience
+Draw an audience card. Each card names one reader:
 
-Check out the <a href="../resources/css-flexbox" target="_blank">Flexbox</a> documentation for help.
+* A **county commissioner** voting on a tax incentive for a new data center.
+* A **Duke Energy residential customer** worried about electricity rates.
+* A **neighbor** of a proposed data center site.
+* A **state economic developer** recruiting new investment.
 
+Make a second version of the corrected chart for your reader. Change at least one of these:
 
-<img class="screenshot" src="/spring2027/images/labs/lab04/exercise04.gif" />
+* **Title:** a full-sentence headline that states the message for this reader.
+* **Comparison:** what the sites are compared against, such as each other, county size, or households.
+* **Filter:** which sites are included, such as operating only versus everything announced.
+* **Unit:** for example, megawatts versus an estimate of equivalent households. If you convert units, state your assumption on the chart.
 
-Please ensure that the following criteria are met:
+Both versions must stay honest. Reframing changes emphasis, not the data.
 
-* The height of each `section` should be the same as the height of the browser window.
-* The content inside of each `section` tag should be centered horizontally and vertically.
-* Each `section` should have a different background color.
-* The content in each `section` should be stacked vertically
+## Write Your Rationale
+Write about five sentences under your framed chart:
 
-### Task 5: Create a Navigation Bar
-Open `05-navbar`, and try to make the following layout using flex. The boxes don't have to look exactly like the ones below, but do your best:
+1. **Audience:** who this is for and what they are deciding.
+2. **Message:** the one thing you want them to take away.
+3. **Emphasized:** what you made easy to see, and how.
+4. **Left out:** what you removed or downplayed, and why that is defensible.
+5. **Cannot show:** what this chart still cannot show, such as water use, which most sites do not disclose.
 
-<img class="screenshot-lg" src="/spring2027/images/labs/lab04/exercise05.png" />
+## Gallery Walk (about 15 minutes)
+Post your framed chart, grouped by audience card. Walk the room. For each audience group, note one way the charts differ and one thing they all share. Then compare groups: which differences come from the audience rather than the data?
 
-Hints:
+{% no-number %}
+## What to Turn In
+Publish your workbook to Tableau Public and submit the link in Canvas. It should include the corrected Tufte sheet with your problem sentences, the fixed data center chart with your list of changes, and the framed version with your rationale.
 
-* Both the `nav` and `ul` elements will need to be put into flex mode.
-* Use the Chrome inspector to adjust the alignment properties.
-* To turn the bullets off, set the `ul` tag's `list-style-type` property to `none`.
-
-### Task 6: Create this layout
-
-Open `06-grid`, and try to make the following layout using CSS Grid. You should not need to modify the HTML file. Note that the gridlines are just for demonstration, but they won’t actually be visible.
-
-<img class="screenshot-sm" src="/spring2027/images/labs/lab04/exercise06b.png" />
-
-**Note:** You do NOT have to center the text inside of each section unless you want to.
-Check out the <a href="../resources/css-grid" target="_blank">CSS Grid</a> documentation for help.
-
-### Task 7: Create the Taco Temple layout
-
-Open `07-tacotemple`, and try to make the following layout using CSS Grid. You should only have to edit the CSS file. 
-
-<img class="screenshot-lg" src="/spring2027/images/labs/lab04/tacotemple01.png" />
-
-**A few hints:**
-The `main` container is a grid with two columns -- no rows specified). See grid lines: 
-
-<img class="screenshot-lg" src="/spring2027/images/labs/lab04/tacotemple02.png" />
-
-The `section` container is also a grid with two columns. See grid lines: 
-
-<img class="screenshot-sm" src="/spring2027/images/labs/lab04/tacotemple03.png" />
-
-## What to turn in
-Please create a link from your homepage to your completed in class (see Sarah's homepage: <a href="https://vanwars.github.io/mser521/" target="_blank">https://vanwars.github.io/mser521/</a> for an example). Then, commit and push all of your edits to GitHub and, paste a link to your GitHub Repository and to your GitHub pages in the Moodle submission.
+{% no-number %}
+## Evaluation Criteria
+- The Tufte rebuild fixes every checklist problem that applies to its chart, with one sentence per fix.
+- The fixed data center chart separates or labels megawatt types and site status, uses meaningful sorting and color, and has an accurate headline.
+- The framed version changes at least one of title, comparison, filter, or unit for the assigned audience, and stays honest.
+- The rationale covers audience, message, what is emphasized, what is left out, and what the chart cannot show.
