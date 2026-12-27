@@ -1,0 +1,133 @@
+{
+  "quizName": "Python 1: Variables, Types & Operators",
+  "start_date": "2027-02-09",
+  "notes": "Take after completing notebooks 01 and 02",
+  "draft": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What are the types of these four values, in order: `76.1`, `2024`, `\"July\"`, `False`?",
+      "options": [
+        "`int`, `int`, `str`, `str`",
+        "`float`, `int`, `str`, `bool`",
+        "`float`, `float`, `str`, `bool`",
+        "`str`, `int`, `str`, `bool`"
+      ],
+      "correct": 1,
+      "explanation": "A number with a decimal point is a `float` and a whole number is an `int`. Text in quotes is a `str`. `True` and `False` (capitalized, no quotes) are `bool` values."
+    },
+    {
+      "id": "q2",
+      "question": "What does this code print?\n\n```python\nraw_temp = \"76.1\"\nprint(type(raw_temp))\n```",
+      "options": [
+        "`<class 'float'>`",
+        "`<class 'int'>`",
+        "`<class 'str'>`",
+        "`<class 'bool'>`"
+      ],
+      "correct": 2,
+      "explanation": "The quotes make `\"76.1\"` text, even though it looks like a number. Values read from a CSV file often arrive this way and need to be converted before you can do math with them."
+    },
+    {
+      "id": "q3",
+      "question": "What is the type of `is_above_normal` in each line?\n\n```python\nis_above_normal = False    # line A\nis_above_normal = \"False\"  # line B\n```",
+      "options": [
+        "Both are `bool`",
+        "Both are `str`",
+        "Line A is `str` and line B is `bool`",
+        "Line A is `bool` and line B is `str`"
+      ],
+      "correct": 3,
+      "explanation": "`False` without quotes is a Boolean. Wrapping it in quotes turns it into the five-letter string `\"False\"`."
+    },
+    {
+      "id": "q4",
+      "question": "What does this code print?\n\n```python\nmonth = \"July\"\nyear = 2024\navg_temp_f = 76.1\nprint(f\"{month} {year}: {avg_temp_f}°F\")\n```",
+      "options": [
+        "`July 2024: 76.1°F`",
+        "`{month} {year}: {avg_temp_f}°F`",
+        "`month year: avg_temp_f°F`",
+        "An error, because `year` is an `int` and the rest is text"
+      ],
+      "correct": 0,
+      "explanation": "The `f` before the quotes makes it an f-string. Python replaces each `{name}` with that variable's value and handles numbers for you, so no conversion is needed."
+    },
+    {
+      "id": "q5",
+      "question": "Why does this line raise a `TypeError`?\n\n```python\n\"76.1\" + 5\n```",
+      "options": [
+        "`76.1` is too large to add to `5`",
+        "`\"76.1\"` is a string, and Python will not add text to a number",
+        "You can only add two `int` values",
+        "`+` only works inside a `print()` call"
+      ],
+      "correct": 1,
+      "explanation": "Python does not guess whether you meant math or text. Convert first: `float(\"76.1\") + 5` gives `81.1`."
+    },
+    {
+      "id": "q6",
+      "question": "Maine's FIPS state code arrives as text: `raw_state_code = \"23\"`. Which line stores it as a whole number?",
+      "options": [
+        "`state_code = str(raw_state_code)`",
+        "`state_code = float(raw_state_code)`",
+        "`state_code = int(raw_state_code)`",
+        "`state_code = raw_state_code + 0`"
+      ],
+      "correct": 2,
+      "explanation": "`int()` converts to a whole number. `float()` would give `23.0`, and `str()` leaves it as text. Adding `0` to a string raises a `TypeError`."
+    },
+    {
+      "id": "q7",
+      "question": "`label = \"Year: \" + 2024` raises an error. Which fix works?",
+      "options": [
+        "`label = \"Year: \" + int(2024)`",
+        "`label = \"Year: \" + float(\"2024\")`",
+        "`label = str(\"Year: \") + 2024`",
+        "`label = \"Year: \" + str(2024)`"
+      ],
+      "correct": 3,
+      "explanation": "To join with `+`, both sides must be strings, so the number needs `str()`. An f-string also works: `f\"Year: {2024}\"`."
+    },
+    {
+      "id": "q8",
+      "question": "What do these three expressions evaluate to, in order?\n\n```python\n5 / 2\n5 // 2\n5 % 2\n```",
+      "options": [
+        "`2.5`, `2`, `1`",
+        "`2`, `2`, `1`",
+        "`2.5`, `2.5`, `0`",
+        "`2`, `2.5`, `1`"
+      ],
+      "correct": 0,
+      "explanation": "`/` always returns a `float`, even for `10 / 2` (which gives `5.0`). `//` keeps only the whole-number part, and `%` gives the remainder."
+    },
+    {
+      "id": "q9",
+      "question": "What does the last line print?\n\n```python\ncumulative_rain_in = 0.0\ncumulative_rain_in += 3.51  # January\ncumulative_rain_in += 0.61  # February\ncumulative_rain_in += 2.77  # March\nprint(round(cumulative_rain_in, 2))\n```",
+      "options": [
+        "`2.77`",
+        "`3.51`",
+        "`6.89`",
+        "`0.0`"
+      ],
+      "correct": 2,
+      "explanation": "`total += x` is short for `total = total + x`, so each line adds to the running total: 3.51 + 0.61 + 2.77 = 6.89."
+    },
+    {
+      "id": "q10",
+      "type": "select-all",
+      "question": "Which of these lines run without an error? Select all that apply.",
+      "options": [
+        "`float(\"76.1\") + 5`",
+        "`\"76.1\" + 5`",
+        "`\"Year: \" + str(2024)`",
+        "`int(\"23\") * 2`"
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Each working line converts first, so both sides of the operator have compatible types. `\"76.1\" + 5` mixes a string and a number, which raises a `TypeError`."
+    }
+  ]
+}

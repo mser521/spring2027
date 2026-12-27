@@ -1,0 +1,152 @@
+{
+  "quizName": "Charts: Choosing a Chart Type",
+  "start_date": "2027-02-18",
+  "notes": "Take after reviewing Visualization Examples 01–06",
+  "draft": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "You want to compare total annual precipitation across eight weather stations with long names, such as \"Caribou Municipal Airport.\" Which chart works best?",
+      "options": [
+        "A pie chart with one slice per station",
+        "A horizontal bar chart sorted from wettest to driest",
+        "A line chart with one point per station",
+        "A scatter plot"
+      ],
+      "correct": 1,
+      "explanation": "Bars compare amounts across categories. Horizontal bars leave room for long labels, and sorting makes the ranking easy to read."
+    },
+    {
+      "id": "q2",
+      "question": "You want to compare average temperatures for five stations, which range from 41°F to 47°F. A bar chart would have to start at 0°F, so the differences would barely show. Which chart avoids that problem?",
+      "options": [
+        "A dot plot",
+        "A stacked bar chart",
+        "A pie chart",
+        "A treemap"
+      ],
+      "correct": 0,
+      "explanation": "A bar's length is read from zero, so bars should start at zero. A dot plot shows only the position of each value, so its axis can zoom in on the range where the differences are."
+    },
+    {
+      "id": "q3",
+      "question": "You want to show the mean temperature for each of six stations in each of the 12 months, so readers can spot seasonal patterns across all stations at once. Which chart fits?",
+      "options": [
+        "Six separate pie charts",
+        "A single histogram",
+        "A slopegraph",
+        "A heatmap with stations as rows and months as columns"
+      ],
+      "correct": 3,
+      "explanation": "A heatmap encodes each station-and-month value as a color in a grid, so a large table of values can be scanned for patterns."
+    },
+    {
+      "id": "q4",
+      "question": "You want to see the spread of one station's monthly temperatures: where most values fall and whether any are unusual. Which chart shows that?",
+      "options": [
+        "A pie chart",
+        "A choropleth map",
+        "A histogram",
+        "A grouped bar chart"
+      ],
+      "correct": 2,
+      "explanation": "A histogram counts how many observations fall in each bin, which shows the shape, spread and outliers of one continuous variable."
+    },
+    {
+      "id": "q5",
+      "question": "You want to compare the distribution of monthly temperatures across the four seasons, side by side. Which chart fits best?",
+      "options": [
+        "A pie chart of the four seasons",
+        "A bar chart of the four seasonal averages",
+        "A boxplot or violin plot with one box or violin per season",
+        "A single line chart"
+      ],
+      "correct": 2,
+      "explanation": "Boxplots and violins summarize a whole distribution for each group, so you can compare medians, spread and outliers. A bar of averages hides the spread."
+    },
+    {
+      "id": "q6",
+      "question": "Which question does an ECDF (empirical cumulative distribution function) plot answer most directly?",
+      "options": [
+        "Which station had the highest total precipitation?",
+        "What fraction of months were this cold or colder?",
+        "How did one station change between 2020 and 2024?",
+        "Which state warmed the most?"
+      ],
+      "correct": 1,
+      "explanation": "An ECDF shows the share of observations at or below each value, so you can read off the fraction of months at or below a given temperature."
+    },
+    {
+      "id": "q7",
+      "question": "You want to show how each station's precipitation splits across the four seasons, so that a dry station and a wet station can be compared fairly. Which chart fits?",
+      "options": [
+        "A 100% stacked bar chart",
+        "A stacked bar chart of the raw totals",
+        "A scatter plot",
+        "A histogram"
+      ],
+      "correct": 0,
+      "explanation": "In a 100% stacked bar every bar has the same length, so you compare each station's seasonal shares regardless of its total. A raw stacked bar mixes the shares with the totals."
+    },
+    {
+      "id": "q8",
+      "question": "When is a pie chart a reasonable choice?",
+      "options": [
+        "When comparing 15 categories with similar values",
+        "When showing change over time",
+        "When showing a few parts of one whole, such as four sectors' shares of emissions",
+        "When showing the relationship between two variables"
+      ],
+      "correct": 2,
+      "explanation": "A pie chart shows shares of a single total and works only with a few slices. With many similar slices, the angles are hard to compare."
+    },
+    {
+      "id": "q9",
+      "question": "You want to know whether higher-elevation stations have lower mean temperatures, using 30 stations. Which chart fits?",
+      "options": [
+        "A pie chart of elevations",
+        "A scatter plot of elevation against mean temperature, optionally with a fitted line",
+        "A stacked bar chart",
+        "A choropleth map"
+      ],
+      "correct": 1,
+      "explanation": "A scatter plot shows how two continuous variables relate. A fitted line summarizes the overall direction of the relationship."
+    },
+    {
+      "id": "q10",
+      "question": "You want to show each of 10 stations' average temperature in 2020 and in 2024, so readers can see which stations warmed and by how much. Which chart is designed for exactly two time points?",
+      "options": [
+        "A histogram",
+        "A treemap",
+        "A donut chart",
+        "A slopegraph"
+      ],
+      "correct": 3,
+      "explanation": "A slopegraph connects each item's value at the first time point to its value at the second, so the slope of each line shows the direction and size of the change."
+    },
+    {
+      "id": "q11",
+      "question": "You are coloring a map of states by how much each warmed compared with the national average. Some states are above average and some are below. Which color scale fits?",
+      "options": [
+        "A sequential scale from light to dark",
+        "A diverging scale with a neutral color at the average",
+        "One color for every state",
+        "Random colors so neighboring states look different"
+      ],
+      "correct": 1,
+      "explanation": "A diverging scale has a meaningful midpoint, with two contrasting colors for values above and below it. A sequential scale suits values that only go up from a minimum."
+    },
+    {
+      "id": "q12",
+      "question": "A dot-and-whisker plot shows each station's mean temperature with a 95% confidence interval. Station A's whiskers do not overlap Station B's. What does that suggest?",
+      "options": [
+        "The two stations have exactly the same mean",
+        "The data contains an error",
+        "The chart should have used a pie chart",
+        "There is probably a real difference between the two stations' means"
+      ],
+      "correct": 3,
+      "explanation": "Each interval is a range of plausible values for the mean. When the intervals do not overlap, a real difference is likely. Overlapping intervals call for more caution."
+    }
+  ]
+}

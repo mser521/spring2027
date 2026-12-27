@@ -1,0 +1,140 @@
+{
+  "quizName": "Python 7: pandas Loading, Selecting & Filtering",
+  "start_date": "2027-02-16",
+  "notes": "Take after completing notebook 08",
+  "draft": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "`ME_Avg_Temp.csv` starts like this:\n\n```text\nMaine Statewide Average Temperature (NOAA nClimDiv)\nUnits: Degrees Fahrenheit\nBase Period: 1901-2000\nDate,Value,Anomaly\n190101,34.0,+4.61\n```\n\nWhy does the notebook read it with `pd.read_csv(\"ME_Avg_Temp.csv\", skiprows=3)`?",
+      "options": [
+        "To skip the first 3 years of data",
+        "To skip the 3 description lines so that `Date,Value,Anomaly` is read as the header",
+        "To keep only 3 columns",
+        "To read only the first 3 rows"
+      ],
+      "correct": 1,
+      "explanation": "pandas treats the first line it reads as the column names. Skipping the 3 metadata lines makes `Date,Value,Anomaly` the header row."
+    },
+    {
+      "id": "q2",
+      "question": "`temp` holds the five rows below. What is `temp.shape`?\n\n```text\n     Date  temp_f  anomaly_f\n0  202405    68.0       3.77\n1  202406    75.8       2.83\n2  202407    76.1      -1.56\n3  202408    75.8      -0.18\n4  202409    69.8       1.56\n```",
+      "options": [
+        "`(3, 5)`",
+        "`(5, 4)`",
+        "`(5, 3)`",
+        "`15`"
+      ],
+      "correct": 2,
+      "explanation": "`shape` gives `(rows, columns)`. The numbers on the left are the row index, not a column, so the table has 5 rows and 3 columns."
+    },
+    {
+      "id": "q3",
+      "question": "What does `temp.head()` show?",
+      "options": [
+        "The column names only",
+        "The first 5 rows",
+        "The last 5 rows",
+        "The type of each column"
+      ],
+      "correct": 1,
+      "explanation": "`head()` shows the first 5 rows and `tail()` shows the last 5. `columns` lists the names and `dtypes` shows each column's type."
+    },
+    {
+      "id": "q4",
+      "question": "`temp.dtypes` prints the following. What kind of data is in a column listed as `object`?\n\n```text\nDate           int64\ntemp_f       float64\nstation       object\n```",
+      "options": [
+        "Whole numbers",
+        "Decimal numbers",
+        "Dates",
+        "Text"
+      ],
+      "correct": 3,
+      "explanation": "pandas shows `int64` for whole numbers, `float64` for decimal numbers, and `object` for text."
+    },
+    {
+      "id": "q5",
+      "question": "`temp` has the columns `Date`, `temp_f` and `anomaly_f`. Which line selects the `Date` and `temp_f` columns together as a table?",
+      "options": [
+        "`temp[[\"Date\", \"temp_f\"]]`",
+        "`temp[\"Date\", \"temp_f\"]`",
+        "`temp[\"Date\"][\"temp_f\"]`",
+        "`temp(\"Date\", \"temp_f\")`"
+      ],
+      "correct": 0,
+      "explanation": "To select several columns, put a list of names inside the brackets, which gives the double brackets. The result is a DataFrame. A single name, like `temp[\"temp_f\"]`, gives one column (a Series)."
+    },
+    {
+      "id": "q6",
+      "question": "The original columns are `Date`, `Value` and `Anomaly`. What are the column names after this line?\n\n```python\ntemp = temp.rename(columns={\"Value\": \"temp_f\", \"Anomaly\": \"anomaly_f\"})\n```",
+      "options": [
+        "`['Date', 'Value', 'Anomaly']`",
+        "`['temp_f', 'anomaly_f']`",
+        "`['Date', 'temp_f', 'anomaly_f']`",
+        "`['Value', 'temp_f', 'Anomaly', 'anomaly_f']`"
+      ],
+      "correct": 2,
+      "explanation": "The dictionary maps each old name to its new name. Columns not in the dictionary, like `Date`, keep their names."
+    },
+    {
+      "id": "q7",
+      "question": "Using this `temp` table, how many rows does `hot_months` have?\n\n```text\n     Date  temp_f  anomaly_f\n0  202405    68.0       3.77\n1  202406    75.8       2.83\n2  202407    76.1      -1.56\n3  202408    75.8      -0.18\n4  202409    69.8       1.56\n```\n\n```python\nhot_months = temp[temp[\"temp_f\"] > 70]\n```",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "1"
+      ],
+      "correct": 1,
+      "explanation": "A filter keeps the rows where the condition is `True`. June (75.8), July (76.1) and August (75.8) are above 70; May (68.0) and September (69.8) are not."
+    },
+    {
+      "id": "q8",
+      "question": "`temp` has the columns `Date`, `temp_f` and `anomaly_f`. Which line keeps months that are warmer than 70°F and also at least 1°F above average?",
+      "options": [
+        "`temp[temp[\"temp_f\"] > 70 and temp[\"anomaly_f\"] >= 1]`",
+        "`temp[(temp[\"temp_f\"] > 70) | (temp[\"anomaly_f\"] >= 1)]`",
+        "`temp[temp[\"temp_f\"] > 70 & temp[\"anomaly_f\"] >= 1]`",
+        "`temp[(temp[\"temp_f\"] > 70) & (temp[\"anomaly_f\"] >= 1)]`"
+      ],
+      "correct": 3,
+      "explanation": "On whole columns, use `&` for and and `|` for or, and wrap each condition in parentheses. Plain `and` does not work on columns, and without parentheses Python groups the `&` incorrectly."
+    },
+    {
+      "id": "q9",
+      "question": "Using this `temp` table, how many rows does the filter below keep?\n\n```text\n     Date  temp_f  anomaly_f\n0  202405    68.0       3.77\n1  202406    75.8       2.83\n2  202407    76.1      -1.56\n3  202408    75.8      -0.18\n4  202409    69.8       1.56\n```\n\n```python\ntemp[(temp[\"temp_f\"] > 70) & (temp[\"anomaly_f\"] >= 1)]\n```",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "0"
+      ],
+      "correct": 0,
+      "explanation": "Both conditions must be `True`. Of the three months above 70°F, only June (anomaly 2.83) is also at least 1°F above average."
+    },
+    {
+      "id": "q10",
+      "question": "Why does the notebook convert the `Date` column (values like `202407`) with `pd.to_datetime(temp[\"Date\"].astype(str), format=\"%Y%m\")`?",
+      "options": [
+        "So pandas treats each value as a real date that it can sort, filter by date, and plot on a time axis",
+        "To round the temperatures",
+        "To remove the `Date` column",
+        "To turn the dates into text"
+      ],
+      "correct": 0,
+      "explanation": "As a number, `202407` is just a large integer. Converting it with `format=\"%Y%m\"` (a 4-digit year followed by a 2-digit month) makes it July 2024, so a filter like `temp[\"date\"] >= \"2020-01-01\"` works."
+    },
+    {
+      "id": "q11",
+      "question": "In this Plotly Express chart, which argument sets the axis titles?\n\n```python\nfig = px.line(\n    temp,\n    x=\"date\",\n    y=\"temp_f\",\n    title=\"Maine statewide average temperature, 1901-2024\",\n    labels={\"date\": \"Month\", \"temp_f\": \"Average temperature (°F)\"},\n)\n```",
+      "options": [
+        "`x` and `y`",
+        "`title`",
+        "`labels`",
+        "`temp`"
+      ],
+      "correct": 2,
+      "explanation": "`x` and `y` choose which columns to plot, and `title` sets the chart title. `labels` maps each column name to the text shown on its axis."
+    }
+  ]
+}

@@ -62,6 +62,23 @@ function formatDate(dateString: string): string {
     return `Week ${weeksDiff}`;
   }
 
+function todayISO(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'America/New_York',
+  }).format(new Date());
+}
+
+function daysLeft(dueDate: string | undefined, today: string): string {
+  if (!dueDate) return '';
+  const days = Math.round((Date.parse(dueDate) - Date.parse(today)) / 86_400_000);
+  if (days < 0) return 'Passed';
+  if (days === 0) return 'Today';
+  return `${days} ${days === 1 ? 'day' : 'days'}`;
+}
+
 /**
  * Scroll offset for anchor links and TOC highlighting.
  * 
@@ -247,5 +264,5 @@ function scrollWindowToElement(
   });
 }
 
-export { formatDate, getWeek };
+export { formatDate, getWeek, todayISO, daysLeft };
 export { BASE_PATH, stripBasePath, withBasePath } from './base-path';

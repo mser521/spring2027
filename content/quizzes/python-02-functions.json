@@ -1,0 +1,169 @@
+{
+  "quizName": "Python 2: Functions",
+  "start_date": "2027-02-09",
+  "notes": "Take after completing notebook 02",
+  "draft": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "This function has no parameters. Which line calls it?\n\n```python\ndef show_message():\n    print(\"Loading Maine climate observations...\")\n```",
+      "options": [
+        "`show_message`",
+        "`show_message()`",
+        "`def show_message()`",
+        "`show_message(\"Loading\")`"
+      ],
+      "correct": 1,
+      "explanation": "A call always needs parentheses, even when there is nothing to put inside them. Writing `show_message` without parentheses only names the function, and passing `\"Loading\"` raises an error because the function takes no arguments."
+    },
+    {
+      "id": "q2",
+      "question": "What prints when you run this cell?\n\n```python\ndef show_message():\n    print(\"Loading Maine climate observations...\")\n```",
+      "options": [
+        "`Loading Maine climate observations...`",
+        "`show_message`",
+        "Nothing",
+        "An error, because the function was never called"
+      ],
+      "correct": 2,
+      "explanation": "`def` only defines the recipe. The code inside the function runs when you call `show_message()`."
+    },
+    {
+      "id": "q3",
+      "question": "This function has one parameter. What does the last line print?\n\n```python\ndef in_to_mm(inches):\n    return round(inches * 25.4, 2)\n\nprint(in_to_mm(2))\n```",
+      "options": [
+        "`2`",
+        "`25.4`",
+        "`inches * 25.4`",
+        "`50.8`"
+      ],
+      "correct": 3,
+      "explanation": "The argument `2` is stored in the parameter `inches`, so the function returns `round(2 * 25.4, 2)`, which is `50.8`."
+    },
+    {
+      "id": "q4",
+      "question": "What happens when you run the last line?\n\n```python\ndef in_to_mm(inches):\n    return round(inches * 25.4, 2)\n\nin_to_mm()\n```",
+      "options": [
+        "It raises a `TypeError` because the required argument `inches` is missing",
+        "It returns `0`",
+        "It returns `25.4`",
+        "It returns `None`"
+      ],
+      "correct": 0,
+      "explanation": "Each parameter without a default value must get an argument. Python stops with a message like `missing 1 required positional argument: 'inches'`."
+    },
+    {
+      "id": "q5",
+      "question": "In this code, which is the parameter and which is the argument?\n\n```python\ndef in_to_mm(inches):\n    return round(inches * 25.4, 2)\n\nprecip_mm = in_to_mm(5.52)\n```",
+      "options": [
+        "`inches` is the parameter; `5.52` is the argument",
+        "`5.52` is the parameter; `inches` is the argument",
+        "`in_to_mm` is the parameter; `precip_mm` is the argument",
+        "They are two names for the same thing"
+      ],
+      "correct": 0,
+      "explanation": "A parameter is the placeholder named when you define the function. An argument is the actual value you pass in when you call it."
+    },
+    {
+      "id": "q6",
+      "question": "Arguments are matched to parameters in order. What does this print?\n\n```python\ndef temp_anomaly(observed_f, baseline_f):\n    return round(observed_f - baseline_f, 2)\n\nprint(temp_anomaly(77.66, 76.1))\n```",
+      "options": [
+        "`-1.56`",
+        "`1.56`",
+        "`153.76`",
+        "An error, because the arguments are in the wrong order"
+      ],
+      "correct": 1,
+      "explanation": "The first argument goes to the first parameter, so `observed_f` is `77.66` and `baseline_f` is `76.1`. Python does not know the values are swapped; it computes `77.66 - 76.1`. The July anomaly should be `temp_anomaly(76.1, 77.66)`, which gives `-1.56`."
+    },
+    {
+      "id": "q7",
+      "question": "To average two monthly temperatures, add them together, then divide by 2. For example, the average of 30°F and 50°F is (30 + 50) ÷ 2 = 40°F.\n\nWhich version follows these steps?\n\n```python\n# Version A\ndef average_temp(temp1, temp2):\n    return temp1 + temp2 / 2\n\n# Version B\ndef average_temp(temp1, temp2):\n    return (temp1 + temp2) / 2\n```",
+      "options": [
+        "Version A",
+        "Version B",
+        "Both versions",
+        "Neither version"
+      ],
+      "correct": 1,
+      "explanation": "Python divides before it adds, so Version A computes `temp2 / 2` first: `30 + 50 / 2` is `55.0`. The parentheses in Version B make the addition happen first, giving `40.0`."
+    },
+    {
+      "id": "q8",
+      "question": "`decimals` has a default value. What do the two `print` lines show?\n\n```python\ndef f_to_c(temp_f, decimals=2):\n    return round((temp_f - 32) * 5 / 9, decimals)\n\nprint(f_to_c(76.1))\nprint(f_to_c(76.1, 0))\n```",
+      "options": [
+        "`24.5` then `24.0`",
+        "`24.5` then `24.5`",
+        "An error, then `24.0`",
+        "`24.0` then `24.5`"
+      ],
+      "correct": 0,
+      "explanation": "When you leave out an argument for a parameter with a default, Python uses the default, so the first call rounds to 2 decimals. The second call passes `0`, which replaces the default."
+    },
+    {
+      "id": "q9",
+      "question": "Which call raises an error?\n\n```python\ndef f_to_c(temp_f, decimals=2):\n    return round((temp_f - 32) * 5 / 9, decimals)\n```",
+      "options": [
+        "`f_to_c(32)`",
+        "`f_to_c(32, 1)`",
+        "`f_to_c(98.6, 3)`",
+        "`f_to_c()`"
+      ],
+      "correct": 3,
+      "explanation": "Only `decimals` has a default. `temp_f` is required, so calling the function with no arguments raises a `TypeError`."
+    },
+    {
+      "id": "q10",
+      "question": "Because `temp_anomaly` returns its result, you can keep using it. What does this print?\n\n```python\ndef temp_anomaly(observed_f, baseline_f):\n    return round(observed_f - baseline_f, 2)\n\nanomaly = temp_anomaly(76.1, 77.66)\nprint(anomaly * 2)\n```",
+      "options": [
+        "`-1.56`",
+        "`-3.12`",
+        "`None`",
+        "An error, because you cannot multiply a function"
+      ],
+      "correct": 1,
+      "explanation": "`return` hands `-1.56` back to the caller, where it is stored in `anomaly`. From then on `anomaly` is an ordinary `float`, so `anomaly * 2` is `-3.12`."
+    },
+    {
+      "id": "q11",
+      "question": "What does this code print?\n\n```python\ndef c_to_f(temp_c):\n    return round(temp_c * 9 / 5 + 32, 2)\n    print(\"Converted!\")\n\nprint(c_to_f(20))\n```",
+      "options": [
+        "`Converted!` then `68.0`",
+        "`68.0` then `Converted!`",
+        "`68.0`",
+        "`Converted!`"
+      ],
+      "correct": 2,
+      "explanation": "`return` ends the function immediately, so the `print` line after it never runs. The only output is the returned value, printed by the outer `print`."
+    },
+    {
+      "id": "q12",
+      "question": "This function has no return value. What is stored in `july_c`?\n\n```python\ndef f_to_c(temp_f):\n    print(round((temp_f - 32) * 5 / 9, 2))\n\njuly_c = f_to_c(76.1)\n```",
+      "options": [
+        "`24.5`",
+        "`None`",
+        "`\"24.5\"`",
+        "Nothing, because the code raises an error"
+      ],
+      "correct": 1,
+      "explanation": "This version prints 24.5 on screen but never uses `return`, so the function hands back `None`. Use `return` when you want to store the result or use it in another calculation."
+    },
+    {
+      "id": "q13",
+      "type": "select-all",
+      "question": "Which of these functions return a value you could store in a variable and use later? Select all that apply.\n\n```python\ndef a(inches):\n    return inches * 25.4\n\ndef b(inches):\n    print(inches * 25.4)\n\ndef c():\n    return \"Maine\"\n\ndef d(temp_f, decimals=2):\n    return round((temp_f - 32) * 5 / 9, decimals)\n```",
+      "options": [
+        "`a`",
+        "`b`",
+        "`c`",
+        "`d`"
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Any function with a `return` statement hands back a value, whether it has no parameters (`c`), one (`a`), or a default (`d`). Function `b` only prints, so it returns `None`."
+    }
+  ]
+}

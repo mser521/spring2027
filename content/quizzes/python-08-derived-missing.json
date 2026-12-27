@@ -1,0 +1,128 @@
+{
+  "quizName": "Python 8: Derived Columns & Missing Values",
+  "start_date": "2027-02-18",
+  "notes": "Take after completing notebook 09",
+  "draft": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "`temp` has a `date` column of real dates. The first row's date is July 1, 2024. What is the first value in the new `month` column?\n\n```python\ntemp[\"month\"] = temp[\"date\"].dt.month\n```",
+      "options": [
+        "`2024`",
+        "`\"July\"`",
+        "`7`",
+        "`1`"
+      ],
+      "correct": 2,
+      "explanation": "The `.dt` accessor pulls parts out of a date column. `.dt.month` gives the month as a number (1 to 12), and `.dt.year` gives the year."
+    },
+    {
+      "id": "q2",
+      "question": "For a row where `year` is `1987`, what value goes in the `decade` column?\n\n```python\ntemp[\"decade\"] = (temp[\"year\"] // 10) * 10\n```",
+      "options": [
+        "`198`",
+        "`1980`",
+        "`1990`",
+        "`198.7`"
+      ],
+      "correct": 1,
+      "explanation": "`1987 // 10` is `198`, because floor division drops the remainder. Multiplying by 10 gives `1980`."
+    },
+    {
+      "id": "q3",
+      "question": "What goes in the `season` column for a row where `month` is `12`?\n\n```python\nseason_by_month = {\n    12: \"Winter\", 1: \"Winter\", 2: \"Winter\",\n    3: \"Spring\", 4: \"Spring\", 5: \"Spring\",\n    6: \"Summer\", 7: \"Summer\", 8: \"Summer\",\n    9: \"Fall\", 10: \"Fall\", 11: \"Fall\",\n}\ntemp[\"season\"] = temp[\"month\"].map(season_by_month)\n```",
+      "options": [
+        "`\"Winter\"`",
+        "`\"Fall\"`",
+        "`12`",
+        "`NaN`"
+      ],
+      "correct": 0,
+      "explanation": "`.map()` looks up each value in the dictionary and puts the matching value in the new column. The key `12` maps to `\"Winter\"`."
+    },
+    {
+      "id": "q4",
+      "question": "The notebook labels months 12, 1 and 2 as Winter, and each row keeps the year from its own date. When you summarize by year and season, which months does December 2024 get grouped with?",
+      "options": [
+        "January and February 2025",
+        "January and February 2024",
+        "November 2024 only",
+        "It is left out of every season"
+      ],
+      "correct": 1,
+      "explanation": "The year comes from each row's own date, so December 2024 joins January and February 2024, not the winter that follows it. That is a reasonable choice but not the only one, so document choices like this in your lab."
+    },
+    {
+      "id": "q5",
+      "question": "`anomaly_f` holds these five values: `3.77`, `2.83`, `-1.56`, `-0.18`, `4.05`. What does the last line print?\n\n```python\ntemp[\"warm_anomaly\"] = temp[\"anomaly_f\"] >= 3.0\nprint(temp[\"warm_anomaly\"].sum())\n```",
+      "options": [
+        "`5`",
+        "`7.82`",
+        "`True`",
+        "`2`"
+      ],
+      "correct": 3,
+      "explanation": "The comparison makes a column of `True` and `False`. Python counts `True` as 1, so `.sum()` counts the rows where the condition holds: 3.77 and 4.05."
+    },
+    {
+      "id": "q6",
+      "question": "In this table, `-99.9` is a code that means no observation was recorded. Why is this mean wrong?\n\n```python\npractice = pd.DataFrame({\n    \"month\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\"],\n    \"temp_f\": [27.8, -99.9, 45.3, -99.9],\n})\nprint(round(practice[\"temp_f\"].mean(), 2))   # prints -31.68\n```",
+      "options": [
+        "`round()` changed the result",
+        "The two `-99.9` codes are averaged as if they were real temperatures",
+        "`.mean()` cannot handle negative numbers",
+        "The table needs more rows"
+      ],
+      "correct": 1,
+      "explanation": "pandas does not know that `-99.9` is a code, so it averages it like any other number and drags the result far below any real temperature."
+    },
+    {
+      "id": "q7",
+      "question": "After replacing the code with `NaN`, what do the two `print` lines show?\n\n```python\npractice = pd.DataFrame({\n    \"month\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\"],\n    \"temp_f\": [27.8, -99.9, 45.3, -99.9],\n})\npractice[\"temp_f\"] = practice[\"temp_f\"].replace(-99.9, np.nan)\nprint(practice[\"temp_f\"].isna().sum())\nprint(round(practice[\"temp_f\"].mean(), 2))\n```",
+      "options": [
+        "`2` then `36.55`",
+        "`0` then `-31.68`",
+        "`2` then `18.28`",
+        "`4` then `NaN`"
+      ],
+      "correct": 0,
+      "explanation": "`.isna()` marks the missing values and `.sum()` counts them. `.mean()` skips `NaN`, so it averages only 27.8 and 45.3."
+    },
+    {
+      "id": "q8",
+      "question": "How many rows does `practice.dropna()` return?\n\n```python\npractice = pd.DataFrame({\n    \"month\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\"],\n    \"temp_f\": [27.8, -99.9, 45.3, -99.9],\n})\npractice[\"temp_f\"] = practice[\"temp_f\"].replace(-99.9, np.nan)\nprint(len(practice.dropna()))\n```",
+      "options": [
+        "4",
+        "0",
+        "2",
+        "1"
+      ],
+      "correct": 2,
+      "explanation": "`dropna()` removes every row that contains a missing value, so only January and March are left. It returns a new table and does not change `practice` unless you assign the result."
+    },
+    {
+      "id": "q9",
+      "question": "Why is `practice.fillna({\"temp_f\": 0})` a poor choice for missing temperatures?",
+      "options": [
+        "`fillna()` only works on text columns",
+        "It deletes the rows instead of filling them",
+        "0°F is a real temperature, so the filled months would look extremely cold",
+        "It is a fine choice; 0 is the standard way to mark missing data"
+      ],
+      "correct": 2,
+      "explanation": "Filling with 0 turns \"no observation\" into a very cold reading, which distorts averages and charts. Leaving the value as `NaN` or dropping the row is usually more honest."
+    },
+    {
+      "id": "q10",
+      "question": "You want a chart that readers can hover over and zoom into on a web page, and a separate polished figure for a printed report. Which tools does the notebook use for each?",
+      "options": [
+        "Seaborn for the web chart; Plotly for the report",
+        "Plotly for the web chart; Seaborn (built on Matplotlib) for the report",
+        "Plotly for both",
+        "Seaborn for both"
+      ],
+      "correct": 1,
+      "explanation": "Plotly makes interactive charts with hover, zoom and pan. Seaborn, built on Matplotlib, makes static figures suited to reports and papers."
+    }
+  ]
+}

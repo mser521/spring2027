@@ -1,0 +1,128 @@
+{
+  "quizName": "Python 6: Dictionaries & Records",
+  "start_date": "2027-02-16",
+  "notes": "Take after completing notebook 07",
+  "draft": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "In this dictionary, which part is the key and which is the value?\n\n```python\nreading = {\"temp_f\": 76.1}\n```",
+      "options": [
+        "`\"temp_f\"` is the key; `76.1` is the value",
+        "`76.1` is the key; `\"temp_f\"` is the value",
+        "`reading` is the key; `76.1` is the value",
+        "Both are keys"
+      ],
+      "correct": 0,
+      "explanation": "The key is the label before the colon, and the value is the data after it. You use the key to look up the value."
+    },
+    {
+      "id": "q2",
+      "question": "What does this code print?\n\n```python\njuly_2024 = {\n    \"date\": \"202407\",\n    \"temp_f\": 76.1,\n    \"precip_in\": 5.52,\n}\nprint(july_2024[\"temp_f\"])\n```",
+      "options": [
+        "`temp_f`",
+        "`76.1`",
+        "`\"202407\"`",
+        "`1`"
+      ],
+      "correct": 1,
+      "explanation": "Square brackets with a key look up that key's value. Unlike a list, a dictionary is looked up by label, not by position."
+    },
+    {
+      "id": "q3",
+      "question": "What happens when you run the last line?\n\n```python\njuly_2024 = {\n    \"date\": \"202407\",\n    \"temp_f\": 76.1,\n    \"precip_in\": 5.52,\n}\njuly_2024[\"humidity\"]\n```",
+      "options": [
+        "It returns `None`",
+        "It returns `0`",
+        "It raises a `KeyError`, because there is no `\"humidity\"` key",
+        "It adds a `\"humidity\"` key"
+      ],
+      "correct": 2,
+      "explanation": "Looking up a key that does not exist with square brackets stops the program with a `KeyError`. Use `.get()` when a key might be missing."
+    },
+    {
+      "id": "q4",
+      "question": "What does this code print?\n\n```python\njuly_2024 = {\n    \"date\": \"202407\",\n    \"temp_f\": 76.1,\n    \"precip_in\": 5.52,\n}\nprint(july_2024.get(\"humidity\", \"not recorded\"))\n```",
+      "options": [
+        "`humidity`",
+        "`None`",
+        "A `KeyError`",
+        "`not recorded`"
+      ],
+      "correct": 3,
+      "explanation": "`.get()` returns the value if the key exists. If it does not, `.get()` returns the default you gave it instead of raising an error."
+    },
+    {
+      "id": "q5",
+      "question": "What does this code print?\n\n```python\nreading = {\"date\": \"202407\", \"temp_f\": 76.1}\nreading[\"temp_f\"] = 76.2\nreading[\"station\"] = \"Maine Statewide\"\nprint(reading)\n```",
+      "options": [
+        "`{'date': '202407', 'temp_f': 76.2, 'station': 'Maine Statewide'}`",
+        "`{'date': '202407', 'temp_f': 76.1, 'temp_f': 76.2, 'station': 'Maine Statewide'}`",
+        "`{'date': '202407', 'temp_f': 76.1}`",
+        "A `KeyError`, because `\"station\"` did not exist"
+      ],
+      "correct": 0,
+      "explanation": "Assigning to an existing key replaces its value, because each key appears only once. Assigning to a new key adds it."
+    },
+    {
+      "id": "q6",
+      "question": "What does this code print?\n\n```python\nrec = {\"date\": \"202401\", \"temp_f\": 27.8}\nfor key, value in rec.items():\n    print(key, value)\n```",
+      "options": [
+        "`date` then `temp_f`",
+        "`202401` then `27.8`",
+        "`date 202401` then `temp_f 27.8`",
+        "`{'date': '202401', 'temp_f': 27.8}`"
+      ],
+      "correct": 2,
+      "explanation": "`.items()` gives each key and value as a pair, and `for key, value in ...` unpacks the pair into two variables on each pass."
+    },
+    {
+      "id": "q7",
+      "question": "`records` is a list of dictionaries, one per month. What does the last line print?\n\n```python\nrecords = [\n    {\"date\": \"202401\", \"temp_f\": 27.8, \"precip_in\": 3.51},\n    {\"date\": \"202402\", \"temp_f\": 45.3, \"precip_in\": 0.61},\n    {\"date\": \"202407\", \"temp_f\": 76.1, \"precip_in\": 5.52},\n]\nprint(records[1][\"temp_f\"])\n```",
+      "options": [
+        "`27.8`",
+        "`45.3`",
+        "`76.1`",
+        "A `KeyError`"
+      ],
+      "correct": 1,
+      "explanation": "`records[1]` is the second record (February), because list positions start at 0. Then `[\"temp_f\"]` looks up the temperature in that record."
+    },
+    {
+      "id": "q8",
+      "question": "What does this code print?\n\n```python\nrecords = [\n    {\"date\": \"202401\", \"temp_f\": 27.8, \"precip_in\": 3.51},\n    {\"date\": \"202402\", \"temp_f\": 45.3, \"precip_in\": 0.61},\n    {\"date\": \"202407\", \"temp_f\": 76.1, \"precip_in\": 5.52},\n]\ndriest = records[0]\nfor rec in records:\n    if rec[\"precip_in\"] < driest[\"precip_in\"]:\n        driest = rec\nprint(driest[\"date\"])\n```",
+      "options": [
+        "`202401`",
+        "`202407`",
+        "`0.61`",
+        "`202402`"
+      ],
+      "correct": 3,
+      "explanation": "The loop keeps whichever record has the smallest `precip_in` so far. February (0.61 in) is the driest, and the code prints that record's `date`."
+    },
+    {
+      "id": "q9",
+      "question": "This function builds and returns a dictionary. What does the last line print?\n\n```python\ndef make_record(date_code, temp_f):\n    return {\"date\": date_code, \"temp_f\": temp_f}\n\nrec = make_record(\"202412\", 37.8)\nprint(rec[\"temp_f\"])\n```",
+      "options": [
+        "`202412`",
+        "`37.8`",
+        "`temp_f`",
+        "`None`"
+      ],
+      "correct": 1,
+      "explanation": "The arguments fill the parameters, and the function returns a dictionary built from them. `rec[\"temp_f\"]` looks up the value stored under `\"temp_f\"`."
+    },
+    {
+      "id": "q10",
+      "question": "`csv.DictReader` gives you each CSV row as a dictionary, with every value stored as text:\n\n```python\nrow = {\"Date\": \"202401\", \"Value\": \"27.8\", \"Anomaly\": \"-1.59\"}\n```\n\nWhich line adds 1 to the temperature?",
+      "options": [
+        "`row[\"Value\"] + 1`",
+        "`float(row[\"Value\"]) + 1`",
+        "`row[Value] + 1`",
+        "`float(row) + 1`"
+      ],
+      "correct": 1,
+      "explanation": "`\"27.8\"` is a string, so it must be converted with `float()` before doing math. Keys also need quotes: `row[Value]` looks for a variable named `Value`."
+    }
+  ]
+}

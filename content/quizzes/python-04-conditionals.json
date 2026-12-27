@@ -1,0 +1,116 @@
+{
+  "quizName": "Python 4: Comparisons & Conditionals",
+  "start_date": "2027-02-11",
+  "notes": "Take after completing notebook 04",
+  "draft": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What does this code print?\n\n```python\nprint(27.8 <= 32)\nprint(45.3 == 45)\n```",
+      "options": [
+        "`True` then `True`",
+        "`False` then `False`",
+        "`True` then `False`",
+        "`False` then `True`"
+      ],
+      "correct": 2,
+      "explanation": "A comparison evaluates to `True` or `False`. 27.8 is less than or equal to 32, but 45.3 is not exactly equal to 45."
+    },
+    {
+      "id": "q2",
+      "question": "Which line checks whether `month` is `\"Jul\"`?",
+      "options": [
+        "`if month = \"Jul\":`",
+        "`if month == \"Jul\":`",
+        "`if \"Jul\":`",
+        "`if month != \"Jul\":`"
+      ],
+      "correct": 1,
+      "explanation": "`==` compares two values. A single `=` assigns a value to a variable and is an error inside an `if`. `!=` means not equal."
+    },
+    {
+      "id": "q3",
+      "question": "What does this code print?\n\n```python\ntemp = 61.3\nprint(temp > 32 and temp < 60)\n```",
+      "options": [
+        "`True`",
+        "`False`",
+        "`61.3`",
+        "An error"
+      ],
+      "correct": 1,
+      "explanation": "`and` is `True` only when both sides are `True`. `61.3 > 32` is `True`, but `61.3 < 60` is `False`, so the whole expression is `False`."
+    },
+    {
+      "id": "q4",
+      "question": "What does this code print?\n\n```python\nrain = 0.61\nprint(rain < 1.0 or rain > 5.0)\n```",
+      "options": [
+        "`True`",
+        "`False`",
+        "`0.61`",
+        "An error"
+      ],
+      "correct": 0,
+      "explanation": "`or` is `True` when at least one side is `True`. `0.61 < 1.0` is `True`, so it does not matter that `0.61 > 5.0` is `False`."
+    },
+    {
+      "id": "q5",
+      "question": "What does this code print?\n\n```python\ntemp = 76.1\nprint(not temp >= 60)\n```",
+      "options": [
+        "`True`",
+        "`76.1`",
+        "`False`",
+        "`60`"
+      ],
+      "correct": 2,
+      "explanation": "`temp >= 60` is `True`, and `not` flips it to `False`."
+    },
+    {
+      "id": "q6",
+      "question": "What does this code print?\n\n```python\nrain = 0.61\nif rain >= 5.0:\n    print(\"Heavy month\")\nprint(\"Done\")\n```",
+      "options": [
+        "`Heavy month` then `Done`",
+        "`Heavy month`",
+        "Nothing",
+        "`Done`"
+      ],
+      "correct": 3,
+      "explanation": "Only the indented line belongs to the `if`, so it is skipped when the condition is `False`. `print(\"Done\")` is not indented, so it always runs."
+    },
+    {
+      "id": "q7",
+      "question": "What does `classify_precip(3.51)` return?\n\n```python\ndef classify_precip(inches):\n    if inches < 0:\n        return \"Missing\"\n    elif inches < 2.5:\n        return \"Dry\"\n    elif inches < 5.0:\n        return \"Moderate\"\n    else:\n        return \"Heavy\"\n```",
+      "options": [
+        "`\"Dry\"`",
+        "`\"Moderate\"`",
+        "`\"Heavy\"`",
+        "`\"Missing\"`"
+      ],
+      "correct": 1,
+      "explanation": "Python checks each condition from the top. 3.51 is not below 0 or below 2.5, but it is below 5.0, so the `\"Moderate\"` branch runs."
+    },
+    {
+      "id": "q8",
+      "question": "Using the same function, what does `classify_precip(5.0)` return?\n\n```python\ndef classify_precip(inches):\n    if inches < 0:\n        return \"Missing\"\n    elif inches < 2.5:\n        return \"Dry\"\n    elif inches < 5.0:\n        return \"Moderate\"\n    else:\n        return \"Heavy\"\n```",
+      "options": [
+        "`\"Moderate\"`",
+        "`\"Dry\"`",
+        "`\"Heavy\"`",
+        "Nothing, because no condition matches exactly 5.0"
+      ],
+      "correct": 2,
+      "explanation": "`5.0 < 5.0` is `False`, so none of the conditions match and the `else` branch runs. Check boundary values like this one when you write conditions."
+    },
+    {
+      "id": "q9",
+      "question": "This function checks its conditions in the wrong order. What does it return for 27.8°F?\n\n```python\ndef classify_temp(temp_f):\n    if temp_f < 60:\n        return \"Mild\"\n    elif temp_f <= 32:\n        return \"Freezing\"\n    else:\n        return \"Warm\"\n\nprint(classify_temp(27.8))\n```",
+      "options": [
+        "`Mild`",
+        "`Freezing`",
+        "`Warm`",
+        "`Mild` then `Freezing`"
+      ],
+      "correct": 0,
+      "explanation": "Python runs only the first branch that is `True`. 27.8 is less than 60, so it returns `\"Mild\"` and never reaches the freezing check. Put the narrower condition (`<= 32`) first."
+    }
+  ]
+}

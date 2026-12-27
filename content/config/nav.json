@@ -16,6 +16,10 @@
     "label": "Assignments"
   },
   {
+    "href": "/quizzes",
+    "label": "Quizzes"
+  },
+  {
     "href": "/resources",
     "label": "Resources"
   }

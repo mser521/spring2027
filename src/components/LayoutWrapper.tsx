@@ -18,12 +18,12 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
                            pathname === '/syllabus' ||
                            pathname === '/assignments' ||
                            pathname.startsWith('/assignments/') ||
+                           pathname === '/quizzes' ||
                            pathname === '/resources' ||
                            pathname.startsWith('/resources/') ||
                            pathname === '/activities' ||
                            pathname.startsWith('/activities/');
-      const isListPage = pathname === '/quizzes' ||
-                        pathname === '/exams';
+      const isListPage = pathname === '/exams';
       
       if (isCoursePage) {
         mainElement.setAttribute('data-layout', 'course');

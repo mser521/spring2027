@@ -1,0 +1,120 @@
+{
+  "quizName": "Python 5: Loops, Accumulators & Filtering",
+  "start_date": "2027-02-11",
+  "notes": "Take after completing notebook 05",
+  "draft": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What does this code print?\n\n```python\nfor rain in [3.51, 0.61, 2.77]:\n    print(rain)\n```",
+      "options": [
+        "`[3.51, 0.61, 2.77]` on one line",
+        "`3.51`, `0.61` and `2.77`, each on its own line",
+        "`rain` three times",
+        "Only `2.77`"
+      ],
+      "correct": 1,
+      "explanation": "The loop runs its indented block once for each item. On each pass, `rain` holds the current item, so each value is printed in turn."
+    },
+    {
+      "id": "q2",
+      "question": "`temps` holds 12 monthly temperatures. How many times does `print` run?\n\n```python\nfor temp in temps:\n    print(temp)\n```",
+      "options": [
+        "1",
+        "11",
+        "12",
+        "13"
+      ],
+      "correct": 2,
+      "explanation": "A `for` loop runs once per item in the list, so 12 items means 12 passes."
+    },
+    {
+      "id": "q3",
+      "question": "What does this code print?\n\n```python\ntotal = 0\nfor rain in [3.51, 0.61, 2.77]:\n    total += rain\nprint(round(total, 2))\n```",
+      "options": [
+        "`2.77`",
+        "`0`",
+        "`3`",
+        "`6.89`"
+      ],
+      "correct": 3,
+      "explanation": "`total` starts at 0 before the loop, and each pass adds the current value. After three passes it holds 3.51 + 0.61 + 2.77."
+    },
+    {
+      "id": "q4",
+      "question": "What does this code print?\n\n```python\nprecip = [3.51, 0.61, 2.77, 5.69, 5.75, 4.88]\nheavy_count = 0\nfor rain in precip:\n    if rain >= 5.0:\n        heavy_count += 1\nprint(heavy_count)\n```",
+      "options": [
+        "`6`",
+        "`0`",
+        "`2`",
+        "`11.44`"
+      ],
+      "correct": 2,
+      "explanation": "The counter goes up by 1 only when the condition is `True`. Two values (5.69 and 5.75) are at least 5.0."
+    },
+    {
+      "id": "q5",
+      "question": "What does this code print?\n\n```python\nprecip = [3.51, 0.61, 2.77, 5.69, 5.75, 4.88]\nheavy_months = []\nfor rain in precip:\n    if rain >= 5.0:\n        heavy_months.append(rain)\nprint(heavy_months)\n```",
+      "options": [
+        "`[5.69, 5.75]`",
+        "`[3.51, 0.61, 2.77, 4.88]`",
+        "`[]`",
+        "`2`"
+      ],
+      "correct": 0,
+      "explanation": "Filtering starts with an empty list and uses `.append()` to add only the items that match the condition."
+    },
+    {
+      "id": "q6",
+      "question": "What does this code print?\n\n```python\ntemps = [27.8, 32.0, 45.3, 37.8]\nfreezing_count = 0\nfor temp in temps:\n    if temp <= 32:\n        freezing_count += 1\nprint(freezing_count)\n```",
+      "options": [
+        "`1`",
+        "`2`",
+        "`0`",
+        "`4`"
+      ],
+      "correct": 1,
+      "explanation": "`<=` includes the boundary, so both 27.8 and 32.0 count. With `<` instead, only 27.8 would count."
+    },
+    {
+      "id": "q7",
+      "question": "What does this code print?\n\n```python\ntemps = [27.8, 45.3, 76.1, 58.6]\nwarmest = temps[0]\nfor temp in temps:\n    if temp > warmest:\n        warmest = temp\nprint(warmest)\n```",
+      "options": [
+        "`27.8`",
+        "`58.6`",
+        "`76.1`",
+        "`4`"
+      ],
+      "correct": 2,
+      "explanation": "`warmest` starts at the first value. Each time the loop finds a larger value it replaces `warmest`, so at the end it holds the largest one."
+    },
+    {
+      "id": "q8",
+      "question": "This code is supposed to count the heavy months, but it prints `0`. Why?\n\n```python\nprecip = [5.69, 5.75, 4.88]\nfor rain in precip:\n    heavy_count = 0\n    if rain >= 5.0:\n        heavy_count += 1\nprint(heavy_count)\n```",
+      "options": [
+        "`5.69` and `5.75` are not at least 5.0",
+        "`heavy_count = 0` is inside the loop, so the count resets on every pass",
+        "`+=` does not work inside an `if`",
+        "`print` should be inside the loop"
+      ],
+      "correct": 1,
+      "explanation": "Because the counter is reset at the start of each pass, only the last item matters, and 4.88 is not heavy. Set counters and empty lists once, before the loop."
+    },
+    {
+      "id": "q9",
+      "type": "select-all",
+      "question": "You are counting heavy months and collecting their values. Which of these lines belong before the `for` loop rather than inside it? Select all that apply.",
+      "options": [
+        "`heavy_count = 0`",
+        "`heavy_months = []`",
+        "`heavy_months.append(rain)`",
+        "`heavy_count += 1`"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Starting values are set once, before the loop. The lines that update them go inside the loop, under the `if`, so they run for each matching item."
+    }
+  ]
+}
